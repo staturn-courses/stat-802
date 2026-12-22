@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-8---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#row-column-designs" id="toc-row-column-designs" class="nav-link active" data-scroll-target="#row-column-designs">Row-Column Designs</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#randomization-of-latin-square-using-sas" id="toc-randomization-of-latin-square-using-sas" class="nav-link" data-scroll-target="#randomization-of-latin-square-using-sas">Randomization of Latin Square Using SAS</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="row-column-designs" class="level1">
+<h1>Row-Column Designs</h1>
+<p>With the RCBD, we saw we could block for one factor to reduce extraneous variability. We can expand this by including two blocking factors rather than one in order to possibly be able to increase precision while still using the same number of experimental units as we did in a RCBD. These designs where we include two blocking factors are called row-column designs. There are a number of different row-column designs. The ones that we’ll be covering in detail are called complete row-column designs.</p>
+<ul>
+<li><p>Latin squares</p></li>
+<li><p>Latin rectangles</p></li>
+</ul>
+<p>A complete row-column design that we will not be covering in detail is the cross-over design.</p>
+<p>There are also incomplete row-column designs, which we won’t be covering in detail.</p>
+<ul>
+<li><p>Youden squares (where one row or column is removed from a Latin Square)</p></li>
+<li><p>generalized row-column designs</p></li>
+</ul>
+<p>When are row column designs appropriate?</p>
+<ul>
+<li><p>field experiments with two gradients</p></li>
+<li><p>greenhouses with both light and temperature gradients</p></li>
+<li><p>experiments where subjects are observed on more than one occasion</p></li>
+</ul>
+<p>Following is the generic model for a row-column design:</p>
+<p>observation= row + column + treatment + error</p>
+<p>Just as there were with the RCBD, there are assumptions that must be made:</p>
+<ul>
+<li><p>no row x column interaction</p></li>
+<li><p>no row x treatment interaction</p></li>
+<li><p>no column x treatment interaction</p></li>
+</ul>
+<p><strong>Latin Squares</strong></p>
+<p>The first row-column design that we’ll look at is the Latin Square. In a Latin Square:</p>
+<ul>
+<li><p>the number of rows and number of columns are the same</p></li>
+<li><p>the number of levels of treatments are the same as the number of rows</p></li>
+</ul>
+<p>We’ll look at an example. We’re interested in comparing five kinds of adhesive, which are affected by both temperature and humidity. We know that both temperature and humidity vary across days and over time throughout the day. Therefore, day and hour of the day could be considered two possible blocking factors to try and reduce extraneous variability. Following is a Latin square for the five treatments blocked on day and time of day:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td></td>
+<td style="text-align: left;">Day 1</td>
+<td style="text-align: left;">Day 2</td>
+<td style="text-align: left;">Day 3</td>
+<td style="text-align: left;">Day 4</td>
+<td style="text-align: left;">Day 5</td>
+</tr>
+<tr class="even">
+<td>9:00</td>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">T4</td>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">T5</td>
+</tr>
+<tr class="odd">
+<td>11:00</td>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">T5</td>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">T4</td>
+</tr>
+<tr class="even">
+<td>1:00</td>
+<td style="text-align: left;">T4</td>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">T5</td>
+<td style="text-align: left;">T1</td>
+</tr>
+<tr class="odd">
+<td>3:00</td>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">T5</td>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">T4</td>
+<td style="text-align: left;">T3</td>
+</tr>
+<tr class="even">
+<td>5:00</td>
+<td style="text-align: left;">T5</td>
+<td style="text-align: left;">T4</td>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">T2</td>
+</tr>
+</tbody>
+</table>
+<p>The number of rows=number of columns=number of treatments=5.</p>
+<p>This is called a 5 x 5 Latin square, where each treatment is replicated 5 times. With a Latin square design, we are able to control for 5 rows x 5 columns x 5 treatments using only 5 x 5 = 25 experimental units. If we were to do this in a full 5 treatment x 5 rows x 5 column factorial, we would have required 5 x 5 x 5 = 125 experimental units. This is one of the advantages of the Latin square design. We have potential for a great gain in efficiency.</p>
+<p><strong>Model for Latin Square</strong></p>
+<p>The model for a Latin square is</p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>Just as with the RCBD, the rows and columns can be considered either random or fixed.</p>
+<p><strong>ANOVA</strong></p>
+<p>The sketch of the analysis of variance for a Latin square is</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source</td>
+<td style="text-align: left;">D.F.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rows</td>
+<td style="text-align: left;">t-1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Columns</td>
+<td style="text-align: left;">t-1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: left;">t-1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">(t-1)(t-2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">t*t-1</td>
+</tr>
+</tbody>
+</table>
+<p>For example, we consider an experiment to study four varieties of wheat.</p>
+<p>Treatment design</p>
+<ul>
+<li><p>four varieties of wheat</p>
+<ul>
+<li><p>A=Baladi 16</p></li>
+<li><p>B=Mokhtar</p></li>
+<li><p>C=Giza 139</p></li>
+<li><p>D=Thatcher</p></li>
+</ul></li>
+</ul>
+<p>Dependent variable</p>
+<ul>
+<li>plot yield in kg</li>
+</ul>
+<p>Experimental design</p>
+<ul>
+<li><p>gradients running parallel to both sides of the field</p></li>
+<li><p>field can be divided into 4 rows and 4 columns, resulting in plot sizes of 42 m<sup>2</sup></p></li>
+<li><p>Latin square</p></li>
+</ul>
+<p>Formula</p>
+<p><img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p>
+<p>ANOVA</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 62%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source</td>
+<td style="text-align: left;">Df</td>
+<td style="text-align: left;">EMS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Row</td>
+<td style="text-align: left;">t-1=3</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column</td>
+<td style="text-align: left;">t-1=3</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variety</td>
+<td style="text-align: left;">t-1=3</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">(t-1)(t-2)=6</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p>The following is the actual field layout and yields measured:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="5" style="text-align: center;">Column</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Row</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10.5(C)</td>
+<td style="text-align: center;">7.7(D)</td>
+<td style="text-align: center;">12.0(B)</td>
+<td style="text-align: center;">13.2(A)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11.1(B)</td>
+<td style="text-align: center;">12.0(A)</td>
+<td style="text-align: center;">10.3(C)</td>
+<td style="text-align: center;">7.5(D)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5.8(D)</td>
+<td style="text-align: center;">12.2(C)</td>
+<td style="text-align: center;">11.2(A)</td>
+<td style="text-align: center;">13.7(B)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">11.6(A)</td>
+<td style="text-align: center;">12.3(B)</td>
+<td style="text-align: center;">5.9(D)</td>
+<td style="text-align: center;">10.2(C)</td>
+</tr>
+</tbody>
+</table>
+<p>We’ll now analyze the data in SAS similar to the analysis of the RCBD. The following program reads in the data and performs the basic analysis.</p>
+<p><strong>data</strong> wheat;</p>
+<p>input row @@;</p>
+<p>do col=<strong>1</strong> to <strong>4</strong>;</p>
+<p>input variety $ yield @@;</p>
+<p>OUTPUT;</p>
+<p>end;</p>
+<p>datalines;</p>
+<p>1 C 10.5 D 7.7 B 12.0 A 13.2</p>
+<p>2 B 11.1 A 12.0 C 10.3 D 7.5</p>
+<p>3 D 5.8 C 12.2 A 11.2 B 13.7</p>
+<p>4 A 11.6 B 12.3 D 5.9 C 10.2</p>
+<p>;</p>
+<p><strong>RUN</strong>;</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class row col variety;</p>
+<p>model yield= variety;</p>
+<p>random row col;</p>
+<p><strong>RUN</strong>;</p>
+<p>Which produces the following results:</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>row 0.04958 0.1482</p>
+<p>col 0.4533 0.4673</p>
+<p>Residual 0.4533 0.2617</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>variety 3 6 58.03 &lt;.0001</p>
+<p>From the above, we see that there is a difference among the four varieties of wheat in yield. We could investigate these differences using the differences in the means (LSD, other multiple comparison procedures) as before. Just like the CRD and RCBD, the Latin square is an experimental design, and just like the CRD and RCBD, it can be used with any treatment design.</p>
+<p>Summary of Latin square design</p>
+<ul>
+<li><p>provides better control of the experimental material by allowing control of two sources of variation</p></li>
+<li><p>number treatments=number rows=number columns</p>
+<ul>
+<li><p>may be restrictive</p>
+<ul>
+<li><p>If large number of treatments, may not be possible or desirable to use as much replication as required</p></li>
+<li><p>If small number of treatments(t=3, in particular), error degrees of freedom very small</p></li>
+</ul></li>
+</ul></li>
+<li><p>tradeoff between the reduction in random noise and the decrease in degrees of freedom due to adding the second blocking factor</p>
+<p><strong>Latin Rectangles and Replicated Latin Squares</strong></p></li>
+</ul>
+<p>If the number of treatments is small, then it is often a good idea to use multiple Latin squares. This provides the replication that a single Latin square does not provide. Squares can be combined in many different ways.</p>
+<p><strong>Latin Rectangles</strong></p>
+<p>If we consider an experiment with three treatments and we have blocking factors of growth chamber and occasion. From sample size calculations based on previous experiments and literature review, we have determined that three replications per treatment (which is what we would have with a Latin square) would not be adequate, so we decide to use six occasions rather than three. The experiment plan is presented in the following table.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Chamber</td>
+<td colspan="6" style="text-align: center;">Occasion</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+</tr>
+</tbody>
+</table>
+<p>There are two squares with rows common across squares. Each square would have a separate randomization. In general, we could have <em>s</em> squares with rows common across squares.</p>
+<p>If we had carried the experiment out as a 3 x 3 Latin square, we would have the following ANOVA table:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source</td>
+<td style="text-align: left;">D.F.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chambers (Rows)</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Occasion (Columns)</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">(t-1)(t-2)=2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">t*t-1=8</td>
+</tr>
+</tbody>
+</table>
+<p>If we carried out the experiment as described with the 6 occasions, the number of rows equals the number of treatments and the number of columns equals some constant <em>s</em> times the number of treatments. Therefore, each treatment appears an equal number of times in each row and column and the number of replications equals the number of columns. This is called a Latin rectangle. The ANOVA table for this would be:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 25%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source</td>
+<td style="text-align: left;">D.F.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chambers (Rows)</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Occasion (Columns)</td>
+<td style="text-align: left;"><em>s</em>t-1=5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">(t-1)(<em>s</em>t-2)=8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;"><em>s*</em>t*t-1=17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Replicated Latin square design</strong></p>
+<p>We can also incorporate more replication by using <em>s</em> separate squares. This is called a replicated Latin squares design, where each square requires a separate randomization. We'll now consider an example of a design where we have only two treatments and there are two blocking criteria that may affect the response:</p>
+<ul>
+<li><p>time period</p></li>
+<li><p>subject</p></li>
+</ul>
+<p>We'll first look at this as a single Latin square. With two treatments, we have two columns (subjects) and two rows (time period). The two subjects are given both treatments, one in each of the two periods. The initial square and ANOVA table look like:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: left;"><strong>Subject 1</strong></td>
+<td style="text-align: left;"><strong>Subject 2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>In Class Exercise: Fill out the ANOVA for the Latin Square above:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Source</strong></td>
+<td style="text-align: center;"><strong>df</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Subject</strong></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Trt</strong></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>error</strong></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>total</strong></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>Do you see a problem with the table? What should the researcher do?</p>
+<p>Following is the same experiment, but with 8 subjects rather than 2, which means we can have four squares.</p>
+<p>Square 1: Square 2:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: left;"><strong>Subject 1</strong></td>
+<td style="text-align: left;"><strong>Subject 2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: left;"><strong>Subject 1</strong></td>
+<td style="text-align: left;"><strong>Subject 2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Square 3: Square 4:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: left;"><strong>Subject 1</strong></td>
+<td style="text-align: left;"><strong>Subject 2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Period</strong></td>
+<td style="text-align: left;"><strong>Subject 1</strong></td>
+<td style="text-align: left;"><strong>Subject 2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>B</strong></td>
+<td style="text-align: left;"><strong>A</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Following is the statistical model that corresponds to a replicated Latin square, where there are <em>s</em> separate squares in which rows and columns of one square do not have any relationship to rows and columns of the other squares:</p>
+<p><img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid"></p>
+<p>where:</p>
+<ul>
+<li><em>i=1,...,s</em> squares</li>
+</ul>
+<!-- -->
+<ul>
+<li><em>j=1,...,t</em> rows within each square</li>
+</ul>
+<!-- -->
+<ul>
+<li><em>k=1,...,t</em> columns within each square</li>
+</ul>
+<!-- -->
+<ul>
+<li><em>l=1,...,t</em> treatments.</li>
+</ul>
+<p><img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></p>
+<p>There are a total of <em>s*t*t</em> observations.</p>
+<p><strong>In Class Exercise: Fill out the DF for the above replicated Latin Square</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source</td>
+<td style="text-align: left;">Df</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">square</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">row(square)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">column(square)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">treatment*square</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">error</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">total</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>What additional model assumption do we need to make in the above ANOVA, when t=2?</p>
+<p>If t ≥ 3, then we would have degrees of freedom for estimating the error, although the treatment*square interaction is still often pooled with the error. This is a reasonable thing to do if the treatment effects are expected to be similar across squares.</p>
+<p>We'll now consider an example of a replicated Latin squares study. An oil company tested four different blends of gasoline for fuel efficiency. They had four models of cars and eight drivers. So, the treatment design is unstructured, while the experimental design will be a replicated Latin squares with two squares. Although the rows really go across squares (models are rows) we are going to nest the rows within squares (replicated Latin squares) for the sake of this example.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="3" style="text-align: center;">Model</td>
+<td colspan="8" style="text-align: center;"><strong>Driver</strong></td>
+</tr>
+<tr class="even">
+<td colspan="4" style="text-align: center;">Square 1</td>
+<td colspan="4" style="text-align: center;">Square 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">15.5(D)</td>
+<td style="text-align: center;">16.3(B)</td>
+<td style="text-align: center;">10.8(C)</td>
+<td style="text-align: center;">14.7(A)</td>
+<td style="text-align: center;">16.6(B)</td>
+<td style="text-align: center;">15.1(A)</td>
+<td style="text-align: center;">15.4(D)</td>
+<td style="text-align: center;">10.0(C)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">II</td>
+<td style="text-align: center;">33.9(B)</td>
+<td style="text-align: center;">26.6(C)</td>
+<td style="text-align: center;">31.1(A)</td>
+<td style="text-align: center;">34.0(D)</td>
+<td style="text-align: center;">27.0(C)</td>
+<td style="text-align: center;">34.6(D)</td>
+<td style="text-align: center;">33.8(B)</td>
+<td style="text-align: center;">30.5(A)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">III</td>
+<td style="text-align: center;">13.2(C)</td>
+<td style="text-align: center;">19.4(A)</td>
+<td style="text-align: center;">17.1(D)</td>
+<td style="text-align: center;">19.7(B)</td>
+<td style="text-align: center;">19.8(A)</td>
+<td style="text-align: center;">21.0(B)</td>
+<td style="text-align: center;">13.0(C)</td>
+<td style="text-align: center;">16.4(D)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">IV</td>
+<td style="text-align: center;">29.1(A)</td>
+<td style="text-align: center;">22.8(D)</td>
+<td style="text-align: center;">30.3(B)</td>
+<td style="text-align: center;">21.6(C)</td>
+<td style="text-align: center;">23.1(D)</td>
+<td style="text-align: center;">22.4(C)</td>
+<td style="text-align: center;">28.9(A)</td>
+<td style="text-align: center;">29.8(B)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>Columns – driver</p></li>
+<li><p>Rows – models of car</p></li>
+</ul>
+<p>The SAS program to read in the data and perform the analyses is as follows, treating both driver and model as random:</p>
+<p><strong>data</strong> mpga;</p>
+<p>LENGTH MODEL $3.;</p>
+<p>input square driver model $ blend $ mpg @@;</p>
+<p>datalines;</p>
+<p><strong>1 1 I D 15.5 1 2 I B 16.3 1 3 I C 10.8 1 4 I A 14.7</strong></p>
+<p><strong>2 5 I B 16.6 2 6 I A 15.1 2 7 I D 15.4 2 8 I C 10.0</strong></p>
+<p><strong>1 1 II B 33.9 1 2 II C 26.6 1 3 II A 31.1 1 4 II D 34.0</strong></p>
+<p><strong>2 5 II C 27.0 2 6 II D 34.6 2 7 II B 33.8 2 8 II A 30.5</strong></p>
+<p><strong>1 1 III C 13.2 1 2 III A 19.4 1 3 III D 17.1 1 4 III B 19.7</strong></p>
+<p><strong>2 5 III A 19.8 2 6 III B 21.0 2 7 III C 13.0 2 8 III D 16.4</strong></p>
+<p><strong>1 1 IV A 29.1 1 2 IV D 22.8 1 3 IV B 30.3 1 4 IV C 21.6</strong></p>
+<p><strong>2 5 IV D 23.1 2 6 IV C 22.4 2 7 IV A 28.9 2 8 IV B 29.8</strong></p>
+<p>;</p>
+<p><strong>proc</strong> <strong>glimmix</strong>;</p>
+<p>class square driver model blend;</p>
+<p>model mpg= square blend square*blend;</p>
+<p>random driver(square) model(square);</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following results:</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>driver(square) 0 .</p>
+<p>MODEL(square) 60.7155 35.5493</p>
+<p>Residual 3.4232 1.1411</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>square 1 6 0.00 0.9888</p>
+<p>blend 3 12 21.61 &lt;.0001</p>
+<p>square*blend 3 12 0.01 0.9990</p>
+<p>Note that the estimated variance for the driver(square) was negative, so SAS set it to 0. If we anticipate that there won't be a square by treatment interaction effect, then we can pool this effect with the error term in order to give us greater precision in estimating our error. All we need to do is drop the interaction term from the model, as demonstrated with the following code:</p>
+<p><strong>proc</strong> <strong>glimmix</strong>;</p>
+<p>class square driver model blend;</p>
+<p>model mpg= square blend;</p>
+<p>random driver(square) model(square);</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output:</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>driver(square) 0 .</p>
+<p>MODEL(square) 60.8369 35.5489</p>
+<p>Residual 2.9379 0.9067</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>square 1 6 0.00 0.9888</p>
+<p>blend 3 15 25.18 &lt;.0001</p>
+<p>Note that the degrees of freedom (and sum of squares) that were originally used in the square by treatment interaction term, have now been pooled with the error term. Note that there are significant differences in the blends on their effect on mpg, which can be looked at further with an lsmeans statement.</p>
+</section>
+<section id="section" class="level1">
+<h1></h1>
+</section>
+<section id="randomization-of-latin-square-using-sas" class="level1">
+<h1>Randomization of Latin Square Using SAS</h1>
+<p>SAS has a procedure, PROC PLAN which allows you to generate a Latin Square randomization. The following code produces the randomization for a 4 x 4 Latin square. Note that the seed number should be changed in order to get a new randomization. If you don’t need to be able to reproduce the exact same randomization, you can use 0 for the seed and SAS will use the system clock as a seed.</p>
+<p>title 'Randomization of a Latin Square Design';</p>
+<p><strong>proc</strong> <strong>plan</strong> seed=<strong>37430</strong>;</p>
+<p>factors rows=<strong>4</strong> ordered cols=<strong>4</strong> ordered / noprint;</p>
+<p>treatments tmts=<strong>4</strong> cyclic;</p>
+<p>output out=g</p>
+<p>rows cvals=('Row 1' 'Row 2' 'Row 3' 'Row 4') random</p>
+<p>cols cvals=('Col 1' 'Col 2' 'Col 3' 'Col 4') random</p>
+<p>tmts cvals=('Type 1' 'Type 2' 'Type 3' 'Type 4') random;</p>
+<p><strong>quit</strong>;</p>
+<p><strong>proc</strong> <strong>sort</strong> data=g;</p>
+<p>by rows cols;</p>
+<p><strong>proc</strong> <strong>print</strong> data=g;</p>
+<p>run;</p>
+<p>Obs rows cols tmts</p>
+<p>1 Row 1 Col 1 Type 1</p>
+<p>2 Row 1 Col 2 Type 3</p>
+<p>3 Row 1 Col 3 Type 2</p>
+<p>4 Row 1 Col 4 Type 4</p>
+<p>5 Row 2 Col 1 Type 3</p>
+<p>6 Row 2 Col 2 Type 4</p>
+<p>7 Row 2 Col 3 Type 1</p>
+<p>8 Row 2 Col 4 Type 2</p>
+<p>9 Row 3 Col 1 Type 2</p>
+<p>10 Row 3 Col 2 Type 1</p>
+<p>11 Row 3 Col 3 Type 4</p>
+<p>12 Row 3 Col 4 Type 3</p>
+<p>13 Row 4 Col 1 Type 4</p>
+<p>14 Row 4 Col 2 Type 2</p>
+<p>15 Row 4 Col 3 Type 3</p>
+<p>16 Row 4 Col 4 Type 1</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="5" style="text-align: center;">Column</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Row</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Type 1</td>
+<td style="text-align: center;">Type 3</td>
+<td style="text-align: center;">Type 2</td>
+<td style="text-align: center;">Type 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">Type 3</td>
+<td style="text-align: center;">Type 4</td>
+<td style="text-align: center;">Type 1</td>
+<td style="text-align: center;">Type 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Type 2</td>
+<td style="text-align: center;">Type 1</td>
+<td style="text-align: center;">Type 4</td>
+<td style="text-align: center;">Type 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Type 4</td>
+<td style="text-align: center;">Type 2</td>
+<td style="text-align: center;">Type 3</td>
+<td style="text-align: center;">Type 1</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

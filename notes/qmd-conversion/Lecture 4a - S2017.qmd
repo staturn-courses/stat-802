@@ -1,0 +1,900 @@
+# Factorial Arrangement of Treatments
+
+## Often we are interested in more than one treatment Factor. For example, we may want to look at a combination of two types of fertilizers and look at each possible combination. A factorial arrangement of treatments (FAT) is a treatment design that is the most efficient for this type of experiment. For example, if we have 4 levels of factor Lysine, 3 levels of factor Methionine and 2 levels of protein, then in a FAT we would have a total if 4\*3\*2=24 possible treatment combinations. The goal then is to describe "as simply as possible" how these factors affect our response variable.
+
+# Why use Factorial Treatment Design
+
+We could investigate a single factor at a time.
+
+- Would need to decide at what level to fix the other factors
+
+- The effect of the factor we're investigating may depend on where we
+  chose to fix the other factors
+
+- The only information that we'll gain is about how that single factor
+  effects our response variable
+
+- The inferences that we can make are restricted to a specific set of
+  levels of the remaining factors
+
+- Looking at a single factor would allow investigation of more levels of
+  that factor
+
+We could examine every possible combination of levels in a single
+experiment
+
+- This would be more comprehensive
+
+- We would gain more general information, such as
+
+  - Does the effect factor depend on the levels of the remaining
+    factors?
+
+  - How does its effect depend on the other factors?
+
+- However, this experiment would certainly be larger and more complex
+  than the single factor described earlier.
+
+# Model for treatment effects
+
+In the one factor model that we have been exploring, we expressed the
+model as either
+
+![](notes/qmd-conversion/media/media/image1.wmf) (cell means model)
+
+or
+
+![](notes/qmd-conversion/media/media/image2.wmf) (treatment effects
+model)
+
+In a factorial experiment we have more than one factor that needs to be
+represented in the model. For example, for an experiment with factor A
+and factor B, the model would be
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+where ![](notes/qmd-conversion/media/media/image4.wmf) is the overall
+intercept
+
+![](notes/qmd-conversion/media/media/image5.wmf) is the effect of level
+*i* of factor A on the dependent variable
+
+![](notes/qmd-conversion/media/media/image6.wmf) is the effect of level
+*j* of factor B on the dependent variable
+
+![](notes/qmd-conversion/media/media/image7.wmf) is the effect of using
+level *i* of factor A with level *j* of factor B.
+
+Notice that our response now has three subscripts. This is the *k^th^*
+observation on the *i,j^th^* treatment combination.
+
+### 
+
+### **Effects:** A factor effect is defined as the change in response produced by a change in the level of the factor. There are three types of treatment factor effects that are of interest in a factorial experiment:
+
+1.  Simple effects
+
+2.  Main effects
+
+3.  Interactions
+
+To look at these three types of effects further, we'll consider an
+example experiment designed to study weight gain of rats fed four
+different diets, where there were two levels of protein (high or low)
+and two sources of protein (beef or cereal). This gives 2 x 2 treatment
+combinations: high/beef (HB), high/cereal (HC), low/beef (LB),
+low/cereal (LC). Ten rats were in each of the four treatment groups.
+
+The following SAS program reads in the data:
+
+**data** rats;
+
+input source \$ amount \$ @;
+
+do rat=**1** to **10**;
+
+input weight @;
+
+output;
+
+end;
+
+datalines;
+
+beef low 90 76 90 64 86 51 72 90 95 78
+
+beef high 73 102 118 104 81 107 100 87 117 111
+
+cereal low 107 95 97 80 98 74 74 67 89 58
+
+cereal high 98 74 56 111 95 88 82 77 86 92
+
+;
+
+We can determine the observed and marginal means from the study with the
+following program. Note that the output statement outputs the means into
+a dataset called meanwt.
+
+**proc** **means** data= rats mean;
+
+class source amount;
+
+var weight;
+
+output out=meanwt mean=meanwt;
+
+**run;**
+
+**proc print** data= meanwt;
+
+**run;**
+
+The MEANS Procedure
+
+Analysis Variable : weight
+
+N
+
+source amount Obs Mean
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+beef high 10 100.0000000
+
+low 10 79.2000000
+
+cereal high 10 85.9000000
+
+low 10 83.9000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+Obs source amount \_TYPE\_ \_FREQ\_ meanwt
+
+1 0 40 87.25
+
+2 high 1 20 92.95
+
+3 low 1 20 81.55
+
+4 beef 2 20 89.60
+
+5 cereal 2 20 84.90
+
+6 beef high 3 10 100.00
+
+7 beef low 3 10 79.20
+
+8 cereal high 3 10 85.90
+
+9 cereal low 3 10 83.90
+
+The following table summarizes the observed and marginal means from the
+study:
+
++---------------+--------------+--------------+--------------+-----------------+
+|                              | #### **Protein Source**     |                 |
+|                              +--------------+--------------+-----------------+
+|                              | **Beef**     | **Cereal**   | **Amount        |
+|                              |              |              | Means**         |
++---------------+--------------+--------------+--------------+-----------------+
+| **Protein     | **Low**      | 79.2         | 83.9         | 81.55           |
+| Amount**      |              |              |              |                 |
+|               +--------------+--------------+--------------+-----------------+
+|               | **High**     | 100.0        | 85.9         | 92.95           |
++---------------+--------------+--------------+--------------+-----------------+
+| **Source      |              | 89.6         | 84.9         |                 |
+| Means**       |              |              |              |                 |
++---------------+--------------+--------------+--------------+-----------------+
+
+# 
+
+# Simple effects
+
+A simple effect is the difference between two levels of a treatment
+factor at a given level of the remaining factor(s).
+
+In our example, the simple effects comparing beef and cereal are:
+
+1)  at low protein level
+
+> ![](notes/qmd-conversion/media/media/image8.wmf)
+
+2)  at high protein level
+
+> ![](notes/qmd-conversion/media/media/image9.wmf)
+
+and the simple effects comparing low and high protein are:
+
+1)  at beef source
+
+> ![](notes/qmd-conversion/media/media/image10.wmf)
+
+2)  at cereal source
+
+> ![](notes/qmd-conversion/media/media/image11.wmf)
+
+**In Class Exercise:** For our weight gain study, calculate the simple
+effects
+
+# 
+
+# Main effects
+
+A main effect is the average of the simple effects. Main effects are
+averages over a variety of conditions. The main effect for comparing
+beef and cereal protein source is
+
+![](notes/qmd-conversion/media/media/image12.wmf)
+
+and the main effect for comparing high and low protein amount is
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+Main effects can also be thought of as differences between marginal
+means for a given factor. We can rewrite the protein source main effect
+as
+
+![](notes/qmd-conversion/media/media/image14.wmf)
+
+We can rewrite the protein amount in the same way as
+
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+**Interactions**
+
+## The final factor effects of interest are the interaction effects. Interactions are difference in the simple effects for one factor at two different levels of a second factor.
+
+- Main effects→ **AVERAGE** of the simple effects
+
+- Interactions→ **DIFFERENCE** in the simple effects
+
+For our example, the main effect of protein amount on weight gain is
+
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+This means that rats gain more weight on a high protein diet than on a
+low protein diet. This conclusion is supported by both of the simple
+effects (-20.8 and --2.0). The main effect of protein source on weight
+gain is
+
+![](notes/qmd-conversion/media/media/image17.wmf)
+
+This means that the rats gain more weight on a beef diet than on a
+cereal diet. The simple effect for high protein supports this (14.1).
+However, the simple effect of low protein suggest that rats gain more
+weight on a cereal diet (-4.7). This difference between the two simple
+effects indicates that the two factors do not act independently in their
+influence on weight gain in rats and there is an interaction. We'll now
+graph the mean responses to see the presence or absence of an
+interaction with the following SAS program:
+
+**proc** **gplot** data=meanwt;
+
+where \_type\_=**3**;
+
+symbol1 color=black i=j line=**41** v=dot;
+
+symbol2 color=black i=j v=star;
+
+plot meanwt\*amount=source;
+
+![](notes/qmd-conversion/media/media/image18.png)
+
+If the lines are approximately parallel, then there is a lack of
+interaction. If the lines are not parallel, then there is an interaction
+between the two factors. If an interaction is not significant, we can
+conclude that the factors that we are considering are acting
+independently of each other. In other words, the simple effects of a
+factor are the same for all levels of the other factors. Therefore, the
+average of the simple effects (main effect) is the best estimate of the
+common difference. If an interaction is significant, the factors do not
+act independently and interpretations should be based on simple effects
+and NOT the main effects.
+
+# Hypotheses
+
+When analyzing a factorial design, there are normally two types of
+hypotheses that are of interest. Hypotheses concerning the main effects
+and those concerning interactions.
+
+- Main effects
+
+  - Averaged across the other factors, is there any difference in the
+    levels of factor A?
+
+> ![](notes/qmd-conversion/media/media/image19.wmf)
+
+- Interaction
+
+<!-- -->
+
+- Is the difference between two levels of factor A the same for all
+  levels of factor B?
+
+> ![](notes/qmd-conversion/media/media/image20.wmf)
+
+We can use the following ANOVA table for a two-factor factorial to see
+how these hypotheses are tested.
+
+  ----------------- --------------- -------------- ---------------------------------------------------
+     **Source**         **df**          **MS**                           **EMS**
+
+      Factor A            a-1            MSA        ![](notes/qmd-conversion/media/media/image21.wmf)
+
+      Factor B            b-1            MSB        ![](notes/qmd-conversion/media/media/image22.wmf)
+
+   AB Interaction     (a-1)(b-1)         MSAB       ![](notes/qmd-conversion/media/media/image23.wmf)
+
+        Error           ab(n-1)          MSE        ![](notes/qmd-conversion/media/media/image24.wmf)
+
+        Total            nab-1                     
+  ----------------- --------------- -------------- ---------------------------------------------------
+
+Where
+
+![](notes/qmd-conversion/media/media/image25.wmf)
+
+If the null hypothesis of the main effect
+
+![](notes/qmd-conversion/media/media/image26.wmf)
+
+is true, then MSA estimates
+![](notes/qmd-conversion/media/media/image24.wmf). If there are
+differences between the factor A effects, then MSA will be larger than
+MSE. The same is true for factor B effects or interactions. Again, if
+the interaction is significant, the simple effects should be used to
+summarize the experiment, not the main effects.
+
+We\'ll now consider the rat experiment. The linear model would be the
+following:
+
+![](notes/qmd-conversion/media/media/image27.wmf)
+
+where
+
+![](notes/qmd-conversion/media/media/image28.wmf) is the weight gain of
+a rat after treatment
+
+![](notes/qmd-conversion/media/media/image4.wmf) is the intercept
+
+![](notes/qmd-conversion/media/media/image29.wmf) is the additional
+weight gain when source *i* is used
+
+![](notes/qmd-conversion/media/media/image30.wmf) is the additional
+weight gain when amount *j* is used
+
+![](notes/qmd-conversion/media/media/image31.wmf) is the additional
+weight gain when using source *i* with amount *j* together. This is the
+interaction between the two factors. If we can drop this term out of the
+model, then we say that there is no interaction.
+
+Assumptions:
+
+![](notes/qmd-conversion/media/media/image32.wmf) - mean
+
+![](notes/qmd-conversion/media/media/image33.wmf) - dispersion
+
+all other covariances are zero and the distribution is Normal.
+
+**In Class Exercise:** Fill out the ANOVA table:
+
+  ----------------- --------------- -------------- -----------------
+     **Source**         **Df**          **MS**          **EMS**
+
+                                         MSA       
+
+                                         MSB       
+
+                                         MSAB      
+
+                                         MSE       
+
+        Total                                      
+  ----------------- --------------- -------------- -----------------
+
+From the interaction plot earlier, we expect significant interaction.
+The analysis is carried out with the following code.
+
+**proc** glim**mix** data=rats;
+
+class source amount;
+
+model weight=source amount source\*amount;
+
+The following is produced.
+
+Fit Statistics
+
+-2 Res Log Likelihood 306.13
+
+AIC (smaller is better) 316.13
+
+AICC (smaller is better) 318.13
+
+BIC (smaller is better) 324.05
+
+CAIC (smaller is better) 329.05
+
+HQIC (smaller is better) 318.89
+
+Pearson Chi-Square 8049.40
+
+Pearson Chi-Square / DF **223.59** This is the same as the MSE
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+source 1 36 0.99 0.3269
+
+amount 1 36 5.81 0.0211
+
+source\*amount 1 36 3.95 0.0545
+
+Verifying what we saw from the plot, the interaction term is very close
+to being significant (p=0.0545). Therefore, we must examine the simple
+effects and not the main effects. We can also ask for the plot of the
+lsmeans that shows us through the CI the interaction. The following SAS
+statement is added to the above program:
+
+lsmeans source\*amount/diff plot=diffplot;
+
+Producing the following output:
+
+source\*amount Least Squares Means
+
+Standard
+
+source amount Estimate Error DF t Value Pr \> \|t\|
+
+beef high 100.00 4.7286 36 21.15 \<.0001
+
+beef low 79.2000 4.7286 36 16.75 \<.0001
+
+cereal high 85.9000 4.7286 36 18.17 \<.0001
+
+cereal low 83.9000 4.7286 36 17.74 \<.0001
+
+Differences of source\*amount Least Squares Means
+
+Standard
+
+source amount \_source \_amount Estimate Error DF t Value Pr \> \|t\|
+
+beef high beef low 20.8000 6.6872 36 3.11 0.0036
+
+beef high cereal high 14.1000 6.6872 36 2.11 0.0420
+
+beef high cereal low 16.1000 6.6872 36 2.41 0.0213
+
+beef low cereal high -6.7000 6.6872 36 -1.00 0.3231
+
+beef low cereal low -4.7000 6.6872 36 -0.70 0.4867
+
+cereal high cereal low 2.0000 6.6872 36 0.30 0.7666
+
+> Least Squares Means
+
+Standard
+
+Effect source amount Estimate Error DF t Value Pr \> \|t\|
+
+source\*amount beef high 100.00 4.7286 36 21.15 \<.0001
+
+source\*amount beef low 79.2000 4.7286 36 16.75 \<.0001
+
+source\*amount cereal high 85.9000 4.7286 36 18.17 \<.0001
+
+source\*amount cereal low 83.9000 4.7286 36 17.74 \<.0001
+
+Differences of Least Squares Means
+
+Standard
+
+source amount \_source \_amount Estimate Error DF t Value Pr \> \|t\|
+
+beef high beef low 20.8000 6.6872 36 3.11 0.0036
+
+beef high cereal high 14.1000 6.6872 36 2.11 0.0420
+
+beef high cereal low 16.1000 6.6872 36 2.41 0.0213
+
+beef low cereal high -6.7000 6.6872 36 -1.00 0.3231
+
+beef low cereal low -4.7000 6.6872 36 -0.70 0.4867
+
+cereal high cereal low 2.0000 6.6872 36 0.30 0.7666
+
+![](notes/qmd-conversion/media/media/image34.png){width="4.4in"
+height="4.4in"}
+
+From the figure, we confirm the interaction. There is a significant
+difference in weight gain between the high and low amount when the
+source is beef, but not a significant difference when the source is
+cereal.
+
+Sometimes, we may be interested in estimating the interaction effect or
+the magnitude of the difference between the simple effects. This can be
+done by adding the following statement to our PROC GLIMMIX program:
+
+estimate \'source x amount\' source\*amount **1** -**1** -**1**
+**1**/alpha=**.1**;
+
+Which produces the following output:
+
+Estimates
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\| Alpha Lower Upper
+
+## source x amount 18.8000 9.4572 36 1.99 0.0545 0.1 1.4168 17.3832
+
+## 
+
+## PROC GLIMMIX has both a slice option and a slicediff option available that allow us to test one factor at each level of the other. The slice option is similar to a contrast statement, in that it only gives us the F and p-values, while the slicediff allows you to construct confidence intervals. We will look at only the slicediff option. The following statement is added to the PROC GLIMMIX program:
+
+lsmeans source\*amount/slicediff=source slicediff=amount cl;
+
+Which produces the following
+
+Simple Effect Comparisons of source\*amount Least Squares Means By
+source
+
+Simple Effect Standard
+
+Level amount \_amount Estimate Error DF t Value Pr \> \|t\| Alpha
+
+source beef high low 20.8000 6.6872 36 3.11 0.0036 0.05
+
+source cereal high low 2.0000 6.6872 36 0.30 0.7666 0.05
+
+Simple Effect Comparisons of source\*amount Least Squares Means By
+source
+
+Simple Effect
+
+Level amount \_amount Lower Upper
+
+source beef high low 7.2377 34.3623
+
+source cereal high low -11.5623 15.5623
+
+## The first line is the test of the hypothesis
+
+![](notes/qmd-conversion/media/media/image35.wmf)
+
+From the p-value (0.0036), we reject the null hypothesis and see that
+there is a difference between low and high amounts of protein when the
+source is beef. The second line is the test of the hypothesis
+
+![](notes/qmd-conversion/media/media/image36.wmf)
+
+From the p-value (0.7666), we fail to reject the null hypothesis and
+conclude that there is not a difference between low and high amounts of
+protein when the source is cereal.
+
+Simple Effect Comparisons of source\*amount Least Squares Means By
+amount
+
+Simple
+
+Effect Standard
+
+Level source \_source Estimate Error DF t Value Pr \> \|t\| Alpha
+
+amount high beef cereal 14.1000 6.6872 36 2.11 0.0420 0.05
+
+amount low beef cereal -4.7000 6.6872 36 -0.70 0.4867 0.05
+
+Simple Effect Comparisons of source\*amount Least Squares Means By
+amount
+
+Simple
+
+Effect
+
+Level source \_source Lower Upper
+
+amount high beef cereal 0.5377 27.6623
+
+amount low beef cereal -18.2623 8.8623
+
+The first line is the test of the hypothesis
+
+![](notes/qmd-conversion/media/media/image37.wmf)
+
+From the p-value (0.0420) we reject the null hypothesis and see that
+there is a difference between beef and cereal when high amounts of
+protein are fed to the rats. The last line tests the hypothesis
+
+![](notes/qmd-conversion/media/media/image38.wmf)
+
+From the p-value (0.4867), we fail to reject the null hypothesis and
+conclude that there is not a difference between beef and cereal when low
+amounts of protein are fed to the rats.
+
+Note, that we can also construct confidence intervals for the marginal
+and cell means of a factorial experiment. We need to calculate the
+standard error of these means. The standard error for the marginal mean
+of factor A is
+
+![](notes/qmd-conversion/media/media/image39.wmf)
+
+For factor B is
+
+![](notes/qmd-conversion/media/media/image40.wmf)
+
+For the cell means is
+
+![](notes/qmd-conversion/media/media/image41.wmf)
+
+LSD and multiple range tests are forbidden with factorial designs.
+
+In order to construct the confidence intervals, you need estimates for
+the treatment means
+
+![](notes/qmd-conversion/media/media/image42.wmf)
+
+![](notes/qmd-conversion/media/media/image43.wmf)
+
+The estimates for these are the lsmeans that we calculated previously.
+Remember that a confidence interval for a marginal mean is
+
+![](notes/qmd-conversion/media/media/image44.wmf)
+
+**In Class Exercise:** for our rat example, calculate the confidence
+interval for the marginal mean for beef source
+
+![](notes/qmd-conversion/media/media/image45.wmf)
+
+The confidence interval for a cell mean is
+
+![](notes/qmd-conversion/media/media/image46.wmf)
+
+**In Class Exercise:** for our rat example, calculate the confidence
+interval for the cell mean for beef source at high protein level
+
+Finally, if we want to calculate the confidence interval for our
+interaction effect, remember that the interaction effect is a contrast
+with the following coefficients 1 -1 -1 1. The standard error for a
+contrast is
+
+![](notes/qmd-conversion/media/media/image47.wmf)
+
+So for our contrast, the standard error would be
+
+![](notes/qmd-conversion/media/media/image48.wmf)
+
+Our confidence interval for our interaction effect would be
+
+![](notes/qmd-conversion/media/media/image49.wmf)
+
+Using our rat example, we will use the following SAS program to see how
+to calculate estimates of the main effects, simple effects and
+interaction effects and construct the confidence intervals and compare
+with what we did by hand.
+
+**proc** **glimmix** data=rats;
+
+class source amount;
+
+model weight=source amount source\*amount;
+
+lsmeans source amount source\*amount/diff cl;
+
+estimate \'main effect beef source\' intercept **2** source **2** **0**
+amount **1** **1** source\*amount **1** **1** **0** **0**/divisor=**2
+cl**;
+
+estimate \'main effect cereal source\' intercept **2** source **0**
+**2** amount **1** **1** source\*amount **0** **0** **1**
+**1**/divisor=**2 cl**;
+
+estimate \'main effect high amount\' intercept **2** amount **2** **0**
+source **1** **1** source\*amount **1** **0** **1** **0**/divisor=**2
+cl**;
+
+estimate \'main effect low amount\' intercept **2** amount **0** **2**
+source **1** **1** source\*amount **0** **1** **0** **1**/divisor=**2
+cl**;
+
+estimate \'effect of source in high\' source **1** -**1** source\*amount
+**1** **0** -**1** **0/cl**;
+
+estimate \'effect of source in low\' source **1** -**1** source\*amount
+**0** **1** **0** -**1/cl**;
+
+estimate \'effect of amount in beef\' amount **1** -**1** source\*amount
+**1** -**1** **0** **0/cl**;
+
+estimate \'effect of amount in cereal\' amount **1** -**1**
+source\*amount **0** **0** **1** -**1/cl**;
+
+estimate \'source x amount\' source\*amount **1** -**1** -**1**
+**1/cl**;
+
+contrast \'source in high\' source **1** -**1** source\*amount **1**
+**0** -**1** **0**;
+
+contrast \'source in low\' source **1** -**1** source\*amount **0**
+**1** **0** -**1**;
+
+contrast \'amount in beef\' amount **1** -**1** source\*amount **1**
+-**1** **0** **0**;
+
+contrast \'amount in cereal\' amount **1** -**1** source\*amount **0**
+**0** **1** -**1**;
+
+contrast \'interaction\' source\*amount **1** -**1** -**1** **1**;
+
+Following is a partial listing of the results:
+
+Estimates
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\| Alpha
+
+**main effect beef source 89.6000 3.3436 36 26.80 \<.0001 0.05**
+
+main effect cereal source 84.9000 3.3436 36 25.39 \<.0001 0.05
+
+main effect high amount 92.9500 3.3436 36 27.80 \<.0001 0.05
+
+main effect low amount 81.5500 3.3436 36 24.39 \<.0001 0.05
+
+effect of source in high 14.1000 6.6872 36 2.11 0.0420 0.05
+
+effect of source in low -4.7000 6.6872 36 -0.70 0.4867 0.05
+
+effect of amount in beef 20.8000 6.6872 36 3.11 0.0036 0.05
+
+effect of amount in cereal 2.0000 6.6872 36 0.30 0.7666 0.05
+
+**source x amount 18.8000 9.4572 36 1.99 0.0545 0.05**
+
+Estimates
+
+Label Lower Upper
+
+**main effect beef source 82.8188 96.3812**
+
+main effect cereal source 78.1188 91.6812
+
+main effect high amount 86.1688 99.7312
+
+main effect low amount 74.7688 88.3312
+
+effect of source in high 0.5377 27.6623
+
+effect of source in low -18.2623 8.8623
+
+effect of amount in beef 7.2377 34.3623
+
+effect of amount in cereal -11.5623 15.5623
+
+**source x amount** **-0.3800 37.9800**
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+source in high 1 36 4.45 0.0420
+
+source in low 1 36 0.49 0.4867
+
+amount in beef 1 36 9.67 0.0036
+
+amount in cereal 1 36 0.09 0.7666
+
+interaction 1 36 3.95 0.0545
+
+Least Squares Means
+
+Standard
+
+Effect source amount Estimate Error DF t Value Pr \> \|t\|
+
+**source beef 89.6000 3.3436 36 26.80 \<.0001**
+
+source cereal 84.9000 3.3436 36 25.39 \<.0001
+
+amount high 92.9500 3.3436 36 27.80 \<.0001
+
+amount low 81.5500 3.3436 36 24.39 \<.0001
+
+**source\*amount beef high 100.00 4.7286 36 21.15 \<.0001**
+
+source\*amount beef low 79.2000 4.7286 36 16.75 \<.0001
+
+source\*amount cereal high 85.9000 4.7286 36 18.17 \<.0001
+
+source\*amount cereal low 83.9000 4.7286 36 17.74 \<.0001
+
+Least Squares Means
+
+Effect source amount Alpha Lower Upper
+
+**source beef 0.05 82.8188 96.3812**
+
+source cereal 0.05 78.1188 91.6812
+
+amount high 0.05 86.1688 99.7312
+
+amount low 0.05 74.7688 88.3312
+
+**source\*amount beef high 0.05 90.4100 109.59**
+
+source\*amount beef low 0.05 69.6100 88.7900
+
+source\*amount cereal high 0.05 76.3100 95.4900
+
+source\*amount cereal low 0.05 74.3100 93.4900
+
+Differences of Least Squares Means
+
+Standard
+
+Effect source amount \_source \_amount Estimate Error DF
+
+source beef cereal 4.7000 4.7286 36
+
+amount high low 11.4000 4.7286 36
+
+source\*amount beef high beef low 20.8000 6.6872 36
+
+source\*amount beef high cereal high 14.1000 6.6872 36
+
+source\*amount beef high cereal low 16.1000 6.6872 36
+
+source\*amount beef low cereal high -6.7000 6.6872 36
+
+source\*amount beef low cereal low -4.7000 6.6872 36
+
+source\*amount cereal high cereal low 2.0000 6.6872 36
+
+Differences of Least Squares Means
+
+Effect source amount \_source \_amount t Value Pr \> \|t\| Alpha
+
+source beef cereal 0.99 0.3269 0.05
+
+amount high low 2.41 0.0211 0.05
+
+source\*amount beef high beef low 3.11 0.0036 0.05
+
+source\*amount beef high cereal high 2.11 0.0420 0.05
+
+source\*amount beef high cereal low 2.41 0.0213 0.05
+
+source\*amount beef low cereal high -1.00 0.3231 0.05
+
+source\*amount beef low cereal low -0.70 0.4867 0.05
+
+source\*amount cereal high cereal low 0.30 0.7666 0.05
+
+Differences of Least Squares Means
+
+Effect source amount \_source \_amount Lower Upper
+
+source beef cereal -4.8900 14.2900
+
+amount high low 1.8100 20.9900
+
+source\*amount beef high beef low 7.2377 34.3623
+
+source\*amount beef high cereal high 0.5377 27.6623
+
+source\*amount beef high cereal low 2.5377 29.6623
+
+source\*amount beef low cereal high -20.2623 6.8623
+
+source\*amount beef low cereal low -18.2623 8.8623
+
+source\*amount cereal high cereal low -11.5623 15.5623

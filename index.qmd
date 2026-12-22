@@ -1,0 +1,15 @@
+---
+title: "STAT 802"
+subtitle: Tyler Wiederich, Ph.D.
+about:
+  template: jolla
+  image: "course-icon2.png"
+  links:
+    - icon: house
+      text: All courses
+      href: https://staturn-courses.github.io/
+---
+
+This website is open to my students in the University of Nebraska-Lincoln's STAT 802 course. 
+
+**Course description:** Essential statistical characteristics of a research study intended to assess the impact of treatment, environmental or population conditions on response. Focus is on both designed experiments and on studies for which controlled experiments are not feasible but characteristics of controlled experiment must be mimicked to the extent possible. Methods to assess power and compare efficiency of alternative designs are considered. Course covers major design structures, including blocking, nesting, multilevel models, split-plot and repeated measures, and statistical analysis associated with these structures.

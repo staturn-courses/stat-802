@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-3b---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<p><strong>Response Curves or regression</strong></p>
+<p>The last of the four treatment structures that we still need to address is where we have a quantitative factor (regression or response curves). Up to this point, we have been working with “qualitative” factors. A qualitative factor is one where the levels cannot be arranged in an order of magnitude, such as the type of fat in the doughnut example. There are factors that can be arranged on a numerical scale and these are quantitative factors. When we look at the initial design and analysis of a study, whether a factor is quantitative or qualitative doesn’t make a difference in how the factor is treated. We’re still interested in determining the differences between the levels of a factor. Many studies that have a quantitative factor are conducted to see if there is a functional relationship between the quantitative factor and the observed response. The function can be either linear or non-linear. The polynomial model is often used to describe the functional relationship and is the simplest of the linear functions.</p>
+<p>The general form of a polynomial model of p degrees is</p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>where <em>y</em> is the response and <em>x</em> is the quantitative factor.</p>
+<p>When fitting a polynomial model, we want to fit the model with the lowest order that adequately describes the relationship. The number of degrees that can be fit is the number of levels of x minus 1. For example, if there are 5 levels of x (t=5), then up to a 4<sup>th</sup> degree polynomial could be fit, where each degree corresponds to one treatment degree of freedom. If we fit all t-1 terms, we get a complete partition of the treatment effect into its one degree of freedom components.</p>
+<p>We’ll go back to the example that we used for the power analysis. The following single-factor experiment with 5 levels and 5 replicates will be used to illustrate fitting a polynomial model. A researcher is interested in studying the tensile strength of a new synthetic fiber to use in a cotton blend for shirts. The researcher knows that the strength of material is affected by the percent by weight of cotton used in the blend and that a range between 10 and 40% cotton by weight is necessary for the material to meet other characteristic criteria. The researcher decides to test a range of percentages of cotton by weight: 15, 20, 25, 30 and 35% and decides to test five samples from each level. The data are presented in the following table.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2"><strong>Cotton Weight %</strong></td>
+<td colspan="5" style="text-align: center;"><strong>Observations</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">23</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">11</td>
+</tr>
+</tbody>
+</table>
+<p>First we will look at a plot of the treatment means by treatment level using the following SAS program. Note that we are treating percent as a class variable. We are doing this in order to get the LSMEANS and plot them. We are not interested in the analysis results. We are interested only in the plot produced.</p>
+<p><strong>data</strong> cotton;</p>
+<p>input percent strength @@;</p>
+<p>datalines;</p>
+<p>15 7 15 7 15 15 15 11 15 9</p>
+<p>20 12 20 17 20 12 20 18 20 18</p>
+<p>25 15 25 19 25 19 25 21 25 19</p>
+<p>30 19 30 25 30 22 30 19 30 23</p>
+<p>35 7 35 10 35 11 35 15 35 11</p>
+<p>;</p>
+<p><strong>run</strong>;</p>
+<p>*run the glimmix program treating the factor as fixed in order to;</p>
+<p>*get the meanplot to determine possible order of the polynomial;</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=cotton;</p>
+<p>class percent;</p>
+<p>model strength=percent;</p>
+<p>lsmeans percent/plot=meanplot(join);</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following plot</p>
+<p><img src="notes/qmd-conversion/media/media/image2.png" style="width:5.10694in;height:3.82986in"></p>
+<p>From the plot, it appears that there is not a linear relationship between tensile strength and percent cotton. The first model that we will try fitting is a quartic model</p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p>
+<p>are unknown parameters that need to be estimated and <em>e</em> is a random error term. There are two different methods for fitting the polynomial model.</p>
+<ul>
+<li><p>direct regression</p></li>
+<li><p>orthogonal polynomials</p></li>
+</ul>
+<p><strong>Direct regression</strong></p>
+<p>The direct regression method treats the treatment or explanatory variable as a regression, not an analysis of variance variable. Because we are treating our explanatory variable as a regression, it MUST NOT appear in the CLASS statement. The following SAS code fits a quartic model to the data using the regression method. Note that we ask for Type I as well as Type III tests. Type III tests are nonsensical in a regression setting, which we’ll see as we look at the output.</p>
+<p>*run the direct regression model with up to a quartic term;</p>
+<p>*note percent percent*percent percent*percent*percent percent*percent*percent*percent;</p>
+<p>*and percent|percent|percent|percent are equivalent;</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=cotton;</p>
+<p>model strength=percent percent*percent percent*percent*percent percent*percent*percent*percent/htype=<strong>1</strong>,<strong>3</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>percent 1 20 4.12 0.0559</p>
+<p>percent*percent 1 20 47.66 &lt;.0001</p>
+<p>percen*percen*percen 1 20 7.96 0.0105</p>
+<p>perc*perc*perc*perce 1 20 2.19 0.1549</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>percent 1 20 1.57 0.2242</p>
+<p>percent*percent 1 20 1.67 0.2115</p>
+<p>percen*percen*percen 1 20 1.88 0.1857</p>
+<p>perc*perc*perc*perce 1 20 2.19 0.1549</p>
+<p>The Type I Tests give the results from sequentially fitting the effects. It first fits the linear effect. So the F-value for the linear percent is the contribution of the <img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"> after accounting for the intercept <img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid">. After fitting the linear, it fits the quadratic effect. So here the F-value for the quadratic percent is the contribution of <img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"> over and beyond <img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid">. Then the cubic effect is fit and finally the quartic. Looking at our results, we see that the quadratic and cubic effects contributions are substantial, while the linear contribution is somewhat important. Even if the linear contribution had not been significant, because we are fitting the effects sequentially, we still keep that term in the model. Note that this reflects what we saw in our MEANPLOT.</p>
+<p>The Type III Tests give the results that are called partial or adjusted. Here, the contribution of each effect is tested after the contribution of all of the other effects in the model have been accounted for. For example, The linear test tests the contribution of <img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid">over and beyond<img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid">. This is nonsensical.</p>
+<p>Now we can go ahead and rerun the analyses, keeping the terms up to the highest order that has a significant contribution. In our example, this would be the cubic effect. Note that I’ve added the solution option. This tells SAS that I want it to print out the parameter estimates for the effects.</p>
+<p>*rerun the analyses dropping out the nonsignificant quartic term;</p>
+<p><strong>proc</strong> <strong>glimmix</strong>;</p>
+<p>model strength=percent|percent|percent/solution htype=<strong>1</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 59.5257 38.2927 21 1.55 0.1350</p>
+<p>percent -8.7257 5.0052 21 -1.74 0.0959</p>
+<p>percent*percent 0.4757 0.2081 21 2.29 0.0327</p>
+<p>percen*percen*percen -0.00760 0.002768 21 -2.75 0.0121</p>
+<p>Scale 8.6205 2.6604 . .</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>percent 1 21 3.90 0.0616</p>
+<p>percent*percent 1 21 45.12 &lt;.0001</p>
+<p>percen*percen*percen 1 21 7.54 0.0121</p>
+<p>These estimates are then used to construct the fitted model:</p>
+<p><img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></p>
+<p>The following SAS code plots the values predicted from our equation.</p>
+<p><strong>data</strong> ploty;</p>
+<p>do percent=<strong>15</strong> to <strong>35</strong> by <strong>5</strong>;</p>
+<p>y=<strong>59.5257</strong>-<strong>8.7257</strong>*percent+<strong>0.4757</strong>*percent*percent-<strong>0.00760</strong>*percent*percent*percent;</p>
+<p>output;</p>
+<p>end;</p>
+<p>symbol i=join; *tells sas that I want it to join the points with a line;</p>
+<p><strong>proc</strong> <strong>gplot</strong> data=ploty;</p>
+<p>plot y*percent;</p>
+<p><strong>run</strong>;</p>
+<p>Producing the following plot:</p>
+<p><img src="notes/qmd-conversion/media/media/image10.png" style="width:5.96111in;height:3.05556in"></p>
+<p>This plot is very similar to the LSMEANS plot that we produced earlier. Indicating that this model fits are data fairly well. Note that the range of percent that I am using is within the range that the experiment was completed. We cannot look at the predicted values outside of the range of the data that the data were study. For example, we can look at the prediction of strength using the above equation for predictions between 0 and 50 using the following SAS code:</p>
+<p><strong>data</strong> plotyw;</p>
+<p>do percent=<strong>0</strong> to <strong>50</strong> by <strong>5</strong>;</p>
+<p>y=<strong>59.5257</strong>-<strong>8.7257</strong>*percent+<strong>0.4757</strong>*percent*percent-<strong>0.00760</strong>*percent*percent*percent;</p>
+<p>output;</p>
+<p>end;</p>
+<p><strong>proc</strong> <strong>gplot</strong> data=plotyw;</p>
+<p>plot y*percent;</p>
+<p>Which produces the following plot</p>
+<p><img src="notes/qmd-conversion/media/media/image11.png" style="width:6.05139in;height:3.10208in"></p>
+<p>At the percents outside the “inference” space, we get nonsense strength values, such as -140. Only those values between 15 and 35 percent are within the “inference” space.</p>
+<p><strong>Orthogonal Polynomials</strong></p>
+<p>Orthogonal polynomials assume that the <strong><em>factor levels are equally spaced</em></strong> and involves testing orthogonal contrasts among the treatment factor levels. These contrasts measure</p>
+<ul>
+<li><p>linear</p></li>
+<li><p>quadratic</p></li>
+<li><p>cubic</p></li>
+<li><p>quartic</p></li>
+</ul>
+<p>polynomial effects. We start with the highest level contrast. If it is significant, we leave it in the model, as well as all of the other polynomial terms. If it is not significant, we drop it from the model and test the next highest order term. We do this until a term is found that is significant. We’ll look at how the orthogonal polynomials would be set up for our cotton example. There are a number of textbooks that have the coefficients that are needed for differing orders. We have 5 levels of treatment and they are evenly spaced. This means that we can look up to a quartic term. The following coefficients are the ones to use for t=5.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>X</strong></td>
+<td style="text-align: center;"><strong>P1</strong></td>
+<td style="text-align: center;"><strong>P2</strong></td>
+<td style="text-align: center;"><strong>P3</strong></td>
+<td style="text-align: center;"><strong>P4</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">-4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">-2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-2</td>
+<td style="text-align: center;">-4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>We use these coefficients in contrast statements, as in the following program for analyzing the cotton data:</p>
+<p><strong>proc</strong> <strong>glimmix</strong>;</p>
+<p>class percent;</p>
+<p>model strength=percent;</p>
+<p>contrast 'linear' percent -<strong>2</strong> -<strong>1</strong> <strong>0</strong> <strong>1</strong> <strong>2</strong>;</p>
+<p>contrast 'quadratic' percent <strong>2</strong> -<strong>1</strong> -<strong>2</strong> -<strong>1</strong> <strong>2</strong>;</p>
+<p>contrast 'cubic' percent -<strong>1</strong> <strong>2</strong> <strong>0</strong> -<strong>2</strong> <strong>1</strong>;</p>
+<p>contrast 'quartic' percent <strong>1</strong> -<strong>4</strong> <strong>6</strong> -<strong>4</strong> <strong>1</strong>; <strong>run</strong>;</p>
+<p>Which produces the following results:</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>percent 4 20 15.48 &lt;.0001</p>
+<p>Contrasts</p>
+<p>Num Den</p>
+<p>Label DF DF F Value Pr &gt; F</p>
+<p>linear 1 20 4.12 0.0559</p>
+<p>quadratic 1 20 47.66 &lt;.0001</p>
+<p>cubic 1 20 7.96 0.0105</p>
+<p>quartic 1 20 2.19 0.1549</p>
+<p>Note that these results are the same as we got with the direct regression method.</p>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

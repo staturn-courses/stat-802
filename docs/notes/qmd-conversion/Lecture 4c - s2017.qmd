@@ -1,0 +1,275 @@
+# Quantitative by Quantitative Factorials
+
+The previous example that we looked at involved factorials where one
+factor was quantitative and the second was qualitative. We'll now look
+at a factorial where both factors are quantitative.
+
+This experiment was a study on how the surface finish of a metal part is
+affected by the feed rate of the metal through the machine and the depth
+of cut. There are three feed rates (2, 2.5, and 3 ft/min) and four
+depths of cuts (.15, .18, .20, .25 mm). Therefore, feed rate could have
+a linear or quadratic effect, while the depth of cut could have a
+linear, quadratic or cubic effect. The classic way to model these types
+of data is with a second-order polynomial model or response surface.
+Rather than including all of the possible terms in the model, only terms
+up to second order are included and the rest of the possible interaction
+and higher order terms are put into a "lack-of-fit" term. So for our
+example the model would be
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+Where
+
+![](notes/qmd-conversion/media/media/image2.wmf) k=R or D is the
+quantitative level of that factor
+
+![](notes/qmd-conversion/media/media/image3.wmf) is the linear
+regression coefficient for the kth factor
+
+![](notes/qmd-conversion/media/media/image4.wmf) is the quadratic
+regression coefficient for the kth factor
+
+![](notes/qmd-conversion/media/media/image5.wmf) is the linear by linear
+interaction coefficent
+
+![](notes/qmd-conversion/media/media/image6.wmf) Lack of fit term that
+catches all of the higher-order main and interaction effects
+
+If the lack of fit term is significant, then we would want to partition
+it further.
+
+We can first look at the responses visually. The following SAS program
+reads in the data and plots the response surface using the lsmeans from
+the 12 treatment combinations. Note that the lofd and loff variables are
+the same as the d and f. We need to create these in order to include
+them in the class statement for including lack of fit.
+
+**data** finish;
+
+do f=**.2**,**.25**,**.3**;
+
+do d=**1.5**,**1.8**,**2.0**,**2.5**;
+
+> do rep=**1** to **3**;
+>
+> input surface @;
+>
+> lofd=d;
+>
+> loff=f;
+>
+> output;
+>
+> end;
+
+end;
+
+end;
+
+datalines;
+
+74 64 60 79 68 73 82 88 92 99 104 96
+
+92 86 88 98 104 88 99 108 95 104 110 99
+
+99 98 102 104 99 95 108 110 99 114 111 107
+
+;
+
+**proc** **glimmix**;
+
+class loff lofd;
+
+model surface=loff lofd loff\*lofd/htype=**1** s;
+
+lsmeans loff\*lofd;
+
+ods output lsmeans=lsmeans ;
+
+**run**;
+
+ods trace off;
+
+**run**;
+
+goptions colors=(black);
+
+**proc** **g3d** data=lsmeans;
+
+plot lofd\*loff=estimate;
+
+**run**;
+
+![](notes/qmd-conversion/media/media/image7.png){width="5.114583333333333in"
+height="2.5930555555555554in"}
+
+The plot shows a typical shape, where you can see the maximum and
+minimum responses. Any curvilinear profile is due to a quadratic main
+effect, while linear by linear terms account for the tilt.
+
+The following SAS program fits the model that we defined above,
+including the lack of fit term. Note that the loff and lofd terms need
+to be included in the class statement in order to do this. Note that the
+\@2 tells SAS to not fit higher than the linear by linear term.
+
+**proc** **glimmix** data=finish;
+
+class loff lofd;
+
+model surface=f\|f\|d\|d@**2** loff\*lofd/htype=**1**;
+
+**run**;
+
+The following output is produced:
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+f 1 23 99.11 \<.0001
+
+f\*f 1 23 6.34 0.0192
+
+d 1 23 68.14 \<.0001
+
+f\*d 1 23 13.79 0.0011
+
+d\*d 1 23 0.60 0.4466
+
+loff\*lofd 6 23 1.16 0.3608
+
+The p-value of 0.3608 tells us that there is no evidence of lack of fit
+from our second-order polynomial model. Additionally, the quadratic
+depth term is not significant, so can also be removed from the model.
+
+Notice that the df for error (DEN DF) is 23 instead of the 24 that we
+would expect (12\*(3-1)=24). I looked into this further and determined
+that there was a problem with SAS not being able to estimate the effect
+for the fixed 0.3 loff by 1.8 lofd effect (standard error estimated as
+0). This leads to losing a degree of freedom for the error.
+
+Parameter Estimates
+
+Standard
+
+Effect loff lofd Estimate Error DF t Value
+
+f -190.00 1264.44 23 -0.15
+
+f\*f 333.33 1557.40 23 0.21
+
+d -66.8031 221.82 23 -0.30
+
+f\*d 53.3333 254.32 23 0.21
+
+d\*d 13.5118 40.1093 23 0.34
+
+loff\*lofd 0.2 1.5 -35.7559 32.9625 23 -1.08
+
+loff\*lofd 0.2 1.8 -24.9583 17.3425 23 -1.44
+
+loff\*lofd 0.2 2 -10.0000 11.0125 23 -0.91
+
+loff\*lofd 0.2 2.5 0 . . .
+
+loff\*lofd 0.25 1.5 -15.0892 21.5134 23 -0.70
+
+loff\*lofd 0.25 1.8 -4.4250 7.9412 23 -0.56
+
+loff\*lofd 0.25 2 0 . . .
+
+loff\*lofd 0.25 2.5 0 . . .
+
+loff\*lofd 0.3 1.5 -7.7559 15.2258 23 -0.51
+
+loff\*lofd 0.3 1.8 -7.2250 0 23 -Infty
+
+loff\*lofd 0.3 2 0 . . .
+
+loff\*lofd 0.3 2.5 0 . . .
+
+Scale 30.3188 8.9405 . .
+
+We can rerun the analysis with only the significant terms and ask for
+the solutions, so that we can build the predicted response surface.
+
+**proc** **glimmix** data=finish;
+
+model surface=f\|f d f\*d/htype=**1** s;
+
+**run**;
+
+Parameter Estimates
+
+Standard
+
+Effect Estimate Error DF t Value Pr \> \|t\|
+
+Intercept -231.41 55.9055 31 -4.14 0.0002
+
+f 1642.08 402.95 31 4.08 0.0003
+
+f\*f -1950.00 768.74 31 -2.54 0.0164
+
+d 77.6887 15.4431 31 5.03 \<.0001
+
+f\*d -227.99 60.9650 31 -3.74 0.0007
+
+Scale 29.5481 7.5052 . . .
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+f 1 31 100.53 \<.0001
+
+f\*f 1 31 6.43 0.0164
+
+d 1 31 69.12 \<.0001
+
+f\*d 1 31 13.98 0.0007
+
+From these estimates we can build the response equation:
+
+![](notes/qmd-conversion/media/media/image8.wmf)
+
+Using the response equation, we can derive the response surface using
+the following program.
+
+**data** plotf;
+
+do depth=**1.5** to **2.5** by **.1**;
+
+do f=**.2** to **.30** by **.01**;
+
+pred=-**231.41**+**1642.08**\*f-**1950**\*f\*f+**77.6887**\*depth-**227.99**\*f\*depth;
+
+output;
+
+end;
+
+end;
+
+goptions colors=(black);
+
+**proc** **g3d** data=plotf;
+
+plot depth\*f=pred;
+
+**run**;
+
+Which produces the following plot:
+
+![](notes/qmd-conversion/media/media/image9.png){width="6.790277777777778in"
+height="2.9854166666666666in"}
+
+We can see the linear by linear interaction. As the feed rate increases,
+the linear effect of depth on surface finish. At the lower feed rate,
+there appears to be a greater linear effect than at the higher feed
+rate.
+
+# 

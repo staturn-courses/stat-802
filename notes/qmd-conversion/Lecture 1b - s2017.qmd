@@ -1,0 +1,242 @@
+## Purpose of Experimental design 
+
+### What will be covered in this course
+
+1.  Underlying principles -- must be addressed with every design
+
+- Experimental unit
+
+- Replication
+
+- Randomization
+
+- Blocking
+
+2.  Stating QUANTIFIABLE objectives
+
+3.  How to work through the process of designing an experiment
+
+- what are experimental resources needed
+
+- what is the target population
+
+- how to select the appropriate design
+
+- determine chance of success (power)
+
+4.  Analysis of experiment
+
+- PROC GLIMMIX
+
+5.  Writing up reports based on the results
+
+- focus on the science
+
+#### 
+
+#### What you should be able to do by the end of the semester
+
+1.  Sketch out a rough draft of an experimental design in order to
+    discuss with advisor AND statistician
+
+2.  Compute, interpret, and report the analyses of simple designs
+
+3.  Read journal articles and critique those using standard statistical
+    design
+
+4.  Converse intelligently with a statistician when more advanced
+    techniques are needed
+
+5.  Recognize that a statistician should ALWAYS be involved from the
+    planning stages on
+
+##### Experiment
+
+###### Experimental design is a body of knowledge and techniques
+
+- conduct better experiments
+
+- analyze data efficiently
+
+- connect the conclusions with the original objectives
+
+Steps to address
+
+1.  State Objectives -- specific -- everything follows this
+
+2.  Choose response
+
+3.  Choose factors and levels
+
+4.  Choose experimental plan
+
+5.  Perform the experiment (Data collection)
+
+6.  Analyze the data (Results and Discussion)
+
+7.  Draw conclusions and make recommendations
+
+- address the objective
+
+- clear and concise
+
+**Language of Experimental Design**
+
+**Experimental unit** -- smallest physical entity to which treatments
+are independently applied
+
+- Two observations are in the same EU if they both must receive the same
+  level of a treatment factor
+
+<!-- -->
+
+- sampling unit -- what is actually observed or measured
+
+  - size =\< experimental unit
+
+  - if mistaken for experimental unit, Pseudo-replication (most common
+    serious design error)
+
+**Replication** -- repetition of the basic experiment
+
+- \# of replications = \# of EU's per treatment combination
+
+<!-- -->
+
+- allows estimation of experimental error
+
+  - unit of measurement for determining statistical difference
+
+- allows more precise estimate of the mean
+
+# Randomization 
+
+- cornerstone underlying use of statistical methods in experimental
+  design-- statistical methods require observations be independently
+  distributed variables.
+
+  - usually makes assumption of independence valid
+
+  - Randomization requires random determination
+
+    - allocation of the experimental material
+
+    - order of individual runs or trials
+
+- Assists in "averaging out" the effects of other factors that might be
+  present.
+
+# Blocking -- EU's grouped -- variability of units within the group is less than the variability among all the EU's prior to grouping
+
+- Increase the precision of an experiment
+
+- treatments compared within the groups of EU's
+
+  - differences between treatments not confused with large differences
+    between experimental units
+
+**Design:**
+
+- Treatment Design
+
+  - which population of treatments I will examine
+
+  - controlled by the researcher
+
+  - factors - group or collection of treatments
+
+  - levels - specific treatments
+
+- Experimental Design (accommodates the Treatment Design)
+
+  - Arrangement of EU used to control experimental error
+
+  - who will receive which treatment
+
+  - researcher specifies the design
+
+  - randomization determines who is actually sampled
+
+- Randomization and Experimental Units
+
+  - two observations are in the same EU if they both must receive the
+    same level of a treatment factor
+
+  - the number of replications is the number of EU\'s per treatment
+    combination
+
+**Model:**
+
+A statistical model reflects the objectives and experimental and
+treatment designs of the study and consists of three parts:
+
+- location or expected value (µ or
+  ![](notes/qmd-conversion/media/media/image1.wmf), τ~j~)
+
+- dispersion or variances and covariances (σ^2^)
+
+- distribution (*e~ij~ \~* N(0*,* σ^2^))
+
+And we could write the model in two ways
+
+Cell means model:
+
+*y~ij~ =μ~i~* + *e~ij~*
+
+or treatment effects model:
+
+*y~ij~ = μ + τ~i~ + e~ij~*
+
+The statistical model determines the validity of different statistical
+procedures
+
+**Analysis:**
+
+- Determined by the objectives, design and statistical model
+
+- Specified prior to collecting the data, although it may change as you
+  learn more about the data
+
+- Estimates (usually means and variances)
+
+- Standard errors (standard deviations of an estimator)
+
+- Analysis of Variance - ANOVA
+
+  - summarizes major test and sources of variability
+
+**Report:**
+
+- Clear and concise
+
+- Include
+
+  - why you did it
+
+  - what you did
+
+  - what you learned
+
+We\'ll apply what we have been discussing in a Completely Randomized
+Design. As with each design we cover, we\'ll go through the following
+steps:
+
+1.  Objectives
+
+2.  Choose response and determine resources
+
+3.  Design
+
+    a.  Treatment design
+
+    b.  Experimental design
+
+4.  Model
+
+5.  Analysis
+
+    a.  Estimates
+
+    b.  ANOVA or T-Test
+
+6.  Conclusions

@@ -1,0 +1,12 @@
+---
+format: html
+---
+
+[Canvas](https://canvas.nebraska.edu) is used for the following:
+
+- Discussion/message board
+- Online quizzes
+- Submitting assignments/projects/tests
+- Checking final course grades
+
+All other material can be found on this webpage. If you wish to [email](mailto:twiederich2@unl.edu) me instead of using Canvas, please include your course number in the subject line. 

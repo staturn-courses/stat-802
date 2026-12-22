@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-2---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section"></a></li>
+  <li><a href="#the-standard-error-of-the-estimate-is" id="toc-the-standard-error-of-the-estimate-is" class="nav-link" data-scroll-target="#the-standard-error-of-the-estimate-is">The standard error of the estimate is</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"></a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"><img src="notes/qmd-conversion/media/media/image12.wmf" class="img-fluid"></a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"></a></li>
+  <li><a href="#the-above-t-tests-test-the-ho-with-the-alternative-.-this-is-a-two-tailed-test-because-the-alternative-can-be-either-greater-than-or-less-than-0.-therefore-the-95-ci-for-the-mean-fat-absorbed-by-the-doughnuts-prepared-in-fat-type-1-is" id="toc-the-above-t-tests-test-the-ho-with-the-alternative-.-this-is-a-two-tailed-test-because-the-alternative-can-be-either-greater-than-or-less-than-0.-therefore-the-95-ci-for-the-mean-fat-absorbed-by-the-doughnuts-prepared-in-fat-type-1-is" class="nav-link" data-scroll-target="#the-above-t-tests-test-the-ho-with-the-alternative-.-this-is-a-two-tailed-test-because-the-alternative-can-be-either-greater-than-or-less-than-0.-therefore-the-95-ci-for-the-mean-fat-absorbed-by-the-doughnuts-prepared-in-fat-type-1-is">The above t-tests, test the H<sub>o</sub>: <img src="notes/qmd-conversion/media/media/image13.wmf" class="img-fluid">, with the alternative <img src="notes/qmd-conversion/media/media/image14.wmf" class="img-fluid">. This is a two tailed test, because the alternative can be either greater than or less than 0. Therefore, the 95% CI for the mean fat absorbed by the doughnuts prepared in Fat type 1 is</a></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4"></a></li>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5"></a></li>
+  <li><a href="#treatment-comparisons" id="toc-treatment-comparisons" class="nav-link" data-scroll-target="#treatment-comparisons">Treatment Comparisons</a></li>
+  <li><a href="#contrasts" id="toc-contrasts" class="nav-link" data-scroll-target="#contrasts">Contrasts</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<p><strong>The Completely Randomized Design</strong></p>
+<p>The first experimental design that we will review is the completely randomized design or CRD. This is also referred to as a one-way design, since there is only one treatment factor. For one-way designs there are four basic treatment structures:</p>
+<ol type="1">
+<li><p>Unstructured (compare each pair of treatments)</p></li>
+<li><p>Control versus other treatments (for example standard treatment versus new test treatments)</p></li>
+<li><p>Quantitative (regression or response surface)</p></li>
+<li><p>Other structure</p></li>
+</ol>
+<p>These four treatment structures can be combined with different treatment designs (factorials) depending on the objectives of the research. We will address these in more detail later.</p>
+<p>We'll start our discussion of the CRD by going through an example, using the steps that we have covered earlier.</p>
+<p><strong>Doughnut example:</strong></p>
+<p>A doughnut manufacturer is interested in seeing if the type of fat used in frying doughnuts has any impact on the amount of fat absorbed by the doughnuts. He has two types of animal fat and two types of vegetable fats available that he would like to compare.</p>
+<p><strong>Objective:</strong></p>
+<p>Determine what if any impact type of fat used in frying doughnuts has on the amount of fat absorbed by the doughnuts. In particular, compare the two types of animal fats with two types of vegetable fats.</p>
+<p><strong>Resources and response:</strong></p>
+<ul>
+<li><p>4 fryers</p></li>
+<li><p>each fryer can fry 18 doughnuts at a time (batch=18 doughnuts)</p></li>
+<li><p>measure the amount of fat absorbed in each batch</p></li>
+</ul>
+<p><strong>Design:</strong></p>
+<ul>
+<li><p>Treatment Design – structured treatment design (other)</p>
+<ul>
+<li><p>population of treatments - Treatments will consist of four types of fat</p></li>
+<li><p>factors - type of fat</p></li>
+<li><p>levels - 1,2,3 and 4</p>
+<ul>
+<li><p>Fats 1 and 2 are animal fat</p></li>
+<li><p>Fats 3 and 4 are vegetable fat</p></li>
+</ul></li>
+</ul></li>
+<li><p>Experimental Design</p>
+<ul>
+<li><p>Run 6 batches of each fat in a Completely Randomized Design (<strong>n</strong>)</p>
+<ul>
+<li>Each fryer will be used 6 times</li>
+</ul></li>
+</ul></li>
+</ul>
+<p><strong>In Class Exercise:</strong> There are two scenarios for the experimental design presented. Discuss the pros and cons of each and decide which one you would use and why.</p>
+<p>Scenario I:</p>
+<ul>
+<li>Randomly assign fat to a fryer and fry up six batches</li>
+</ul>
+<p>Scenario II:</p>
+<ul>
+<li>Randomly select 6 of the 24 batches being prepared for each type of fat</li>
+</ul>
+<p>Possible Layout</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2" style="text-align: center;"><strong>Fryer</strong></td>
+<td colspan="6" style="text-align: center;"><strong>Batch</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;"><strong>6</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model:</strong></p>
+<p><strong>Formula:</strong></p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p><em>y<sub>ij</sub></em> amount of fat absorbed by the jth batch of doughnuts prepared using the ith fat</p>
+<p><em>µ</em> is the intercept amount of fat absorbed by the 24 batches of doughnuts</p>
+<p>τ<sub>i</sub> additional amount of fat absorbed on average by batches prepared using fat type <em>I</em> (effect of fat <em>i</em>)</p>
+<p><em>ε<sub>ij</sub></em> additional amount of fat absorbed by the jth batch of doughnuts prepared using the ith fat (Random error)</p>
+<p><strong>Expected value:</strong></p>
+<p><img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"></p>
+<p><strong>Dispersion:</strong></p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"></p>
+<p><strong>Distribution:</strong></p>
+<p>Normal</p>
+<p><strong>In class Exercise:</strong></p>
+<p>Write out in symbols the null and alternative hypotheses for the following specified objectives.</p>
+<ol type="1">
+<li><p>Are there differences among the four fats in the amount of fat absorbed?</p></li>
+<li><p>Do the vegetable fats differ from the animal fats in the amount of fat absorbed?</p></li>
+<li><p>The researcher also wants to know if there are differences between the two animal fats and between the two vegetable fats.</p></li>
+</ol>
+<p>SAS program to read in data and print;</p>
+<p>options ls=<strong>80</strong> ps=<strong>70</strong>;</p>
+<p><strong>*read in the doughnut data;</strong></p>
+<p><strong>data</strong> dough1;</p>
+<p>do type=<strong>1</strong> to <strong>4</strong>;</p>
+<p>input absorb @@;</p>
+<p>output;</p>
+<p>end;</p>
+<p>datalines;</p>
+<p><mark>164 178 175 155</mark></p>
+<p><mark>172 191 193 166</mark></p>
+<p><mark>168 197 178 149</mark></p>
+<p><mark>177 182 171 164</mark></p>
+<p><mark>156 185 163 170</mark></p>
+<p><mark>195 177 176 168</mark></p>
+<p><mark>;</mark></p>
+<p>title <strong>'Doughnut data'</strong>;</p>
+<p><strong>run</strong>;</p>
+<p><strong>proc</strong> <strong>print</strong>;</p>
+<p><strong>run</strong>;</p>
+<blockquote class="blockquote">
+<p>Obs type absorb</p>
+</blockquote>
+<p>1 1 164</p>
+<p>2 2 178</p>
+<p>3 3 175</p>
+<p>4 4 155</p>
+<p>5 1 172</p>
+<p>6 2 191</p>
+<p>7 3 193</p>
+<p>8 4 166</p>
+<p>9 1 168</p>
+<p>10 2 197</p>
+<p>11 3 178</p>
+<p>12 4 149</p>
+<p>13 1 177</p>
+<p>14 2 182</p>
+<p>15 3 171</p>
+<p>16 4 164</p>
+<p>17 1 156</p>
+<p>18 2 185</p>
+<p>19 3 163</p>
+<p>20 4 170</p>
+<p>21 1 195</p>
+<p>22 2 177</p>
+<p>23 3 176</p>
+<p>24 4 168</p>
+<p>We can create a plot of the data to see if there is any pattern of response by type of oil. The following SAS program creates a scatter plot. The first variable in the plot statement (absorb) indicates the vertical axis, while the second variable (type) indicates the horizontal axis.</p>
+<p><strong>*plot the response by type;</strong></p>
+<p><strong>proc</strong> <strong>plot</strong> data=dough1;</p>
+<p>plot absorb*type;</p>
+<p>Plot of absorb*type. Legend: A = 1 obs, B = 2 obs, etc.</p>
+<p>absorb |</p>
+<p>|</p>
+<p>200 +</p>
+<p>| A A</p>
+<p>| A</p>
+<p>| A</p>
+<p>| A</p>
+<p>| A</p>
+<p>180 +</p>
+<p>| A B C</p>
+<p>| A</p>
+<p>| A A</p>
+<p>| A B</p>
+<p>| A A A</p>
+<p>160 +</p>
+<p>| A A</p>
+<p>|</p>
+<p>| A</p>
+<p>|</p>
+<p>|</p>
+<p>140 +</p>
+<p>|</p>
+<p>---+--------------------+--------------------+--------------------+--</p>
+<p>1 2 3 4</p>
+<p>Type</p>
+<p><strong>ANOVA:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 43%">
+<col style="width: 10%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Source</strong></td>
+<td style="text-align: left;"><strong>Df</strong></td>
+<td style="text-align: left;"><strong>SS</strong></td>
+<td style="text-align: left;"><strong>MS</strong></td>
+<td style="text-align: left;"><strong>EMS</strong></td>
+<td style="text-align: left;"><strong>F</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Type of Fat</strong></td>
+<td style="text-align: left;">t-1=4-1=3</td>
+<td style="text-align: left;">SSTrt</td>
+<td style="text-align: left;">MST</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"></td>
+<td style="text-align: left;">MST/MSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Error</strong></td>
+<td style="text-align: left;">t(n-1)=4(6-1)=20</td>
+<td style="text-align: left;">SSError</td>
+<td style="text-align: left;">MSE</td>
+<td style="text-align: left;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: left;">nt-1=4*6-1=23</td>
+<td style="text-align: left;">SSTotal</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Two possible sources of variability between batches of doughnuts</p>
+<ul>
+<li><p>from different fats that were used</p></li>
+<li><p>between one batch of doughnuts and the next</p></li>
+</ul>
+<p>The <em>F</em> statistic is an estimate of <img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid"></p>
+<p>The null hypothesis H<sub>o</sub>:<img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid">or equivalently H<sub>o</sub>:<img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></p>
+<p>Under the null hypothesis <img src="notes/qmd-conversion/media/media/image10.wmf" class="img-fluid">and therefore <em>F</em> is an estimate of 1. If the null hypothesis is true, then <em>F</em> follows the <em>F</em><sub>t-1,t(n-1)</sub> distribution.</p>
+<p><strong>Analysis:</strong></p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p><strong>*type of fat is the treatment factor;</strong></p>
+<p>class type;</p>
+<p><strong>*this produces the basic ANOVA;</strong></p>
+<p>model absorb=type; *<strong>model equation:</strong> <img src="notes/qmd-conversion/media/media/image11.wmf" class="img-fluid">;</p>
+<p><strong>*produces "least square means" and LSD comparisons;</strong></p>
+<p>lsmeans type/ pdiff cl;</p>
+<p><strong>run</strong>;</p>
+<p>Model Information</p>
+<p>Data Set WORK.DOUGH1</p>
+<p>Response Variable absorb</p>
+<p>Response Distribution Gaussian</p>
+<p>Link Function Identity</p>
+<p>Variance Function Default</p>
+<p>Variance Matrix Diagonal</p>
+<p>Estimation Technique Restricted Maximum Likelihood</p>
+<p>Degrees of Freedom Method Residual</p>
+<p>Class Level Information</p>
+<p>Class Levels Values</p>
+<p>type 4 1 2 3 4</p>
+<p>Number of Observations Read 24</p>
+<p>Number of Observations Used 24</p>
+<p>Dimensions</p>
+<p>Covariance Parameters 1</p>
+<p>Columns in X 5</p>
+<p>Columns in Z 0</p>
+<p>Subjects (Blocks in V) 1</p>
+<p>Max Obs per Subject 24</p>
+<p>Optimization Information</p>
+<p>Optimization Technique None</p>
+<p>Parameters 5</p>
+<p>Lower Boundaries 1</p>
+<p>Upper Boundaries 0</p>
+<p>Fixed Effects Not Profiled</p>
+<p>Fit Statistics</p>
+<p>-2 Res Log Likelihood 156.21</p>
+<p>AIC (smaller is better) 166.21</p>
+<p>AICC (smaller is better) 170.49</p>
+<p>BIC (smaller is better) 171.19</p>
+<p>CAIC (smaller is better) 176.19</p>
+<p>HQIC (smaller is better) 167.18</p>
+<p>Pearson Chi-Square 2018.00</p>
+<p>Pearson Chi-Square / DF 100.90</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>type 3 20 5.41 0.0069</p>
+<p>type Least Squares Means</p>
+<p>Standard</p>
+<p>type Estimate Error DF t Value Pr &gt; |t| Alpha Lower Upper</p>
+<p>1 172.00 4.1008 20 41.94 &lt;.0001 0.05 163.45 180.55</p>
+<p>2 185.00 4.1008 20 45.11 &lt;.0001 0.05 176.45 193.55</p>
+<p>3 176.00 4.1008 20 42.92 &lt;.0001 0.05 167.45 184.55</p>
+<p>4 162.00 4.1008 20 39.50 &lt;.0001 0.05 153.45 170.55</p>
+<p>Differences of type Least Squares Means</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t| Alpha Lower Upper</p>
+<p>1 2 -13.0000 5.7994 20 -2.24 0.0365 0.05 -25.0974 -0.9026</p>
+<p>1 3 -4.0000 5.7994 20 -0.69 0.4983 0.05 -16.0974 8.0974</p>
+<p>1 4 10.0000 5.7994 20 1.72 0.1001 0.05 -2.0974 22.0974</p>
+<p>2 3 9.0000 5.7994 20 1.55 0.1364 0.05 -3.0974 21.0974</p>
+<p>2 4 23.0000 5.7994 20 3.97 0.0008 0.05 10.9026 35.0974</p>
+<p>3 4 14.0000 5.7994 20 2.41 0.0255 0.05 1.9026 26.0974</p>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"></h2>
+</section>
+<section id="the-standard-error-of-the-estimate-is" class="level2">
+<h2 class="anchored" data-anchor-id="the-standard-error-of-the-estimate-is">The standard error of the estimate is</h2>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1"></h2>
+</section>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2"><img src="notes/qmd-conversion/media/media/image12.wmf" class="img-fluid"></h2>
+</section>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3"></h2>
+</section>
+<section id="the-above-t-tests-test-the-ho-with-the-alternative-.-this-is-a-two-tailed-test-because-the-alternative-can-be-either-greater-than-or-less-than-0.-therefore-the-95-ci-for-the-mean-fat-absorbed-by-the-doughnuts-prepared-in-fat-type-1-is" class="level2">
+<h2 class="anchored" data-anchor-id="the-above-t-tests-test-the-ho-with-the-alternative-.-this-is-a-two-tailed-test-because-the-alternative-can-be-either-greater-than-or-less-than-0.-therefore-the-95-ci-for-the-mean-fat-absorbed-by-the-doughnuts-prepared-in-fat-type-1-is">The above t-tests, test the H<sub>o</sub>: <img src="notes/qmd-conversion/media/media/image13.wmf" class="img-fluid">, with the alternative <img src="notes/qmd-conversion/media/media/image14.wmf" class="img-fluid">. This is a two tailed test, because the alternative can be either greater than or less than 0. Therefore, the 95% CI for the mean fat absorbed by the doughnuts prepared in Fat type 1 is</h2>
+<p><img src="notes/qmd-conversion/media/media/image15.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image16.wmf" class="img-fluid"></p>
+<p>Which agrees with what was calculated by SAS. We can also construct the CI's for differences between two treatment means for this experiment.</p>
+<p><img src="notes/qmd-conversion/media/media/image17.wmf" class="img-fluid"><img src="notes/qmd-conversion/media/media/image18.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image19.wmf" class="img-fluid"></p>
+</section>
+<section id="section-4" class="level1">
+<h1></h1>
+<p>Which also agrees with the CI calculated by SAS.</p>
+<p>Model Adequacy</p>
+<p>The above analysis depends on the following assumptions</p>
+<ul>
+<li>observations are adequately described by the model</li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image20.wmf" class="img-fluid"></p>
+</blockquote>
+<ul>
+<li><p>experimental errors</p>
+<ul>
+<li><p>are independent</p></li>
+<li><p>are normally distributed with mean zero</p></li>
+<li><p>and have a common variance for all treatment groups</p></li>
+</ul></li>
+</ul>
+<p>If any of these assumptions are not valid, then the estimates of the treatment means and tests of significance from the ANOVA will be affected.</p>
+<p>We’ll now look at procedures to test for violation of the basic assumptions and for the adequacy of the proposed model.</p>
+<p><strong>Residuals as basis of diagnostic tools</strong></p>
+<p>Violations of our assumptions can be easily investigated by examining the residuals. Residuals are computed for each observation and are estimates of the experimental error. The residual for observation <em>j</em> in treatment <em>i</em> is defined as follows</p>
+<p><img src="notes/qmd-conversion/media/media/image21.wmf" class="img-fluid"></p>
+<p>Examining residuals should be an automatic part of the analysis of variance. The residuals can provide a visual evaluation of the assumptions of common variance and the normal distribution of the experimental error.</p>
+<p><strong>Plots to check normality assumption</strong></p>
+<p>The first visual evaluation is a check of the normality using plots of the residuals.</p>
+<p>ods graphics on;</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=dough1 plot=residualpanel;</p>
+<p>class type;</p>
+<p>model absorb=type;</p>
+<p>random _residual_/group=type;</p>
+<p>covtest homogeneity;</p>
+<p>output out=outd pred=pred residual=resid;</p>
+<p><strong>run</strong>;</p>
+<p>ods graphics off;</p>
+<p><strong>run</strong>;</p>
+<p>The “ods graphics on” tells SAS you want graphics produced. The RESIDUALPANEL option produces a set of residual plots. The RANDOM _RESIDUAL_ statement tells SAS that you want it to estimate a residual variance for each treatment group. The COVTEST produces the likelihood ratio test statistic for testing the homogeneity of variance assumptions, which is a chi-squared statistic with degrees of freedom determined by the difference between the number of variances under the assumption that the variances are not equal (4 treatments in this case) minus the number of variances under the null hypothesis of equality (one variance). So our degrees of freedom will be 3. The output statement produces the dataset pred which contains the residual values as well as the linear predictor based on the linear model.</p>
+<p>We’ll now look at the output from the various statements. First we’ll look at what the PLOT=RESIDUALPANEL produces.</p>
+<p><img src="notes/qmd-conversion/media/media/image22.png" style="width:5.29375in;height:3.96042in"></p>
+<p>The upper left-hand plot shows the residuals plotted against the linear predictor. The other three plots give information on the normality assumption. The upper right-hand plot shows that the residuals are fairly close to normally distributed. The bottom left-hand plot is called a normal probability plot. If the observed residuals follow the straight line fairly closely, then the data are close to normally distributed. The final box plot plots the quartiles, as well as the mean. The mean and the median are close, also indicating normality. Note that large departures indicate lack of normality.</p>
+<p>The pred dataset contains the following:</p>
+<p>Obs type absorb pred resid</p>
+<p>1 1 164 172 -8</p>
+<p>2 2 178 185 -7</p>
+<p>3 3 175 176 -1</p>
+<p>4 4 155 162 -7</p>
+<p>5 1 172 172 -0</p>
+<p>6 2 191 185 6</p>
+<p>where pred is the linear predictor, which is the treatment mean with the above model.</p>
+<p>The UNIVARIATE procedure in SAS can also be used to check for nonnormality using the pred dataset. The following code produces a stem-and-leaf plot of the residuals, a normal probability plot, as well as the Shapiro-Wilk statistics.</p>
+<p><strong>proc</strong> <strong>univariate</strong> data=outd plot normal;</p>
+<p>var resid;</p>
+<p><strong>run</strong>;</p>
+<p>Tests for Normality</p>
+<p>Test --Statistic--- -----p Value------</p>
+<p>Shapiro-Wilk W 0.972165 Pr &lt; W 0.7205</p>
+<p>The Shapiro-Wilk test is the most commonly used test for normality. A highly significant p-value would indicate that there may be a problem with non-normality. The above p-value of 0.7205 indicates that our data do not deviate significantly from normality, which agrees with the plots that we saw earlier. If there is a large departure from normality, then the data need to be analyzed using the distribution which it appears to be sampled from. For example, count data may follow a Poisson or negative binomial distribution, while proportion data may follow a binomial distribution. In the past, researchers used transformations of the data in order to have the errors follow a normal distribution. However, the interpretation of the results were not straightforward, since the analyses were performed on the transformed data and not the data on the original scale. PROC GLIMMIX allows us to model our errors with different distributions. We won’t be covering that in this course.</p>
+<p><strong>Evaluating homogeneous variance assumptions</strong></p>
+<p>The other assumption that we can evaluate is the assumption of homogeneous variances or constant variances among the treatments. This is tested with the likelihood ratio test produced by the RANDOM and COVTEST statements discussed earlier. Following is the output from these two statements.</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Group Estimate Error</p>
+<p>Residual (VC) type 1 178.00 112.58</p>
+<p>Residual (VC) type 2 60.4000 38.2003</p>
+<p>Residual (VC) type 3 97.6000 61.7277</p>
+<p>Residual (VC) type 4 67.6000 42.7540</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>type 3 20 8.39 0.0008</p>
+<p>Tests of Covariance Parameters</p>
+<p>Based on the Restricted Likelihood</p>
+<p>Label DF -2 Res Log Like ChiSq Pr &gt; ChiSq Note</p>
+<p>Homogeneity 3 156.21 1.90 0.5942 DF</p>
+<p>DF: P-value based on a chi-square with DF degrees of freedom.</p>
+<p>The covariance parameter estimates are the estimates of the variances for each of the four treatments along with their standard errors. Notice that the estimates appear to be quite different. However, because there are so few observations going into the estimates for each of these, the standard errors are very large. The test of homogeneity is the likelihood ratio test and shows based on the chi-square of 1.90 and p-value of 0.5942 that we don’t have sufficient evidence to reject the null hypothesis of homogeneous variances. So for these data our assumption of identically-distributed holds.</p>
+</section>
+<section id="section-5" class="level1">
+<h1></h1>
+</section>
+<section id="treatment-comparisons" class="level1">
+<h1>Treatment Comparisons</h1>
+<p>From the previous PROC GLIMMIX results, we were able to reject the null hypothesis that the four treatment effects were the same and conclude that type of fat does affect the average amount of fat absorbed. However, exactly which means differ is not specified. We can now look at the other hypotheses that we specified earlier:</p>
+<ul>
+<li><p>Is there a difference between animal and vegetable fats?</p></li>
+<li><p>Is there a difference between the two types of animal fats?</p></li>
+<li><p>Is there a difference between the two types of vegetable fats?</p></li>
+</ul>
+</section>
+<section id="contrasts" class="level1">
+<h1>Contrasts</h1>
+<p>If the overall treatment F-test is significant, we can construct contrasts to address other comparisons of interest. From 801 we learned that a contrast is a linear function of effects in the model</p>
+<p><img src="notes/qmd-conversion/media/media/image23.wmf" class="img-fluid"> or <img src="notes/qmd-conversion/media/media/image24.wmf" class="img-fluid"></p>
+<p>such that <img src="notes/qmd-conversion/media/media/image25.wmf" class="img-fluid"></p>
+<p>The contrast must also be meaningful in terms of the objective of the experiment.</p>
+<p>Estimates of the contrast are obtained by substituting in the sample means</p>
+<p><img src="notes/qmd-conversion/media/media/image26.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image27.wmf" class="img-fluid">while standard errors are obtained by standard deviation of the estimate</p>
+<p><img src="notes/qmd-conversion/media/media/image28.wmf" class="img-fluid"></p>
+<p>A confidence interval around the estimate of the contrast would be</p>
+<p><img src="notes/qmd-conversion/media/media/image29.wmf" class="img-fluid"></p>
+<p>The confidence interval and point estimates address the question, how big is the difference.</p>
+<p>There are many different types of contrasts that a researcher can consider to use. What we use depends on which of the four basic treatment structure is used.</p>
+<p><strong>Unstructured Treatment Designs</strong></p>
+<p><strong>All pairwise comparisons</strong></p>
+<p>There are several methods for all pairwise comparisons. The simplest of these is the least significant difference (LSD) or unprotected LSD. Although easy, the Type I error rate can be badly inflated. Fisher's protected LSD is more conservative. With Fisher's you do not look at the pairwise comparisons unless the overall treatment F is significant. Even so, the Type I error rate can still be inflated. Even though our doughnut example has a structured treatment, we’ll look at the SAS code to run the LSD. The PLOT=DIFFPLOT produces a diffogram.</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class type;</p>
+<p>model absorb=type;</p>
+<p>lsmeans type/pdiff cl lines plot=diffplot;</p>
+<p>run;</p>
+<p>type Least Squares Means</p>
+<p>Standard</p>
+<p>type Estimate Error DF t Value Pr &gt; |t| Alpha Lower Upper</p>
+<p>1 172.00 4.1008 20 41.94 &lt;.0001 0.05 163.45 180.55</p>
+<p>2 185.00 4.1008 20 45.11 &lt;.0001 0.05 176.45 193.55</p>
+<p>3 176.00 4.1008 20 42.92 &lt;.0001 0.05 167.45 184.55</p>
+<p>4 162.00 4.1008 20 39.50 &lt;.0001 0.05 153.45 170.55</p>
+<p>The GLIMMIX Procedure</p>
+<p>Differences of type Least Squares Means</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t|</p>
+<p>1 2 -13.0000 5.7994 20 -2.24 0.0365</p>
+<p>1 3 -4.0000 5.7994 20 -0.69 0.4983</p>
+<p>1 4 10.0000 5.7994 20 1.72 0.1001</p>
+<p>2 3 9.0000 5.7994 20 1.55 0.1364</p>
+<p>2 4 23.0000 5.7994 20 3.97 0.0008</p>
+<p>3 4 14.0000 5.7994 20 2.41 0.0255</p>
+<p>For the unprotected LSD, we look at the differences of trt least squares means. For the Fisher’s protected LSD, we need to first look at the overall treatment hypothesis. If we reject the overall hypothesis, then we can go ahead and look at the LSDs above.</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>type 3 20 5.41 0.0069</p>
+<p>We do reject the overall treatment hypothesis, so can look at the individual pairwise comparisons. The diffogram below is a graphical way of looking at the differences among the treatments</p>
+<p><img src="notes/qmd-conversion/media/media/image30.png" style="width:3.44028in;height:3.44028in"></p>
+<p>We also asked SAS to produce the multiple range test with the lines. SAS ranks the means and then tests in order the lowest mean with the highest, then the lowest mean with the next highest, until the differences are no longer statistically significant.</p>
+<p>T Grouping for type Least Squares Means (Alpha=0.05)</p>
+<p>LS-means with the same letter are not significantly different.</p>
+<p>type Estimate</p>
+<p>2 185.00 A</p>
+<p>A</p>
+<p>3 176.00 B A</p>
+<p>B</p>
+<p>1 172.00 B C</p>
+<p>C</p>
+<p>4 162.00 C</p>
+<p>Remember that the LSD and multiple rage approaches are only appropriate for unstructured treatment designs.</p>
+<p><strong>Multiple comparisons</strong></p>
+<p>If more than one comparison is made among the treatment means, then we have multiple comparisons which can lead to the problem of multiplicity. Multiplicity is the risk in Type I error associated with testing multiple hypotheses. The significance level of a Type I error for a single test is called a <em>comparison-wise</em> error rate. If we have multiple tests, the Type I errors for these tests accumulate. This accumulated rate is called the <em>experiment-wise</em> Type I error rate or the risk of making at least one Type I error among the group of comparisons in the experiment. The following formula shows the relationship between the number of independent or orthogonal comparisons (c) and the experiment-wise error rate (α<sub>ew</sub>) and the comparison-wise error rate (α<sub>c</sub>)</p>
+<p><img src="notes/qmd-conversion/media/media/image31.wmf" class="img-fluid"></p>
+<p>So for the four treatments that we have in our example, if we do one independent test for each treatment degree of freedom (three), the experiment-wise error rate is</p>
+<p><img src="notes/qmd-conversion/media/media/image32.wmf" class="img-fluid"></p>
+<p>We could control this by setting the experiment-wise error rate to .05 and solving for the comparison-wise error rate for c=3, which would be 0.017. We would then use 0.017 as our critical value for the independent treatment comparisons. However, if the comparisons are not independent (also known as orthogonal), which is the case when we do all treatment comparisons or do a multiple range test, then the experiment-wise error rate is actually larger than what we would get from the above equation.</p>
+<p>There are a large number of multiple comparison procedures available which control for the <em>experiment-wise</em> Type I error rate, including Scheffé, Duncan, Student-Newman-Keuls, etc).</p>
+<p>Tukey developed a procedure for providing a strong <em>experiment-wise</em> error rate. It is sometimes called the Honestly Significant Difference and is based on the Studentized range statistic. The SAS code for Tukey's is:</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class type;</p>
+<p>model absorb=type;</p>
+<p>lsmeans type/pdiff cl adjust=tukey plot=diffplot;</p>
+<p>run;</p>
+<p>type Least Squares Means</p>
+<p>Standard</p>
+<p>type Estimate Error DF t Value Pr &gt; |t| Alpha Lower Upper</p>
+<p>1 172.00 4.1008 20 41.94 &lt;.0001 0.05 163.45 180.55</p>
+<p>2 185.00 4.1008 20 45.11 &lt;.0001 0.05 176.45 193.55</p>
+<p>3 176.00 4.1008 20 42.92 &lt;.0001 0.05 167.45 184.55</p>
+<p>4 162.00 4.1008 20 39.50 &lt;.0001 0.05 153.45 170.55</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Tukey</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t| Adj P Alpha</p>
+<p>1 2 -13.0000 5.7994 20 -2.24 0.0365 0.1462 0.05</p>
+<p>1 3 -4.0000 5.7994 20 -0.69 0.4983 0.8998 0.05</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Tukey</p>
+<p>Adj Adj</p>
+<p>type _type Lower Upper Lower Upper</p>
+<p>1 2 -25.0974 -0.9026 -29.2320 3.2320</p>
+<p>1 3 -16.0974 8.0974 -20.2320 12.2320</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t| Adj P Alpha</p>
+<p>1 4 10.0000 5.7994 20 1.72 0.1001 0.3378 0.05</p>
+<p>2 3 9.0000 5.7994 20 1.55 0.1364 0.4271 0.05</p>
+<p>2 4 23.0000 5.7994 20 3.97 0.0008 0.0039 0.05</p>
+<p>3 4 14.0000 5.7994 20 2.41 0.0255 0.1066 0.05</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Tukey</p>
+<p>Adj Adj</p>
+<p>type _type Lower Upper Lower Upper</p>
+<p>1 4 -2.0974 22.0974 -6.2320 26.2320</p>
+<p>2 3 -3.0974 21.0974 -7.2320 25.2320</p>
+<p>2 4 10.9026 35.0974 6.7680 39.2320</p>
+<p>3 4 1.9026 26.0974 -2.2320 30.2320</p>
+<p>Tukey Grouping for type Least Squares Means (Alpha=0.05)</p>
+<p>LS-means with the same letter are not significantly different.</p>
+<p>type Estimate</p>
+<p>2 185.00 A</p>
+<p>A</p>
+<p>3 176.00 B A</p>
+<p>B A</p>
+<p>1 172.00 B A</p>
+<p>B</p>
+<p>4 162.00 B</p>
+<p>Notice that we now get both the Tukey adjusted confidence interval and probabilities as well as the LSD. The Tukey results are more conservative as seen by the range of the confidence intervals as well as the p-values. With the Tukey adjustment, there is no longer a difference between fats 3 and 4. We can see this also in the diffogram.</p>
+<p><img src="notes/qmd-conversion/media/media/image33.png" style="width:4.29028in;height:4.29028in"></p>
+<p><strong>Note on Orthogonal or Independent comparisons:</strong></p>
+<p>In our comparison of experiment-wise and comparison-wise error rates, we talked about how this formula worked for only a set of orthogonal or independent (t-1) comparisons. Not every set of comparisons that we can write are orthogonal. Orthogonality means that one contrast conveys no information about the other.</p>
+<p>Consider two linear contrasts <img src="notes/qmd-conversion/media/media/image34.wmf" class="img-fluid"> and <img src="notes/qmd-conversion/media/media/image35.wmf" class="img-fluid">. If <img src="notes/qmd-conversion/media/media/image36.wmf" class="img-fluid">, then the contrasts <img src="notes/qmd-conversion/media/media/image37.wmf" class="img-fluid"> and <img src="notes/qmd-conversion/media/media/image38.wmf" class="img-fluid">are orthogonal (independent). If you use a full set of (<em>t</em>-1) contrasts and they are orthogonal, then their sum of squares add to the sum of squares for the model or treatments.</p>
+<p>For our doughnut example, the researcher was interested in the following three contrasts:</p>
+<ul>
+<li>Is there a difference between animal and vegetable fats?</li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image39.wmf" class="img-fluid">, which gives us the coefficients 1 1 -1 -1</p>
+</blockquote>
+<ul>
+<li>Is there a difference between the two types of animal fats?</li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image40.wmf" class="img-fluid">, which gives us the coefficients 1 -1 0 0</p>
+</blockquote>
+<ul>
+<li>Is there a difference between the two types of vegetable fats?</li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image41.wmf" class="img-fluid">, which gives us the coefficients 0 0 1 -1.</p>
+</blockquote>
+<p>We can check if the first and second are orthogonal:</p>
+<p>(1)(1)+(1)(-1)+(-1)(0)+(-1)(0)=0, checks</p>
+<p>First and third</p>
+<p>(1)(0)+(1)(0)+(-1)(1)+(-1)(-1)=0, checks</p>
+<p>Finally second and third</p>
+<p>(1)(0)+(-1)(0)+(0)(1)+(0)(-1)=0, checks</p>
+<p>So our three contrasts of interest are orthogonal.</p>
+<p><strong>In Class Exercise:</strong></p>
+<p>Determine if the following set of contrasts for the doughnut example are orthogonal</p>
+<p><img src="notes/qmd-conversion/media/media/image42.wmf" class="img-fluid"></p>
+<p><strong>Planned contrasts or treatment designs with structure</strong></p>
+<p>The three treatment structures that cover this are</p>
+<ol type="1">
+<li><p>Control vs experimental</p></li>
+<li><p>Quantitative</p></li>
+<li><p>Structured</p></li>
+</ol>
+<p><strong>Multiple comparison with a control</strong></p>
+<p>Dunnett's test is a modification of the two-sample t-test that is used when all of the other treatments are tested against a control. Thus, there are t-1 comparisons made. Note that unless otherwise specified, SAS will assume that the first treatment level (alphabetically or numerically) is the control. We’ll use the doughnut example and pretend that Type 4 is the control fat.</p>
+<p>The SAS code for a Dunnett's test would be:</p>
+<p><strong>lsmeans trt/diff=control(‘4’) cl adjust=dunnett plot=controlplot;</strong></p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Dunnett</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t| Adj P Alpha</p>
+<p>1 4 10.0000 5.7994 20 1.72 0.1001 0.2314 0.05</p>
+<p>2 4 23.0000 5.7994 20 3.97 0.0008 0.0021 0.05</p>
+<p>3 4 14.0000 5.7994 20 2.41 0.0255 0.0646 0.05</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Dunnett</p>
+<p>Adj Adj</p>
+<p>type _type Lower Upper Lower Upper</p>
+<p>1 4 -2.0974 22.0974 -4.7326 24.7326</p>
+<p>2 4 10.9026 35.0974 8.2674 37.7326</p>
+<p>3 4 1.9026 26.0974 -0.7326 28.7326</p>
+<p><img src="notes/qmd-conversion/media/media/image43.png" style="width:4.40694in;height:3.30486in"></p>
+<p><strong>Treatment designs with structure</strong></p>
+<p>For our doughnut experiment, the researcher specifically wanted to compare the two types of animal fat with the two types of vegetable fat. Additionally, he wanted to see if there were differences in fat absorbed within the animal and vegetable fats. These are considered pre-planned comparisons or treatment designs with structure. If comparisons are selected after examining the data, most researchers would construct tests that correspond to large observed differences in the means. These differences could be due to a real treatment effect or due to random error. Picking the largest differences to compare will inflate the Type I error of the test, because in an unusually high percentage of the comparisons selected, the observed differences will be the result of error. If you do want to look at comparisons suggested by the data, then you want to replace the <em>t</em> test with a very conservative test called the Scheffé test</p>
+<p><img src="notes/qmd-conversion/media/media/image44.wmf" class="img-fluid"> Which is a test based on the overall critical value of F. Here is the SAS code for our doughnut example and the pertinent output:</p>
+<p>Now we will look at the PROC GLIMMIX code to look at the concept of contrasts</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class type;</p>
+<p>model absorb=type;</p>
+<p>lsmeans type/pdiff cl adjust=scheffe plot=diffplot;</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Scheffe</p>
+<p>Standard</p>
+<p>type _type Estimate Error DF t Value Pr &gt; |t| Adj P Alpha Lower Upper</p>
+<p>1 2 -13.0000 5.7994 20 -2.24 0.0365 0.2044 0.05 -25.0974 -0.9026</p>
+<p>1 3 -4.0000 5.7994 20 -0.69 0.4983 0.9229 0.05 -16.0974 8.0974</p>
+<p>1 4 10.0000 5.7994 20 1.72 0.1001 0.4171 0.05 -2.0974 22.0974</p>
+<p>2 3 9.0000 5.7994 20 1.55 0.1364 0.5070 0.05 -3.0974 21.0974</p>
+<p>2 4 23.0000 5.7994 20 3.97 0.0008 0.0078 0.05 10.9026 35.0974</p>
+<p>3 4 14.0000 5.7994 20 2.41 0.0255 0.1553 0.05 1.9026 26.0974</p>
+<p>Differences of type Least Squares Means</p>
+<p>Adjustment for Multiple Comparisons: Scheffe</p>
+<p>Adj Adj</p>
+<p>type _type Lower Upper</p>
+<p>1 2 -30.6813 4.6813</p>
+<p>1 3 -21.6813 13.6813</p>
+<p>1 4 -7.6813 27.6813</p>
+<p>2 3 -8.6813 26.6813</p>
+<p>2 4 5.3187 40.6813</p>
+<p>3 4 -3.6813 31.6813</p>
+<p><img src="notes/qmd-conversion/media/media/image45.png" style="width:3.75486in;height:3.75486in"></p>
+<p>The following table contains the different confidence intervals for Treatment 1 vs 4 from the different adjustments covered.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 32%">
+<col style="width: 32%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Adjustment type</strong></td>
+<td style="text-align: left;"><strong>Lower CL</strong></td>
+<td style="text-align: left;"><strong>Upper CL</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unadjusted</td>
+<td style="text-align: left;">-2.0974</td>
+<td style="text-align: left;">22.0974</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tukey</td>
+<td style="text-align: left;">-6.2320</td>
+<td style="text-align: left;">26.2320</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dunnett</td>
+<td style="text-align: left;">-4.7326</td>
+<td style="text-align: left;">24.7326</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scheffe</td>
+<td style="text-align: left;">-7.6813</td>
+<td style="text-align: left;">27.6813</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that the Scheffe is the most conservative, which means it is the best at controlling for the experiment-wise error rate, while the Dunnett and Tukey adjustment methods are moderate. Which, if any of these adjustments should you use? Is it more important to control the comparison-wise or experiment-wise error rate? Keep in mind that the more conservative the adjustment, the less power you will have to detect a difference if it truly exists. We’ll talk more about power later.</p>
+<p><strong>Contrasts</strong></p>
+<p>We are now going to look at the contrasts for the hypotheses of interest from our doughnut example. Notice that I have both estimate statements and contrast statements.</p>
+<ul>
+<li><p>The contrast statement only provides a test that the contrast is equal to 0.</p></li>
+<li><p>The estimate statement gives a test that the contrast is equal to 0, as well as an estimate of the contrast and a standard error that can be used to construct confidence intervals.</p></li>
+</ul>
+<p>PROC GLIMMIX also allows you to use multiplicity adjustment procedures for multiple degree of freedom estimate statements. In our code, we have a 3 df estimate testing the control versus each of the others. This is similar to the Dunnett adjustment. There is no Dunnett adjustment available. The closest adjustment is the Sidak. You can also estimate the multiple df tests using the LSMESTIMATE statement with the joint option. This produces an estimate of each of the differences and then determines an overall joint test. Note that the joint test gives you the same test as from the ANOVA.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=dough1;</p>
+<p>class type;</p>
+<p>model absorb=type;</p>
+<p>estimate "Wrong animal vs veg" type <strong>1</strong> <strong>1</strong> -<strong>1</strong> -<strong>1</strong>;</p>
+<p>estimate "1 animal vs veg" type <strong>1</strong> <strong>1</strong> -<strong>1</strong> -<strong>1</strong> /divisor=<strong>2</strong>;</p>
+<p>estimate "2 animal vs veg" type <strong>.5</strong> <strong>.5</strong> -<strong>.5</strong> -<strong>.5</strong>;</p>
+<p>estimate "first 3 vs last" type <strong>.33</strong> <strong>.33</strong> <strong>.33</strong> -<strong>1</strong>;</p>
+<p>estimate "first 3 vs last" type <strong>1</strong> <strong>1</strong> <strong>1</strong> -<strong>3</strong>/divisor=<strong>3</strong>;</p>
+<p>estimate "1 vs 2" type <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>;</p>
+<p>estimate "1 vs 3" type <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>;</p>
+<p>estimate "1 vs 4" type <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong>;</p>
+<p>estimate "3 vs 4" type <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong>;</p>
+<p>estimate "1 vs 2 " type <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>"1 vs 3 " type <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>,</p>
+<p>"1 vs 4 " type <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong>/adjust=sidak;</p>
+<p>lsmestimate type "1 vs 2 " <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>"1 vs 3 " <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>,</p>
+<p>"1 vs 4 " <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong>/joint;</p>
+<p>contrast "animal vs veg" type <strong>1</strong> <strong>1</strong> -<strong>1</strong> -<strong>1</strong>;</p>
+<p>contrast "1 vs 2" type <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>;</p>
+<p>contrast "1 vs 3" type <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>;</p>
+<p>contrast "1 vs 4" type <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong>;</p>
+<p>contrast "3 vs 4" type <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong>;</p>
+<p>contrast "1 v 2 and 3 v 4" type <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>type <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong>;</p>
+<p>contrast "3 df model" type <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>type <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>,</p>
+<p>type <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>Following is the relevant SAS output from running the above program.</p>
+<p>Estimates</p>
+<p>Standard</p>
+<p>Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Wrong animal vs veg 19.0000 8.2016 20 2.32 0.0313</p>
+<p>1 animal vs veg 9.5000 4.1008 20 2.32 0.0313</p>
+<p>2 animal vs veg 9.5000 4.1008 20 2.32 0.0313</p>
+<p>Notice that the estimates are not the same, because the estimate statement is sensitive to the coefficients.</p>
+<p><img src="notes/qmd-conversion/media/media/image46.wmf" class="img-fluid"> <img src="notes/qmd-conversion/media/media/image47.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image48.wmf" class="img-fluid"></p>
+<p>first 3 vs last Non-est . . . .</p>
+<p>first 3 vs last 15.6667 4.7352 20 3.31 0.0035</p>
+<p>The first estimate, where we put in .33 is non-est, because .33 times 3 is not 1 and our coefficients have to add to zero. Using the divisor=3, allows us to have the correct coefficients.</p>
+<p>1 vs 2 -13.0000 5.7994 20 -2.24 0.0365</p>
+<p>1 vs 3 -4.0000 5.7994 20 -0.69 0.4983</p>
+<p>1 vs 4 10.0000 5.7994 20 1.72 0.1001</p>
+<p>3 vs 4 14.0000 5.7994 20 2.41 0.0255</p>
+<p>The t-values and probability values for these estimates are exactly the same as for the comparable contrast statements. However, the estimate statement, also gives us the estimate for the contrast.</p>
+<p>Estimates</p>
+<p>Adjustment for Multiplicity: Sidak</p>
+<p>Standard</p>
+<p>Label Estimate Error DF t Value Pr &gt; |t| Adj P</p>
+<p>1 vs 2 -13.0000 5.7994 20 -2.24 0.0365 0.1055</p>
+<p>1 vs 3 -4.0000 5.7994 20 -0.69 0.4983 0.8737</p>
+<p>1 vs 4 10.0000 5.7994 20 1.72 0.1001 0.2712</p>
+<p>Although not exactly the same, the Sidak adjustment leads to very similar results from using the Dunnett’s adjustment with the LSMEANS statement.</p>
+<p>Contrasts</p>
+<p>Num Den</p>
+<p>Label DF DF F Value Pr &gt; F</p>
+<p>animal vs veg 1 20 5.37 0.0313 <img src="notes/qmd-conversion/media/media/image49.wmf" class="img-fluid"></p>
+<p>1 vs 2 1 20 5.02 0.0365</p>
+<p>1 vs 3 1 20 0.48 0.4983</p>
+<p>1 vs 4 1 20 2.97 0.1001</p>
+<p>3 vs 4 1 20 5.83 0.0255</p>
+<p>1 v 2 and 3 v 4 2 20 5.43 0.0131 <img src="notes/qmd-conversion/media/media/image50.wmf" class="img-fluid"></p>
+<p>3 df model 3 20 5.41 0.0069</p>
+<p>Following is the output from the LSMESTIMATE statement. Note that it also gives the 3 separate df test probabilities and then gives the joint probability, which is the same as the overall test.</p>
+<p>Least Squares Means Estimates</p>
+<p>Standard</p>
+<p>Effect Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>type 1 vs 2 -13.0000 5.7994 20 -2.24 0.0365</p>
+<p>type 1 vs 3 -4.0000 5.7994 20 -0.69 0.4983</p>
+<p>type 1 vs 4 10.0000 5.7994 20 1.72 0.1001</p>
+<p>F Test for Least Squares Means Estimates</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>type 3 20 5.41 0.0069</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

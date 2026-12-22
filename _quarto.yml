@@ -1,0 +1,56 @@
+project: 
+  type: website
+  output-dir: docs
+  resources:
+    - notes/
+    - "*.xlsx"
+    - "*.csv"
+    - "*.doc"
+    - "*.docx"
+    - "*.sas"
+    - "*.r"
+  render:
+    - '!old'
+    - '*.qmd'
+
+website:
+  title: "STAT 802"
+  navbar:
+    right:
+      - href: stat802-syllabus-sp27.qmd
+        text: Syllabus
+      - href: canvas.qmd
+        text: Canvas
+      - href: assignments.qmd
+        text: Assignments
+      - href: notes.qmd
+        text: Lecture Notes
+  # sidebar:
+  #   style: docked
+  #   logo: course-icon2.png
+  #   contents:
+  #     - text: "Syllabus"
+  #     - text: "Canvas"
+  #     - section: "Course Notes"
+  #       contents: 
+  #         - text: "Week 1"
+  #         - text: "Week 2"
+  #     - section: "Labs"
+  #       contents:
+  #         - text: "Week 1"
+  #         - text: "Week 2"
+      
+  announcement: 
+    icon: info-circle
+    dismissable: true
+    content: "Due to browser caching, you may need to refresh the page to see new links."
+    type: secondary
+    position: below-navbar
+        
+format: 
+  html:
+    theme: [flatly, styles.scss]
+    toc: true
+    
+execute:
+  freeze: true

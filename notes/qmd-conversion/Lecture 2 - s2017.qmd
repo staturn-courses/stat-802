@@ -1,0 +1,1372 @@
+**The Completely Randomized Design**
+
+The first experimental design that we will review is the completely
+randomized design or CRD. This is also referred to as a one-way design,
+since there is only one treatment factor. For one-way designs there are
+four basic treatment structures:
+
+1.  Unstructured (compare each pair of treatments)
+
+2.  Control versus other treatments (for example standard treatment
+    versus new test treatments)
+
+3.  Quantitative (regression or response surface)
+
+4.  Other structure
+
+These four treatment structures can be combined with different treatment
+designs (factorials) depending on the objectives of the research. We
+will address these in more detail later.
+
+We\'ll start our discussion of the CRD by going through an example,
+using the steps that we have covered earlier.
+
+**Doughnut example:**
+
+A doughnut manufacturer is interested in seeing if the type of fat used
+in frying doughnuts has any impact on the amount of fat absorbed by the
+doughnuts. He has two types of animal fat and two types of vegetable
+fats available that he would like to compare.
+
+**Objective:**
+
+Determine what if any impact type of fat used in frying doughnuts has on
+the amount of fat absorbed by the doughnuts. In particular, compare the
+two types of animal fats with two types of vegetable fats.
+
+**Resources and response:**
+
+- 4 fryers
+
+- each fryer can fry 18 doughnuts at a time (batch=18 doughnuts)
+
+- measure the amount of fat absorbed in each batch
+
+**Design:**
+
+- Treatment Design -- structured treatment design (other)
+
+  - population of treatments - Treatments will consist of four types of
+    fat
+
+  - factors - type of fat
+
+  - levels - 1,2,3 and 4
+
+    - Fats 1 and 2 are animal fat
+
+    - Fats 3 and 4 are vegetable fat
+
+- Experimental Design
+
+  - Run 6 batches of each fat in a Completely Randomized Design (**n**)
+
+    - Each fryer will be used 6 times
+
+**In Class Exercise:** There are two scenarios for the experimental
+design presented. Discuss the pros and cons of each and decide which one
+you would use and why.
+
+Scenario I:
+
+- Randomly assign fat to a fryer and fry up six batches
+
+Scenario II:
+
+- Randomly select 6 of the 24 batches being prepared for each type of
+  fat
+
+Possible Layout
+
++:---------:+:---------:+:---------:+:---------:+:---------:+:---------:+:---------:+
+| **Fryer** | **Batch**                                                             |
+|           +-----------+-----------+-----------+-----------+-----------+-----------+
+|           | **1**     | **2**     | **3**     | **4**     | **5**     | **6**     |
++-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| **1**     | 1         | 2         | 2         | 4         | 2         | 4         |
++-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| **2**     | 1         | 1         | 4         | 1         | 3         | 1         |
++-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| **3**     | 4         | 1         | 3         | 2         | 4         | 2         |
++-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| **4**     | 3         | 3         | 3         | 3         | 4         | 2         |
++-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+
+**Model:**
+
+**Formula:**
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+*y~ij~* amount of fat absorbed by the jth batch of doughnuts prepared
+using the ith fat
+
+*µ* is the intercept amount of fat absorbed by the 24 batches of
+doughnuts
+
+τ~i~ additional amount of fat absorbed on average by batches prepared
+using fat type *I* (effect of fat *i*)
+
+*ε~ij~* additional amount of fat absorbed by the jth batch of doughnuts
+prepared using the ith fat (Random error)
+
+**Expected value:**
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+**Dispersion:**
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+![](notes/qmd-conversion/media/media/image4.wmf)
+
+**Distribution:**
+
+Normal
+
+**In class Exercise:**
+
+Write out in symbols the null and alternative hypotheses for the
+following specified objectives.
+
+1)  Are there differences among the four fats in the amount of fat
+    absorbed?
+
+2)  Do the vegetable fats differ from the animal fats in the amount of
+    fat absorbed?
+
+3)  The researcher also wants to know if there are differences between
+    the two animal fats and between the two vegetable fats.
+
+SAS program to read in data and print;
+
+options ls=**80** ps=**70**;
+
+**\*read in the doughnut data;**
+
+**data** dough1;
+
+do type=**1** to **4**;
+
+input absorb @@;
+
+output;
+
+end;
+
+datalines;
+
+[164 178 175 155]{.mark}
+
+[172 191 193 166]{.mark}
+
+[168 197 178 149]{.mark}
+
+[177 182 171 164]{.mark}
+
+[156 185 163 170]{.mark}
+
+[195 177 176 168]{.mark}
+
+[;]{.mark}
+
+title **\'Doughnut data\'**;
+
+**run**;
+
+**proc** **print**;
+
+**run**;
+
+> Obs type absorb
+
+1 1 164
+
+2 2 178
+
+3 3 175
+
+4 4 155
+
+5 1 172
+
+6 2 191
+
+7 3 193
+
+8 4 166
+
+9 1 168
+
+10 2 197
+
+11 3 178
+
+12 4 149
+
+13 1 177
+
+14 2 182
+
+15 3 171
+
+16 4 164
+
+17 1 156
+
+18 2 185
+
+19 3 163
+
+20 4 170
+
+21 1 195
+
+22 2 177
+
+23 3 176
+
+24 4 168
+
+We can create a plot of the data to see if there is any pattern of
+response by type of oil. The following SAS program creates a scatter
+plot. The first variable in the plot statement (absorb) indicates the
+vertical axis, while the second variable (type) indicates the horizontal
+axis.
+
+**\*plot the response by type;**
+
+**proc** **plot** data=dough1;
+
+plot absorb\*type;
+
+Plot of absorb\*type. Legend: A = 1 obs, B = 2 obs, etc.
+
+absorb \|
+
+\|
+
+200 +
+
+\| A A
+
+\| A
+
+\| A
+
+\| A
+
+\| A
+
+180 +
+
+\| A B C
+
+\| A
+
+\| A A
+
+\| A B
+
+\| A A A
+
+160 +
+
+\| A A
+
+\|
+
+\| A
+
+\|
+
+\|
+
+140 +
+
+\|
+
+\-\--+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--+\--
+
+1 2 3 4
+
+Type
+
+**ANOVA:**
+
+  ------------ ------------------ --------- -------- -------------------------------------------------- -----------
+  **Source**   **Df**             **SS**    **MS**   **EMS**                                            **F**
+
+  **Type of    t-1=4-1=3          SSTrt     MST      ![](notes/qmd-conversion/media/media/image5.wmf)   MST/MSE
+  Fat**                                                                                                 
+
+  **Error**    t(n-1)=4(6-1)=20   SSError   MSE      ![](notes/qmd-conversion/media/media/image6.wmf)   
+
+  **Total**    nt-1=4\*6-1=23     SSTotal                                                               
+  ------------ ------------------ --------- -------- -------------------------------------------------- -----------
+
+Two possible sources of variability between batches of doughnuts
+
+- from different fats that were used
+
+- between one batch of doughnuts and the next
+
+The *F* statistic is an estimate of
+![](notes/qmd-conversion/media/media/image7.wmf)
+
+The null hypothesis
+H~o~:![](notes/qmd-conversion/media/media/image8.wmf)or equivalently
+H~o~:![](notes/qmd-conversion/media/media/image9.wmf)
+
+Under the null hypothesis
+![](notes/qmd-conversion/media/media/image10.wmf)and therefore *F* is an
+estimate of 1. If the null hypothesis is true, then *F* follows the
+*F*~t-1,t(n-1)~ distribution.
+
+**Analysis:**
+
+**proc** glim**mix**;
+
+**\*type of fat is the treatment factor;**
+
+class type;
+
+**\*this produces the basic ANOVA;**
+
+model absorb=type; \***model equation:**
+![](notes/qmd-conversion/media/media/image11.wmf);
+
+**\*produces \"least square means\" and LSD comparisons;**
+
+lsmeans type/ pdiff cl;
+
+**run**;
+
+Model Information
+
+Data Set WORK.DOUGH1
+
+Response Variable absorb
+
+Response Distribution Gaussian
+
+Link Function Identity
+
+Variance Function Default
+
+Variance Matrix Diagonal
+
+Estimation Technique Restricted Maximum Likelihood
+
+Degrees of Freedom Method Residual
+
+Class Level Information
+
+Class Levels Values
+
+type 4 1 2 3 4
+
+Number of Observations Read 24
+
+Number of Observations Used 24
+
+Dimensions
+
+Covariance Parameters 1
+
+Columns in X 5
+
+Columns in Z 0
+
+Subjects (Blocks in V) 1
+
+Max Obs per Subject 24
+
+Optimization Information
+
+Optimization Technique None
+
+Parameters 5
+
+Lower Boundaries 1
+
+Upper Boundaries 0
+
+Fixed Effects Not Profiled
+
+Fit Statistics
+
+-2 Res Log Likelihood 156.21
+
+AIC (smaller is better) 166.21
+
+AICC (smaller is better) 170.49
+
+BIC (smaller is better) 171.19
+
+CAIC (smaller is better) 176.19
+
+HQIC (smaller is better) 167.18
+
+Pearson Chi-Square 2018.00
+
+Pearson Chi-Square / DF 100.90
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+type 3 20 5.41 0.0069
+
+type Least Squares Means
+
+Standard
+
+type Estimate Error DF t Value Pr \> \|t\| Alpha Lower Upper
+
+1 172.00 4.1008 20 41.94 \<.0001 0.05 163.45 180.55
+
+2 185.00 4.1008 20 45.11 \<.0001 0.05 176.45 193.55
+
+3 176.00 4.1008 20 42.92 \<.0001 0.05 167.45 184.55
+
+4 162.00 4.1008 20 39.50 \<.0001 0.05 153.45 170.55
+
+Differences of type Least Squares Means
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\| Alpha Lower Upper
+
+1 2 -13.0000 5.7994 20 -2.24 0.0365 0.05 -25.0974 -0.9026
+
+1 3 -4.0000 5.7994 20 -0.69 0.4983 0.05 -16.0974 8.0974
+
+1 4 10.0000 5.7994 20 1.72 0.1001 0.05 -2.0974 22.0974
+
+2 3 9.0000 5.7994 20 1.55 0.1364 0.05 -3.0974 21.0974
+
+2 4 23.0000 5.7994 20 3.97 0.0008 0.05 10.9026 35.0974
+
+3 4 14.0000 5.7994 20 2.41 0.0255 0.05 1.9026 26.0974
+
+## 
+
+## The standard error of the estimate is
+
+## 
+
+##  ![](notes/qmd-conversion/media/media/image12.wmf)
+
+## 
+
+## The above t-tests, test the H~o~: ![](notes/qmd-conversion/media/media/image13.wmf), with the alternative ![](notes/qmd-conversion/media/media/image14.wmf). This is a two tailed test, because the alternative can be either greater than or less than 0. Therefore, the 95% CI for the mean fat absorbed by the doughnuts prepared in Fat type 1 is
+
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+Which agrees with what was calculated by SAS. We can also construct the
+CI\'s for differences between two treatment means for this experiment.
+
+![](notes/qmd-conversion/media/media/image17.wmf)![](notes/qmd-conversion/media/media/image18.wmf)
+
+![](notes/qmd-conversion/media/media/image19.wmf)
+
+# 
+
+Which also agrees with the CI calculated by SAS.
+
+Model Adequacy
+
+The above analysis depends on the following assumptions
+
+- observations are adequately described by the model
+
+> ![](notes/qmd-conversion/media/media/image20.wmf)
+
+- experimental errors
+
+  - are independent
+
+  - are normally distributed with mean zero
+
+  - and have a common variance for all treatment groups
+
+If any of these assumptions are not valid, then the estimates of the
+treatment means and tests of significance from the ANOVA will be
+affected.
+
+We'll now look at procedures to test for violation of the basic
+assumptions and for the adequacy of the proposed model.
+
+**Residuals as basis of diagnostic tools**
+
+Violations of our assumptions can be easily investigated by examining
+the residuals. Residuals are computed for each observation and are
+estimates of the experimental error. The residual for observation *j* in
+treatment *i* is defined as follows
+
+![](notes/qmd-conversion/media/media/image21.wmf)
+
+Examining residuals should be an automatic part of the analysis of
+variance. The residuals can provide a visual evaluation of the
+assumptions of common variance and the normal distribution of the
+experimental error.
+
+**Plots to check normality assumption**
+
+The first visual evaluation is a check of the normality using plots of
+the residuals.
+
+ods graphics on;
+
+**proc** **glimmix** data=dough1 plot=residualpanel;
+
+class type;
+
+model absorb=type;
+
+random \_residual\_/group=type;
+
+covtest homogeneity;
+
+output out=outd pred=pred residual=resid;
+
+**run**;
+
+ods graphics off;
+
+**run**;
+
+The "ods graphics on" tells SAS you want graphics produced. The
+RESIDUALPANEL option produces a set of residual plots. The RANDOM
+\_RESIDUAL\_ statement tells SAS that you want it to estimate a residual
+variance for each treatment group. The COVTEST produces the likelihood
+ratio test statistic for testing the homogeneity of variance
+assumptions, which is a chi-squared statistic with degrees of freedom
+determined by the difference between the number of variances under the
+assumption that the variances are not equal (4 treatments in this case)
+minus the number of variances under the null hypothesis of equality (one
+variance). So our degrees of freedom will be 3. The output statement
+produces the dataset pred which contains the residual values as well as
+the linear predictor based on the linear model.
+
+We'll now look at the output from the various statements. First we'll
+look at what the PLOT=RESIDUALPANEL produces.
+
+![](notes/qmd-conversion/media/media/image22.png){width="5.29375in"
+height="3.9604166666666667in"}
+
+The upper left-hand plot shows the residuals plotted against the linear
+predictor. The other three plots give information on the normality
+assumption. The upper right-hand plot shows that the residuals are
+fairly close to normally distributed. The bottom left-hand plot is
+called a normal probability plot. If the observed residuals follow the
+straight line fairly closely, then the data are close to normally
+distributed. The final box plot plots the quartiles, as well as the
+mean. The mean and the median are close, also indicating normality. Note
+that large departures indicate lack of normality.
+
+The pred dataset contains the following:
+
+Obs type absorb pred resid
+
+1 1 164 172 -8
+
+2 2 178 185 -7
+
+3 3 175 176 -1
+
+4 4 155 162 -7
+
+5 1 172 172 -0
+
+6 2 191 185 6
+
+where pred is the linear predictor, which is the treatment mean with the
+above model.
+
+The UNIVARIATE procedure in SAS can also be used to check for
+nonnormality using the pred dataset. The following code produces a
+stem-and-leaf plot of the residuals, a normal probability plot, as well
+as the Shapiro-Wilk statistics.
+
+**proc** **univariate** data=outd plot normal;
+
+var resid;
+
+**run**;
+
+Tests for Normality
+
+Test \--Statistic\-\-- \-\-\-\--p Value\-\-\-\-\--
+
+Shapiro-Wilk W 0.972165 Pr \< W 0.7205
+
+The Shapiro-Wilk test is the most commonly used test for normality. A
+highly significant p-value would indicate that there may be a problem
+with non-normality. The above p-value of 0.7205 indicates that our data
+do not deviate significantly from normality, which agrees with the plots
+that we saw earlier. If there is a large departure from normality, then
+the data need to be analyzed using the distribution which it appears to
+be sampled from. For example, count data may follow a Poisson or
+negative binomial distribution, while proportion data may follow a
+binomial distribution. In the past, researchers used transformations of
+the data in order to have the errors follow a normal distribution.
+However, the interpretation of the results were not straightforward,
+since the analyses were performed on the transformed data and not the
+data on the original scale. PROC GLIMMIX allows us to model our errors
+with different distributions. We won't be covering that in this course.
+
+**Evaluating homogeneous variance assumptions**
+
+The other assumption that we can evaluate is the assumption of
+homogeneous variances or constant variances among the treatments. This
+is tested with the likelihood ratio test produced by the RANDOM and
+COVTEST statements discussed earlier. Following is the output from these
+two statements.
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Group Estimate Error
+
+Residual (VC) type 1 178.00 112.58
+
+Residual (VC) type 2 60.4000 38.2003
+
+Residual (VC) type 3 97.6000 61.7277
+
+Residual (VC) type 4 67.6000 42.7540
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+type 3 20 8.39 0.0008
+
+Tests of Covariance Parameters
+
+Based on the Restricted Likelihood
+
+Label DF -2 Res Log Like ChiSq Pr \> ChiSq Note
+
+Homogeneity 3 156.21 1.90 0.5942 DF
+
+DF: P-value based on a chi-square with DF degrees of freedom.
+
+The covariance parameter estimates are the estimates of the variances
+for each of the four treatments along with their standard errors. Notice
+that the estimates appear to be quite different. However, because there
+are so few observations going into the estimates for each of these, the
+standard errors are very large. The test of homogeneity is the
+likelihood ratio test and shows based on the chi-square of 1.90 and
+p-value of 0.5942 that we don't have sufficient evidence to reject the
+null hypothesis of homogeneous variances. So for these data our
+assumption of identically-distributed holds.
+
+#  
+
+# Treatment Comparisons
+
+From the previous PROC GLIMMIX results, we were able to reject the null
+hypothesis that the four treatment effects were the same and conclude
+that type of fat does affect the average amount of fat absorbed.
+However, exactly which means differ is not specified. We can now look at
+the other hypotheses that we specified earlier:
+
+- Is there a difference between animal and vegetable fats?
+
+- Is there a difference between the two types of animal fats?
+
+- Is there a difference between the two types of vegetable fats?
+
+# Contrasts
+
+If the overall treatment F-test is significant, we can construct
+contrasts to address other comparisons of interest. From 801 we learned
+that a contrast is a linear function of effects in the model
+
+![](notes/qmd-conversion/media/media/image23.wmf) or
+![](notes/qmd-conversion/media/media/image24.wmf)
+
+such that ![](notes/qmd-conversion/media/media/image25.wmf)
+
+The contrast must also be meaningful in terms of the objective of the
+experiment.
+
+Estimates of the contrast are obtained by substituting in the sample
+means
+
+![](notes/qmd-conversion/media/media/image26.wmf)
+
+![](notes/qmd-conversion/media/media/image27.wmf)while standard errors
+are obtained by standard deviation of the estimate
+
+![](notes/qmd-conversion/media/media/image28.wmf)
+
+A confidence interval around the estimate of the contrast would be
+
+![](notes/qmd-conversion/media/media/image29.wmf)
+
+The confidence interval and point estimates address the question, how
+big is the difference.
+
+There are many different types of contrasts that a researcher can
+consider to use. What we use depends on which of the four basic
+treatment structure is used.
+
+**Unstructured Treatment Designs**
+
+**All pairwise comparisons**
+
+There are several methods for all pairwise comparisons. The simplest of
+these is the least significant difference (LSD) or unprotected LSD.
+Although easy, the Type I error rate can be badly inflated. Fisher\'s
+protected LSD is more conservative. With Fisher\'s you do not look at
+the pairwise comparisons unless the overall treatment F is significant.
+Even so, the Type I error rate can still be inflated. Even though our
+doughnut example has a structured treatment, we'll look at the SAS code
+to run the LSD. The PLOT=DIFFPLOT produces a diffogram.
+
+**proc** glim**mix**;
+
+class type;
+
+model absorb=type;
+
+lsmeans type/pdiff cl lines plot=diffplot;
+
+run;
+
+type Least Squares Means
+
+Standard
+
+type Estimate Error DF t Value Pr \> \|t\| Alpha Lower Upper
+
+1 172.00 4.1008 20 41.94 \<.0001 0.05 163.45 180.55
+
+2 185.00 4.1008 20 45.11 \<.0001 0.05 176.45 193.55
+
+3 176.00 4.1008 20 42.92 \<.0001 0.05 167.45 184.55
+
+4 162.00 4.1008 20 39.50 \<.0001 0.05 153.45 170.55
+
+The GLIMMIX Procedure
+
+Differences of type Least Squares Means
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\|
+
+1 2 -13.0000 5.7994 20 -2.24 0.0365
+
+1 3 -4.0000 5.7994 20 -0.69 0.4983
+
+1 4 10.0000 5.7994 20 1.72 0.1001
+
+2 3 9.0000 5.7994 20 1.55 0.1364
+
+2 4 23.0000 5.7994 20 3.97 0.0008
+
+3 4 14.0000 5.7994 20 2.41 0.0255
+
+For the unprotected LSD, we look at the differences of trt least squares
+means. For the Fisher's protected LSD, we need to first look at the
+overall treatment hypothesis. If we reject the overall hypothesis, then
+we can go ahead and look at the LSDs above.
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+type 3 20 5.41 0.0069
+
+We do reject the overall treatment hypothesis, so can look at the
+individual pairwise comparisons. The diffogram below is a graphical way
+of looking at the differences among the treatments
+
+![](notes/qmd-conversion/media/media/image30.png){width="3.4402777777777778in"
+height="3.4402777777777778in"}
+
+We also asked SAS to produce the multiple range test with the lines. SAS
+ranks the means and then tests in order the lowest mean with the
+highest, then the lowest mean with the next highest, until the
+differences are no longer statistically significant.
+
+T Grouping for type Least Squares Means (Alpha=0.05)
+
+LS-means with the same letter are not significantly different.
+
+type Estimate
+
+2 185.00 A
+
+A
+
+3 176.00 B A
+
+B
+
+1 172.00 B C
+
+C
+
+4 162.00 C
+
+Remember that the LSD and multiple rage approaches are only appropriate
+for unstructured treatment designs.
+
+**Multiple comparisons**
+
+If more than one comparison is made among the treatment means, then we
+have multiple comparisons which can lead to the problem of multiplicity.
+Multiplicity is the risk in Type I error associated with testing
+multiple hypotheses. The significance level of a Type I error for a
+single test is called a *comparison-wise* error rate. If we have
+multiple tests, the Type I errors for these tests accumulate. This
+accumulated rate is called the *experiment-wise* Type I error rate or
+the risk of making at least one Type I error among the group of
+comparisons in the experiment. The following formula shows the
+relationship between the number of independent or orthogonal comparisons
+(c) and the experiment-wise error rate (α~ew~) and the comparison-wise
+error rate (α~c~)
+
+![](notes/qmd-conversion/media/media/image31.wmf)
+
+So for the four treatments that we have in our example, if we do one
+independent test for each treatment degree of freedom (three), the
+experiment-wise error rate is
+
+![](notes/qmd-conversion/media/media/image32.wmf)
+
+We could control this by setting the experiment-wise error rate to .05
+and solving for the comparison-wise error rate for c=3, which would be
+0.017. We would then use 0.017 as our critical value for the independent
+treatment comparisons. However, if the comparisons are not independent
+(also known as orthogonal), which is the case when we do all treatment
+comparisons or do a multiple range test, then the experiment-wise error
+rate is actually larger than what we would get from the above equation.
+
+There are a large number of multiple comparison procedures available
+which control for the *experiment-wise* Type I error rate, including
+Scheffé, Duncan, Student-Newman-Keuls, etc).
+
+Tukey developed a procedure for providing a strong *experiment-wise*
+error rate. It is sometimes called the Honestly Significant Difference
+and is based on the Studentized range statistic. The SAS code for
+Tukey\'s is:
+
+**proc** glim**mix**;
+
+class type;
+
+model absorb=type;
+
+lsmeans type/pdiff cl adjust=tukey plot=diffplot;
+
+run;
+
+type Least Squares Means
+
+Standard
+
+type Estimate Error DF t Value Pr \> \|t\| Alpha Lower Upper
+
+1 172.00 4.1008 20 41.94 \<.0001 0.05 163.45 180.55
+
+2 185.00 4.1008 20 45.11 \<.0001 0.05 176.45 193.55
+
+3 176.00 4.1008 20 42.92 \<.0001 0.05 167.45 184.55
+
+4 162.00 4.1008 20 39.50 \<.0001 0.05 153.45 170.55
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Tukey
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\| Adj P Alpha
+
+1 2 -13.0000 5.7994 20 -2.24 0.0365 0.1462 0.05
+
+1 3 -4.0000 5.7994 20 -0.69 0.4983 0.8998 0.05
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Tukey
+
+Adj Adj
+
+type \_type Lower Upper Lower Upper
+
+1 2 -25.0974 -0.9026 -29.2320 3.2320
+
+1 3 -16.0974 8.0974 -20.2320 12.2320
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\| Adj P Alpha
+
+1 4 10.0000 5.7994 20 1.72 0.1001 0.3378 0.05
+
+2 3 9.0000 5.7994 20 1.55 0.1364 0.4271 0.05
+
+2 4 23.0000 5.7994 20 3.97 0.0008 0.0039 0.05
+
+3 4 14.0000 5.7994 20 2.41 0.0255 0.1066 0.05
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Tukey
+
+Adj Adj
+
+type \_type Lower Upper Lower Upper
+
+1 4 -2.0974 22.0974 -6.2320 26.2320
+
+2 3 -3.0974 21.0974 -7.2320 25.2320
+
+2 4 10.9026 35.0974 6.7680 39.2320
+
+3 4 1.9026 26.0974 -2.2320 30.2320
+
+Tukey Grouping for type Least Squares Means (Alpha=0.05)
+
+LS-means with the same letter are not significantly different.
+
+type Estimate
+
+2 185.00 A
+
+A
+
+3 176.00 B A
+
+B A
+
+1 172.00 B A
+
+B
+
+4 162.00 B
+
+Notice that we now get both the Tukey adjusted confidence interval and
+probabilities as well as the LSD. The Tukey results are more
+conservative as seen by the range of the confidence intervals as well as
+the p-values. With the Tukey adjustment, there is no longer a difference
+between fats 3 and 4. We can see this also in the diffogram.
+
+![](notes/qmd-conversion/media/media/image33.png){width="4.290277777777778in"
+height="4.290277777777778in"}
+
+**Note on Orthogonal or Independent comparisons:**
+
+In our comparison of experiment-wise and comparison-wise error rates, we
+talked about how this formula worked for only a set of orthogonal or
+independent (t-1) comparisons. Not every set of comparisons that we can
+write are orthogonal. Orthogonality means that one contrast conveys no
+information about the other.
+
+Consider two linear contrasts
+![](notes/qmd-conversion/media/media/image34.wmf) and
+![](notes/qmd-conversion/media/media/image35.wmf). If
+![](notes/qmd-conversion/media/media/image36.wmf), then the contrasts
+![](notes/qmd-conversion/media/media/image37.wmf) and
+![](notes/qmd-conversion/media/media/image38.wmf)are orthogonal
+(independent). If you use a full set of (*t*-1) contrasts and they are
+orthogonal, then their sum of squares add to the sum of squares for the
+model or treatments.
+
+For our doughnut example, the researcher was interested in the following
+three contrasts:
+
+- Is there a difference between animal and vegetable fats?
+
+> ![](notes/qmd-conversion/media/media/image39.wmf), which gives us the
+> coefficients 1 1 -1 -1
+
+- Is there a difference between the two types of animal fats?
+
+> ![](notes/qmd-conversion/media/media/image40.wmf), which gives us the
+> coefficients 1 -1 0 0
+
+- Is there a difference between the two types of vegetable fats?
+
+> ![](notes/qmd-conversion/media/media/image41.wmf), which gives us the
+> coefficients 0 0 1 -1.
+
+We can check if the first and second are orthogonal:
+
+(1)(1)+(1)(-1)+(-1)(0)+(-1)(0)=0, checks
+
+First and third
+
+(1)(0)+(1)(0)+(-1)(1)+(-1)(-1)=0, checks
+
+Finally second and third
+
+(1)(0)+(-1)(0)+(0)(1)+(0)(-1)=0, checks
+
+So our three contrasts of interest are orthogonal.
+
+**In Class Exercise:**
+
+Determine if the following set of contrasts for the doughnut example are
+orthogonal
+
+![](notes/qmd-conversion/media/media/image42.wmf)
+
+**Planned contrasts or treatment designs with structure**
+
+The three treatment structures that cover this are
+
+1.  Control vs experimental
+
+2.  Quantitative
+
+3.  Structured
+
+**Multiple comparison with a control**
+
+Dunnett\'s test is a modification of the two-sample t-test that is used
+when all of the other treatments are tested against a control. Thus,
+there are t-1 comparisons made. Note that unless otherwise specified,
+SAS will assume that the first treatment level (alphabetically or
+numerically) is the control. We'll use the doughnut example and pretend
+that Type 4 is the control fat.
+
+The SAS code for a Dunnett\'s test would be:
+
+**lsmeans trt/diff=control('4') cl adjust=dunnett plot=controlplot;**
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Dunnett
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\| Adj P Alpha
+
+1 4 10.0000 5.7994 20 1.72 0.1001 0.2314 0.05
+
+2 4 23.0000 5.7994 20 3.97 0.0008 0.0021 0.05
+
+3 4 14.0000 5.7994 20 2.41 0.0255 0.0646 0.05
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Dunnett
+
+Adj Adj
+
+type \_type Lower Upper Lower Upper
+
+1 4 -2.0974 22.0974 -4.7326 24.7326
+
+2 4 10.9026 35.0974 8.2674 37.7326
+
+3 4 1.9026 26.0974 -0.7326 28.7326
+
+![](notes/qmd-conversion/media/media/image43.png){width="4.406944444444444in"
+height="3.3048611111111112in"}
+
+**Treatment designs with structure**
+
+For our doughnut experiment, the researcher specifically wanted to
+compare the two types of animal fat with the two types of vegetable fat.
+Additionally, he wanted to see if there were differences in fat absorbed
+within the animal and vegetable fats. These are considered pre-planned
+comparisons or treatment designs with structure. If comparisons are
+selected after examining the data, most researchers would construct
+tests that correspond to large observed differences in the means. These
+differences could be due to a real treatment effect or due to random
+error. Picking the largest differences to compare will inflate the Type
+I error of the test, because in an unusually high percentage of the
+comparisons selected, the observed differences will be the result of
+error. If you do want to look at comparisons suggested by the data, then
+you want to replace the *t* test with a very conservative test called
+the Scheffé test
+
+![](notes/qmd-conversion/media/media/image44.wmf) Which is a test based
+on the overall critical value of F. Here is the SAS code for our
+doughnut example and the pertinent output:
+
+Now we will look at the PROC GLIMMIX code to look at the concept of
+contrasts
+
+**proc** glim**mix**;
+
+class type;
+
+model absorb=type;
+
+lsmeans type/pdiff cl adjust=scheffe plot=diffplot;
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Scheffe
+
+Standard
+
+type \_type Estimate Error DF t Value Pr \> \|t\| Adj P Alpha Lower
+Upper
+
+1 2 -13.0000 5.7994 20 -2.24 0.0365 0.2044 0.05 -25.0974 -0.9026
+
+1 3 -4.0000 5.7994 20 -0.69 0.4983 0.9229 0.05 -16.0974 8.0974
+
+1 4 10.0000 5.7994 20 1.72 0.1001 0.4171 0.05 -2.0974 22.0974
+
+2 3 9.0000 5.7994 20 1.55 0.1364 0.5070 0.05 -3.0974 21.0974
+
+2 4 23.0000 5.7994 20 3.97 0.0008 0.0078 0.05 10.9026 35.0974
+
+3 4 14.0000 5.7994 20 2.41 0.0255 0.1553 0.05 1.9026 26.0974
+
+Differences of type Least Squares Means
+
+Adjustment for Multiple Comparisons: Scheffe
+
+Adj Adj
+
+type \_type Lower Upper
+
+1 2 -30.6813 4.6813
+
+1 3 -21.6813 13.6813
+
+1 4 -7.6813 27.6813
+
+2 3 -8.6813 26.6813
+
+2 4 5.3187 40.6813
+
+3 4 -3.6813 31.6813
+
+![](notes/qmd-conversion/media/media/image45.png){width="3.754861111111111in"
+height="3.754861111111111in"}
+
+The following table contains the different confidence intervals for
+Treatment 1 vs 4 from the different adjustments covered.
+
+  ----------------------- ----------------------- -----------------------
+  **Adjustment type**     **Lower CL**            **Upper CL**
+
+  Unadjusted              -2.0974                 22.0974
+
+  Tukey                   -6.2320                 26.2320
+
+  Dunnett                 -4.7326                 24.7326
+
+  Scheffe                 -7.6813                 27.6813
+  ----------------------- ----------------------- -----------------------
+
+Notice that the Scheffe is the most conservative, which means it is the
+best at controlling for the experiment-wise error rate, while the
+Dunnett and Tukey adjustment methods are moderate. Which, if any of
+these adjustments should you use? Is it more important to control the
+comparison-wise or experiment-wise error rate? Keep in mind that the
+more conservative the adjustment, the less power you will have to detect
+a difference if it truly exists. We'll talk more about power later.
+
+**Contrasts**
+
+We are now going to look at the contrasts for the hypotheses of interest
+from our doughnut example. Notice that I have both estimate statements
+and contrast statements.
+
+- The contrast statement only provides a test that the contrast is equal
+  to 0.
+
+- The estimate statement gives a test that the contrast is equal to 0,
+  as well as an estimate of the contrast and a standard error that can
+  be used to construct confidence intervals.
+
+PROC GLIMMIX also allows you to use multiplicity adjustment procedures
+for multiple degree of freedom estimate statements. In our code, we have
+a 3 df estimate testing the control versus each of the others. This is
+similar to the Dunnett adjustment. There is no Dunnett adjustment
+available. The closest adjustment is the Sidak. You can also estimate
+the multiple df tests using the LSMESTIMATE statement with the joint
+option. This produces an estimate of each of the differences and then
+determines an overall joint test. Note that the joint test gives you the
+same test as from the ANOVA.
+
+**proc** **glimmix** data=dough1;
+
+class type;
+
+model absorb=type;
+
+estimate \"Wrong animal vs veg\" type **1** **1** -**1** -**1**;
+
+estimate \"1 animal vs veg\" type **1** **1** -**1** -**1**
+/divisor=**2**;
+
+estimate \"2 animal vs veg\" type **.5** **.5** -**.5** -**.5**;
+
+estimate \"first 3 vs last\" type **.33** **.33** **.33** -**1**;
+
+estimate \"first 3 vs last\" type **1** **1** **1**
+-**3**/divisor=**3**;
+
+estimate \"1 vs 2\" type **1** -**1** **0** **0**;
+
+estimate \"1 vs 3\" type **1** **0** -**1** **0**;
+
+estimate \"1 vs 4\" type **1** **0** **0** -**1**;
+
+estimate \"3 vs 4\" type **0** **0** **1** -**1**;
+
+estimate \"1 vs 2 \" type **1** -**1** **0** **0**,
+
+\"1 vs 3 \" type **1** **0** -**1** **0**,
+
+\"1 vs 4 \" type **1** **0** **0** -**1**/adjust=sidak;
+
+lsmestimate type \"1 vs 2 \" **1** -**1** **0** **0**,
+
+\"1 vs 3 \" **1** **0** -**1** **0**,
+
+\"1 vs 4 \" **1** **0** **0** -**1**/joint;
+
+contrast \"animal vs veg\" type **1** **1** -**1** -**1**;
+
+contrast \"1 vs 2\" type **1** -**1** **0** **0**;
+
+contrast \"1 vs 3\" type **1** **0** -**1** **0**;
+
+contrast \"1 vs 4\" type **1** **0** **0** -**1**;
+
+contrast \"3 vs 4\" type **0** **0** **1** -**1**;
+
+contrast \"1 v 2 and 3 v 4\" type **1** -**1** **0** **0**,
+
+type **0** **0** **1** -**1**;
+
+contrast \"3 df model\" type **1** -**1** **0** **0**,
+
+type **1** **0** -**1** **0**,
+
+type **1** **0** **0** -**1**;
+
+**run**;
+
+Following is the relevant SAS output from running the above program.
+
+Estimates
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\|
+
+Wrong animal vs veg 19.0000 8.2016 20 2.32 0.0313
+
+1 animal vs veg 9.5000 4.1008 20 2.32 0.0313
+
+2 animal vs veg 9.5000 4.1008 20 2.32 0.0313
+
+Notice that the estimates are not the same, because the estimate
+statement is sensitive to the coefficients.
+
+![](notes/qmd-conversion/media/media/image46.wmf)
+![](notes/qmd-conversion/media/media/image47.wmf)
+
+![](notes/qmd-conversion/media/media/image48.wmf)
+
+first 3 vs last Non-est . . . .
+
+first 3 vs last 15.6667 4.7352 20 3.31 0.0035
+
+The first estimate, where we put in .33 is non-est, because .33 times 3
+is not 1 and our coefficients have to add to zero. Using the divisor=3,
+allows us to have the correct coefficients.
+
+1 vs 2 -13.0000 5.7994 20 -2.24 0.0365
+
+1 vs 3 -4.0000 5.7994 20 -0.69 0.4983
+
+1 vs 4 10.0000 5.7994 20 1.72 0.1001
+
+3 vs 4 14.0000 5.7994 20 2.41 0.0255
+
+The t-values and probability values for these estimates are exactly the
+same as for the comparable contrast statements. However, the estimate
+statement, also gives us the estimate for the contrast.
+
+Estimates
+
+Adjustment for Multiplicity: Sidak
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\| Adj P
+
+1 vs 2 -13.0000 5.7994 20 -2.24 0.0365 0.1055
+
+1 vs 3 -4.0000 5.7994 20 -0.69 0.4983 0.8737
+
+1 vs 4 10.0000 5.7994 20 1.72 0.1001 0.2712
+
+Although not exactly the same, the Sidak adjustment leads to very
+similar results from using the Dunnett's adjustment with the LSMEANS
+statement.
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+animal vs veg 1 20 5.37 0.0313
+![](notes/qmd-conversion/media/media/image49.wmf)
+
+1 vs 2 1 20 5.02 0.0365
+
+1 vs 3 1 20 0.48 0.4983
+
+1 vs 4 1 20 2.97 0.1001
+
+3 vs 4 1 20 5.83 0.0255
+
+1 v 2 and 3 v 4 2 20 5.43 0.0131
+![](notes/qmd-conversion/media/media/image50.wmf)
+
+3 df model 3 20 5.41 0.0069
+
+Following is the output from the LSMESTIMATE statement. Note that it
+also gives the 3 separate df test probabilities and then gives the joint
+probability, which is the same as the overall test.
+
+Least Squares Means Estimates
+
+Standard
+
+Effect Label Estimate Error DF t Value Pr \> \|t\|
+
+type 1 vs 2 -13.0000 5.7994 20 -2.24 0.0365
+
+type 1 vs 3 -4.0000 5.7994 20 -0.69 0.4983
+
+type 1 vs 4 10.0000 5.7994 20 1.72 0.1001
+
+F Test for Least Squares Means Estimates
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+type 3 20 5.41 0.0069

@@ -1,0 +1,356 @@
+**Power**
+
+# At the beginning of the semester, we saw that 
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+and that we estimated the F-value with the following
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+where
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+When the null hypothesis is true then
+
+![](notes/qmd-conversion/media/media/image4.wmf)
+
+F follows a Central F distribution with numerator and denominator df of
+ν~1~ and ν~2~ , respectively.
+
+If the null hypothesis is not true then the F statistic follows a
+non-central *F* distribution, with the same degrees of freedom and a
+non-centrality parameter
+
+![](notes/qmd-conversion/media/media/image5.wmf)
+
+![](notes/qmd-conversion/media/media/image6.wmf)
+
+In other words, power is the probability of rejecting the null
+hypothesis when the null hypothesis is false.
+
+## Uses of Power
+
+- Design
+
+  - Number of Reps -- How many replications so that we have at least an
+    80% chance of detecting a difference
+
+  - Comparing alternative designs -- Will using a different design
+    increase our chance of detecting a difference
+
+  - Is there a reasonable chance of detecting a difference
+
+- Testing for equivalence
+
+  - Are we confident that there are no differences of practical
+    significance
+
+## Calculating Power or Power Analysis
+
+Again, if the null hypothesis is not true, the *F* follows a noncentral
+*F* with the same degrees of freedom as a central *F* but with the
+noncentrality parameter λ, where
+
+![](notes/qmd-conversion/media/media/image7.wmf) for the overall *F*
+test
+
+Or ![](notes/qmd-conversion/media/media/image8.wmf) for contrasts
+
+In general it is ![](notes/qmd-conversion/media/media/image9.wmf)
+
+Note that the non-centrality parameter increases as either the sample
+size increases or the treatment effect increases or the variance of the
+treatment effect decreases. As the non-centrality parameter increases,
+the power of the test also increases.
+
+We can determine the power of an *F* test or contrast under a specified
+alternative by using PROC GLIMMIX to computing λ using the following
+three basic steps.
+
+1.  Generate or "simulate" a data set where all *y~ij~* are set to the
+    alternative value μ~i~ (the "true" μ~i~ MUST be specified by the
+    experimenter). A "true" value of σ^2^ must also be specified.
+
+2.  Run PROC GLIMMIX on these data, but fix σ^2^ at the value specified
+    (don't let GLIMMIX estimate σ^2^). Calculate the overall *F* and
+    *F*-values for any contrasts of interest using PROC GLIMMIX. The
+    product of the numerator df and the resulting ANOVA and contrast *F*
+    values are the λs.
+
+3.  Use the results of 2) in *F* probability functions to compute power.
+
+We'll go back to our cotton weight percents example. Suppose the
+experimenter believes that the five "true" treatment means are
+
+![](notes/qmd-conversion/media/media/image10.wmf)
+
+and that the error variance will be no larger than 9. In other words, he
+believes that the true difference in strength between 30 and 35% cotton
+is only 1.
+
+We are interested in finding the power of the overall *F* test for
+treatment differences as well as for the following two contrasts if we
+have only five experimental units per treatment:
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+at α=.05.
+
+Step 1: generate or simulate the data of "true" means.
+
+**data** powerdat;
+
+input trt mu;
+
+do eu=**1** to **5**;
+
+output;
+
+end;
+
+datalines;
+
+15 11
+
+20 12
+
+25 15
+
+30 18
+
+35 19
+
+;
+
+### Step 2: run PROC GLIMMIX, fixing the "true" value of σ^2^ to 9.
+
+**proc** **glimmix** data=powerdat;
+
+class trt;
+
+model mu=trt;
+
+parms (**9**)/hold=**1**;
+
+contrast \'20-25 vs 30-35\' trt **0** **1** **1** -**1** -**1**;
+
+contrast \'30 vs 35\' trt **0** **0** **0** **1** -**1**;
+
+ods output tests3=b;
+
+ods output contrasts=c;
+
+**run**;
+
+**proc** **print** data=b;
+
+**proc** **print** data=c;
+
+Which produces the following:
+
+Num Den
+
+Obs Effect DF DF FValue ProbF
+
+1 trt 4 20 6.94 0.0011
+
+and
+
+Num Den
+
+Obs Label DF DF FValue ProbF
+
+1 20-25 vs 30-35 1 20 13.89 0.0013
+
+2 30 vs 35 1 20 0.28 0.6040
+
+Step 3: Use the results from above in the *F* probability function.
+We\'ll look at the power when we set the alpha=0.1,0.05 and 0.01.
+
+**data** power;
+
+set b c;
+
+do alpha=**0.10**,**0.05**,**0.01**;
+
+phi=numdf\*fvalue;
+
+fcrit=finv(**1**-alpha,numdf,dendf,**0**); \*find the critical value of
+f;
+
+power=**1**-probf(fcrit,numdf, dendf,phi);
+
+output;
+
+end;
+
+**proc** **print**;
+
+**run**;
+
+Which produces the following:
+
+E F
+
+f N D V P L a f p
+
+f u e a r a l c o
+
+O e m n l o b p p r w
+
+b c D D u b e h h i e
+
+s t F F e F l a i t r
+
+1 trt 4 20 6.94 0.0011 0.10 27.7778 2.24893 0.99175
+
+2 trt 4 20 6.94 0.0011 0.05 27.7778 2.86608 0.97664
+
+3 trt 4 20 6.94 0.0011 0.01 27.7778 4.43069 0.88168
+
+4 1 20 13.89 0.0013 20-25 vs 30-35 0.10 13.8889 2.97465 0.97451
+
+5 1 20 13.89 0.0013 20-25 vs 30-35 0.05 13.8889 4.35124 0.94324
+
+6 1 20 13.89 0.0013 20-25 vs 30-35 0.01 13.8889 8.09596 0.79885
+
+7 1 20 0.28 0.6040 30 vs 35 0.10 0.2778 2.97465 0.14369
+
+8 1 20 0.28 0.6040 30 vs 35 0.05 0.2778 4.35124 0.07936
+
+9 1 20 0.28 0.6040 30 vs 35 0.01 0.2778 8.09596 0.01939
+
+Notice that as our alpha level decreases, our power to detect a
+difference also decreases.
+
+We see that the power for the overall treatment *F* test if these are
+the true μ~i~ values is very good (0.99, .98, and .88 for .1,.05, and
+.01 alpha). The power of the first contrast is also very good. However,
+the power for the second contrast is very small, which means we have
+little chance of detecting the true difference between the 30 % and 35 %
+cotton weight if the true difference is strength is 1.
+
+We can also increase our power by increasing our sample size.
+
+**Determining sample size**
+
+We can use the above programs to determine the sample size we need by
+trying different sample sizes in our data step. For example, if we want
+to have 80% power to detect the difference of 1 between the 30% and 35%
+cotton weight, we would need a sample size of 211 per treatment group.
+Running the above program with n=211 we get the following output:
+
+E F
+
+f N D V P L a f p
+
+f u e a r a l c o
+
+O e m n l o b p p r w
+
+b c D D u b e h h i e
+
+s t F F e F l a i t r
+
+7 1 1050 11.72 0.0006 30 vs 35 0.10 11.72 2.71032 0.96219
+
+8 1 1050 11.72 0.0006 30 vs 35 0.05 11.72 3.85033 0.92795
+
+9 1 1050 11.72 0.0006 30 vs 35 0.01 11.72 6.65908 0.80026
+
+SAS does have a procedure available for calculating sample size for
+simple designs called PROC POWER. Note that this procedure is not very
+flexible and can be used for only simple designs. The steps we went
+through above can be used for a wider variety of designs and is much
+more flexible. You'll see this when you start working on your project.
+
+We\'ll look at the SAS program using our same information from above:
+
+**proc** **power**;
+
+onewayanova
+
+groupmeans = **11** \| **12** \| **15** \| **18** \| **19**
+
+stddev = **3**
+
+alpha = **0.05** **0.01**
+
+ntotal = **.**
+
+power = **0.8**
+
+contrast = (**0** **1** **1** -**1** -**1**) (**0** **0** **1** -**1**
+**0**)(**0** **0** **0** **1** -**1**);
+
+plot x=power min=**.70** max=**.95**;
+
+The groupmeans are the same as the means we used when we created dataset
+earlier. Groupweights lets you specify each group sample size
+proportion. If ntotal is \'.\', then the procedure determines the total
+sample size based on the power designated. If power is \'.\', then you
+can determine the power based on the number you put into ntotal. The
+plot statement tells SAS to create a power plot where the minimum power
+is 0.70 and the maximum power to plot is 0.95. The plot will include
+lines for all three contrasts at both the 0.05 and 0.01 alpha levels.
+The following results are produced:
+
+The POWER Procedure
+
+Single DF Contrast in One-Way ANOVA
+
+Fixed Scenario Elements
+
+Method Exact
+
+Group Means 11 12 15 18 19
+
+Standard Deviation 3
+
+Nominal Power 0.8
+
+Number of Sides 2
+
+Null Contrast Value 0
+
+Group Weights 1 1 1 1 1
+
+Computed N Total
+
+Actual N
+
+Index \-\-\-\-\-\-\-\--Contrast\-\-\-\-\-\-\-\-- Alpha Power Total
+
+1 0 1 1 -1 -1 0.05 0.876 20
+
+2 0 1 1 -1 -1 0.01 0.891 30
+
+3 0 0 1 -1 0 0.05 0.821 85
+
+4 0 0 1 -1 0 0.01 0.819 125
+
+5 0 0 0 1 -1 0.05 0.801 710
+
+6 0 0 0 1 -1 0.01 0.800 1055
+
+Note that the Ntotal is the total number of experimental units that you
+will need. So from the first part of the output, we find that in order
+to reach a power of at least 0.80 to detect a difference between 30 and
+35 at alpha=.01, we need 1055 or 211 experiment units per treatment,
+which agrees with the 211 that we used in the power program.
+
+Following is the figure produced by the plot option.
+
+![](notes/qmd-conversion/media/media/image12.png){width="4.466666666666667in"
+height="3.35in"}
+
+Note that there are six lines on the figure. The bottom two lines are
+for the contrast where the difference is 5. Because we put the range
+between 0.70 and 0.95, only sample sizes where the power is greater than
+0.7 and the closest to 0.95 where the Ntotal is divisible by the number
+of treatments are plotted. For example, for the contrast where the
+difference is 5, at the .05 alpha level, Ntotal of 15 gives a power of
+.74, so it is the first circle. Ntotal of 30 is the first power greater
+than .95 (0.975), so it is the last circle.

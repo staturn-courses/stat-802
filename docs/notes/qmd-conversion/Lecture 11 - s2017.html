@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-11---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#crossover-designs" id="toc-crossover-designs" class="nav-link active" data-scroll-target="#crossover-designs">Crossover Designs</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a>
+  <ul class="collapse">
+  <li><a href="#we-make-the-following-assumption-concerning-the-carryover-effect" id="toc-we-make-the-following-assumption-concerning-the-carryover-effect" class="nav-link" data-scroll-target="#we-make-the-following-assumption-concerning-the-carryover-effect">We make the following assumption concerning the carryover effect</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="crossover-designs" class="level1">
+<h1>Crossover Designs</h1>
+<p>We'll first consider an example of a replicated Latin squares study. The study is a uniformity trial of dairy cows. A "uniformity trial" is done to study patterns of variation in a population and there are not any actual treatments imposed. For this example, however, we'll suppose that there are three treatments, A, B, and C and the response that we're measuring is milk yield adjusted for fat content. So, the treatment design is unstructured, while the experimental design will be a replicated Latin squares with four squares. It's not clear from the discussion in the report whether the rows are nested within squares (replicated Latin squares) or go across squares (which we'll cover later). For now, we'll consider the rows to be within squares.</p>
+<ul>
+<li><p>Columns - individual dairy cows</p></li>
+<li><p>Rows - time periods</p></li>
+</ul>
+<p>The SAS program to read in the data and perform the analyses is as follows:</p>
+<p><strong>data</strong> dairy;</p>
+<p>input sq row col trt $ yield @@;</p>
+<p>DATALINES;</p>
+<p>1 1 1 C 35.3 1 1 2 A 46.1 1 1 3 B 42.7</p>
+<p>1 2 1 A 53.5 1 2 2 B 28.6 1 2 3 C 33.9</p>
+<p>1 3 1 B 24.9 1 3 2 C 38.5 1 3 3 A 35.6</p>
+<p>2 1 1 A 64.2 2 1 2 C 29.8 2 1 3 B 29.8</p>
+<p>2 2 1 B 27.9 2 2 2 A 26.7 2 2 3 C 30.8</p>
+<p>2 3 1 C 38.0 2 3 2 B 37.7 2 3 3 A 36.4</p>
+<p>3 1 1 A 26.8 3 1 2 C 37.2 3 1 3 B 29.8</p>
+<p>3 2 1 C 24.1 3 2 2 B 36.4 3 2 3 A 26.4</p>
+<p>3 3 1 B 50.5 3 3 2 A 23.4 3 3 3 C 24.5</p>
+<p>4 1 1 C 61.5 4 1 2 A 26.7 4 1 3 B 38.6</p>
+<p>4 2 1 B 46.4 4 2 2 C 25.0 4 2 3 A 29.6</p>
+<p>4 3 1 A 24.9 4 3 2 B 20.6 4 3 3 C 29.2</p>
+<p>;</p>
+<p><strong>proc</strong> <strong>mixed</strong>;</p>
+<p>class sq row col trt;</p>
+<p>model yield=sq row(sq) col(sq) trt trt*sq; <strong>run</strong>;</p>
+<p>Which produces the following results:</p>
+<p>Covariance Parameter</p>
+<p>Estimates</p>
+<p>Cov Parm Estimate</p>
+<p>Residual 112.25</p>
+<p>Type 3 Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>sq 3 8 0.65 0.6022</p>
+<p>row(sq) 8 8 0.94 0.5349</p>
+<p>col(sq) 8 8 1.07 0.4627</p>
+<p>trt 2 8 0.03 0.9715</p>
+<p>sq*trt 6 8 1.44 0.3080</p>
+<p>If we anticipate that there won't be a square by treatment interaction effect, then we can pool this effect with the error term in order to give us greater precision in estimating our error. All we need to do is drop the interaction term from the model, as demonstrated with the following code:</p>
+<p><strong>proc</strong> <strong>mixed</strong>;</p>
+<p>class sq row col trt;</p>
+<p>model yield=sq row(sq) col(sq) trt;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output:</p>
+<p>Covariance Parameter</p>
+<p>Estimates</p>
+<p>Cov Parm Estimate</p>
+<p>Residual 133.49</p>
+<p>Type 3 Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>sq 3 14 0.55 0.6560</p>
+<p>row(sq) 8 14 0.79 0.6208</p>
+<p>col(sq) 8 14 0.90 0.5419</p>
+<p>trt 2 14 0.02 0.9759</p>
+<p>Note that the degrees of freedom (and sum of squares) that were originally used in the square by treatment interaction term, have now been pooled with the error term. Even with the pooling, there is still no treatment effect. This is not unexpected, because we really didn't impose any treatments.</p>
+<p>In our dairy example, we had the cows in four 3 x 3 squares. We’ll now consider what happens when we combine the squares across rows, so that we have the same period(row) across every square, so that R(S)=R. Every column is still a different cow for every square, so that C(S) still remains in the model. The design would now look like</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Period</td>
+<td colspan="3">Square 1</td>
+<td colspan="3">Square 2</td>
+<td colspan="3">Square 3</td>
+<td colspan="3">Square 4</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+<td>A</td>
+<td>C</td>
+<td>B</td>
+<td>A</td>
+<td>C</td>
+<td>B</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>B</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>B</td>
+<td>C</td>
+<td>A</td>
+<td>C</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>A</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>The statistical model would now look like</p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>where we are pooling the row x square and treatment x square interaction terms with error . The corresponding ANOVA sketch is</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Df</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Square</td>
+<td style="text-align: left;">s-1=3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Row</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">column(square)</td>
+<td style="text-align: left;">s(t-1)=8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: left;">t-1=2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;">s(t-1)(t-2)+(s-1)(t-1)+(s-1)(t-1)=20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">s*t*t-1=35</td>
+</tr>
+</tbody>
+</table>
+<p>This design is called a crossover or changeover design. Each experimental unit in the study is administered all of the treatments in the sequence specified by the randomization. Usually, the rows represent the time periods, while the columns represent the subject or animal. Crossover designs are useful when the subjects are in the same stage of development throughout the entire study and when treatment effects are temporary. They are less useful for trials in growing animals or when treatment effects are longer lasting or permanent. In both of these cases, the effect from one period or treatment can carryover into the next period. In other words, the effect of the previous treatment affects the observation on the subject during the next experimental period. A washout period can be added between periods in order to “washout” the effect of the previous treatment before starting the next treatment, so that the subjects are back to their original state. Crossover designs are constructed specifically to measure carryover effects.</p>
+<p>There are two basic types of crossover designs that allow the estimation of carryover effects</p>
+<ol type="1">
+<li><p>Carryover balanced Latin squares where the last period is repeated</p></li>
+<li><p>Specialized designs, such as switchback designs (A B, B A, A B)</p></li>
+</ol>
+<p>Carryover Balanced Latin Squares</p>
+<ul>
+<li>Every treatment followed by every other treatment the same number of times</li>
+</ul>
+<p>Square 1</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: left;">Period 1</th>
+<th style="text-align: left;">Period 2</th>
+<th style="text-align: left;">Period 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Animal 1</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr class="even">
+<td>Animal 2</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">A</td>
+</tr>
+<tr class="odd">
+<td>Animal 3</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">B</td>
+</tr>
+</tbody>
+</table>
+<p>Square 2</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: left;">Period 1</th>
+<th style="text-align: left;">Period 2</th>
+<th style="text-align: left;">Period 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Animal 1</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">B</td>
+</tr>
+<tr class="even">
+<td>Animal 2</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr class="odd">
+<td>Animal 3</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">A</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section" class="level1">
+<h1></h1>
+<p>We count the number of times each treatment follows every other treatment.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">B follow A</th>
+<th style="text-align: left;">2 (rows 1 and 3, S1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B follow C</td>
+<td style="text-align: left;">2 (rows 1 and 3, S2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A follow B</td>
+<td style="text-align: left;">2 (rows 2 and 3, S2)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A follow C</td>
+<td style="text-align: left;">2 (rows 2 and 3, S1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C follow A</td>
+<td style="text-align: left;">2 (rows 1 and 2, S2)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C follow B</td>
+<td style="text-align: left;">2 (rows 1 and 2, S1)</td>
+</tr>
+</tbody>
+</table>
+<p>Notice, that we would not be able to obtain a carryover balanced Latin square design if we only used one Latin square. The general rule is that if there is an even number of treatments, then it is possible to obtain a carryover balanced design with only one square. If there is an odd number of treatments, then two squares are needed to obtain balance.</p>
+<p>Linear model for carryover balanced Latin squares</p>
+<p><img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"></p>
+<p>Note that for the treatment direct effect, the subscript t(ij) indicates that treatment t is a function of the sequence i and period j and for the carryover effect, the subscript r(ij) indicates that carryover r is a function of the sequence and the period. The indicator variable allows us to distinguish between the first period, where there is no carryover effect and the subsequent periods. First-order “carryover” means that we are only looking at the carryover effect from the immediately previous treatment. Second- and third-order carryover effects can also be evaluated. Second-order carryover is when the effect of a treatment carries over two periods, while third-order carryover is when the treatment effect carries over three periods. The occurrence of second- and third-order carryover is very rare in reality, so almost all designs and analyses concentrate only on first-order carryover.</p>
+<section id="we-make-the-following-assumption-concerning-the-carryover-effect" class="level2">
+<h2 class="anchored" data-anchor-id="we-make-the-following-assumption-concerning-the-carryover-effect">We make the following assumption concerning the carryover effect</h2>
+<ul>
+<li>the ith treatment has the same carry over effect on all treatments and all periods</li>
+</ul>
+<p>The following study used a carryover balanced Latin squares design. This design is designated PL2 in the "Cross-Over Experiment" textbook. Cochran and Cox originally presented this design in 1957.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="2" style="text-align: center;"><strong>Square</strong></th>
+<th colspan="3" style="text-align: center;"><strong>1</strong></th>
+<th colspan="3" style="text-align: center;"><strong>2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="2" style="text-align: center;"><strong>Patient</strong></td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;"><strong>B</strong></td>
+<td style="text-align: center;"><strong>C</strong></td>
+<td style="text-align: center;"><strong>D</strong></td>
+<td style="text-align: center;"><strong>E</strong></td>
+<td style="text-align: center;"><strong>F</strong></td>
+</tr>
+<tr class="even">
+<td rowspan="3" style="text-align: center;"><strong>Period</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">Standard</td>
+<td style="text-align: center;">Placebo</td>
+<td style="text-align: center;">Test</td>
+<td style="text-align: center;">Standard</td>
+<td style="text-align: center;">Placebo</td>
+<td style="text-align: center;">Test</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">Placebo</td>
+<td style="text-align: center;">Test</td>
+<td style="text-align: center;">Standard</td>
+<td style="text-align: center;">Test</td>
+<td style="text-align: center;">Standard</td>
+<td style="text-align: center;">Placebo</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">Test</td>
+<td style="text-align: center;">Standard</td>
+<td style="text-align: center;">Placebo</td>
+<td style="text-align: center;">Placebo</td>
+<td style="text-align: center;">Test</td>
+<td style="text-align: center;">Standard</td>
+</tr>
+</tbody>
+</table>
+<p>This study was designed to compare the effects on heart rate of three treatments (placebo, standard, and test). Each sequence was randomly assigned to four patients each. Heart rate was measured one hour after each treatment. The model for this study is presented above substituting patient for subject. We'll first look at how we deal with the carryover effect. There are a couple of different ways that the carryover effect can be coded in a dataset. The first way is having only one carryover class variable. For example, for the first two patients in this study, the data with the carryover coded this way would look like with the first period carry coded to N. In addition, there is the delta indicator variable, coded as described above. Note that the period variable is coded 2, 3, 4, rather than 1, 2, 3. This is because the period refers to the original visit schedule and the first visit was a pre-treatment, baseline visit.</p>
+<p>Obs patient sequence period basehr hr drug CARRY delta</p>
+<p>1 1 B 2 86 86 P N 0</p>
+<p>2 1 B 3 86 106 T P 1</p>
+<p>3 1 B 4 62 79 S T 1</p>
+<p>4 2 F 2 48 66 T N 0</p>
+<p>5 2 F 3 58 56 P T 1</p>
+<p>6 2 F 4 74 79 S P 1</p>
+<p>You can also explicitly create covariates for the carryover effects of specific treatments. Because we have three treatments, we can set up covariates for two of them: CARRYT for the carryover effect of the test treatment and CARRYS for the carryover effect of the standard treatment. The linear model for this would be</p>
+<p><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"></p>
+<p>which is the same model we had before, except that now, we are separating out the coefficients for the two covariates: λ<sub>s(ij)</sub> is for the carryover effect for the standard treatment, while λ<sub>e(ij)</sub> is for the carryover effect for the test treatment. The values that carryt and carrys take are either 0, 1, or -1, depending on the previous periods treatment. The three carryover effects have a sum to zero constraint.</p>
+<p><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></p>
+<p>If we move the placebo carryover effect to the other side of the equation and multiply both sides by -1, we get the following:</p>
+<p><img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid"></p>
+<p>Therefore, the placebo carryover effect can be represented by -1 in the CARRYT and CARRYS values. The first patient received the placebo treatment the first period. For the first period, because there is no carryover, both covariates are set to 0. The second period, the patient receives the test treatment. Because placebo was given the first period, the CARRYS and CARRYT values will both be -1. For the third period, the CARRYT value is 1, because the test treatment was given the previous period. The second patient received the test treatment the first period, placebo the second period and the standard treatment the third period. For period 2, the CARRYT value is 1, while the CARRYS value is 0. Because placebo was given the second period, both the CARRYS and CARRYT values are -1 for the third period. Following is a printout of the first two patients.</p>
+<p>Obs patient sequence period basehr hr drug carryt carrys</p>
+<p>1 1 B 2 86 86 P 0 0</p>
+<p>2 1 B 3 86 106 T -1 -1</p>
+<p>3 1 B 4 62 79 S 1 0</p>
+<p>4 2 F 2 48 66 T 0 0</p>
+<p>5 2 F 3 58 56 P 1 0</p>
+<p>6 2 F 4 74 79 S -1 -1</p>
+<p>First the two datasets are read into SAS:</p>
+<p>filename cc ' C:\Users\Kathy\Statistics Department\Statistics 802 - S2015\SAS programs for lecture\cochran-cox-crossover.dat';</p>
+<p>filename cc2 ' C:\Users\Kathy\Statistics Department\Statistics 802 - S2015\SAS programs for lecture\cochran-cox-CARRY.dat';</p>
+<p><strong>data</strong> hrtrate;</p>
+<p>infile cc;</p>
+<p>input patient sequence $ period basehr hr drug $ carryt carrys;</p>
+<p><strong>run</strong>;</p>
+<p><strong>data</strong> hrtrate2;</p>
+<p>infile cc2;</p>
+<p>input patient sequence $ period basehr hr drug $ CARRY $;</p>
+<p>delta=(carry^='N');</p>
+<p>if carry='N' then carryc='P';</p>
+<p>else carryc=carry;</p>
+<p>Data <strong>hrtrate</strong> is the dataset we will use for the two covariate analysis and <strong>hrtrate2</strong> is the dataset we will use for the carryover as a classification effect analysis. Note that for the <strong>hrtrate2</strong> dataset, we are creating the indicator variable delta, which is 0 when it is the first period (carry=‘N’) and 1 otherwise. Note that we are creating a new variable carryc which is arbitrarily set to ‘P’ if carry=‘N’ and set to the carry value otherwise. Otherwise, because ‘N’ appears only in Period 2, we would run into problems of non-estimability. We could have recoded ‘N’ to any of the other treatment codes and ended up with the same results.</p>
+<p>We'll run the analysis with the carryover effect treated as a classification (first dataset) and with the carryover effects as the two covariates (second dataset). Following is the SAS code. Note that just as the linear model specifies, there is a carryc*delta term. Because the delta term is not a class variable, we have to use estimate statements in order to look at the differences in the carryover effects among the treatments.</p>
+<p>*analysis using delta indicator variable for the carry effect;</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=hrtrate2;</p>
+<p>class patient sequence period carryc drug;</p>
+<p>model hr = sequence period drug carryc*delta/solution;</p>
+<p>random patient(sequence);</p>
+<p>estimate 'carry P-S' carryc*delta <strong>1</strong> -<strong>1</strong> <strong>0</strong>;</p>
+<p>estimate 'carry P-T' carryc*delta <strong>1</strong> <strong>0</strong> -<strong>1</strong>;</p>
+<p>estimate 'carry S-T' carryc*delta <strong>0</strong> <strong>1</strong> -<strong>1</strong>;</p>
+<p>lsmeans drug/pdiff;</p>
+<p><strong>run</strong>;</p>
+<p>Following are the solutions for the fixed effects and the ANOVA.</p>
+<p>Solutions for Fixed Effects</p>
+<p>Effect sequence carryc drug period Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 81.0625 5.4737 18 14.81 &lt;.0001</p>
+<p>sequence A 1.7083 6.6802 18 0.26 0.8011</p>
+<p>sequence B 1.5000 6.5915 18 0.23 0.8225</p>
+<p>sequence C 3.0208 6.6802 18 0.45 0.6565</p>
+<p>sequence D 8.8542 6.6802 18 1.33 0.2016</p>
+<p>sequence E 7.5417 6.6802 18 1.13 0.2737</p>
+<p>sequence F 0 . . . .</p>
+<p>period 2 -2.8125 2.8702 42 -0.98 0.3328</p>
+<p>period 3 0.7500 2.1697 42 0.35 0.7313</p>
+<p>period 4 0 . . . .</p>
+<p>drug P -5.9375 2.4258 42 -2.45 0.0186</p>
+<p>drug S -3.6250 2.4258 42 -1.49 0.1426</p>
+<p>drug T 0 . . . .</p>
+<p>delta*carryc P 3.9375 3.2545 42 1.21 0.2331</p>
+<p>delta*carryc S -4.6250 3.2545 42 -1.42 0.1627</p>
+<p>delta*carryc T 0 . . . .</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>sequence 5 18 0.58 0.7165</p>
+<p>period 1 42 0.12 0.7313</p>
+<p>drug 2 42 3.04 0.0583</p>
+<p>delta*carryc 2 42 3.47 0.0404</p>
+<p>Note that there is a significant carryover effect and that the drug effect is approaching significance.</p>
+<p>Estimates</p>
+<p>Standard</p>
+<p>Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>carry P-S 8.5625 3.2545 42 2.63 0.0119</p>
+<p>carry P-T 3.9375 3.2545 42 1.21 0.2331</p>
+<p>carry S-T -4.6250 3.2545 42 -1.42 0.1627</p>
+<p>drug Least Squares Means</p>
+<p>Standard</p>
+<p>drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>P 78.0556 2.3626 42 33.04 &lt;.0001</p>
+<p>S 80.3681 2.3626 42 34.02 &lt;.0001</p>
+<p>T 83.9931 2.3626 42 35.55 &lt;.0001</p>
+<p>Differences of drug Least Squares Means</p>
+<p>Standard</p>
+<p>drug _drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>P S -2.3125 2.4258 42 -0.95 0.3459</p>
+<p>P T -5.9375 2.4258 42 -2.45 0.0186</p>
+<p>S T -3.6250 2.4258 42 -1.49 0.1426</p>
+<p>The carryover effect of the standard treatment is significantly different from the carryover effect from the placebo treatment, where the heart rate in a period following a period with placebo treatment is significantly faster than the heart rate in a period following a period with the standard treatment. We will now rerun the analysis using the two covariate model using the following SAS code</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=hrtrate;</p>
+<p>class patient sequence period drug;</p>
+<p>model hr = sequence period drug carrys carryt/solution;</p>
+<p>random patient(sequence);</p>
+<p>lsmeans drug/pdiff; <strong>run</strong>;</p>
+<p>Following are the ANOVA and least squares means and solutions.</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>sequence 5 18 0.58 0.7165</p>
+<p>period 2 42 1.30 0.2835</p>
+<p>drug 2 42 3.04 0.0583</p>
+<p>carrys 1 42 5.47 0.0241</p>
+<p>carryt 1 42 0.01 0.9035</p>
+<p>drug Least Squares Means</p>
+<p>Standard</p>
+<p>drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>P 78.0556 2.3626 42 33.04 &lt;.0001</p>
+<p>S 80.3681 2.3626 42 34.02 &lt;.0001</p>
+<p>T 83.9931 2.3626 42 35.55 &lt;.0001</p>
+<p>Differences of drug Least Squares Means</p>
+<p>Standard</p>
+<p>drug _drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>P S -2.3125 2.4258 42 -0.95 0.3459</p>
+<p>P T -5.9375 2.4258 42 -2.45 0.0186</p>
+<p>S T -3.6250 2.4258 42 -1.49 0.1426</p>
+<p>Solutions for Fixed Effects</p>
+<p>Standard</p>
+<p>Effect sequence drug period Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 80.8333 5.0254 18 16.09 &lt;.0001</p>
+<p>sequence A 1.7083 6.6802 18 0.26 0.8011</p>
+<p>sequence B 1.5000 6.5915 18 0.23 0.8225</p>
+<p>sequence C 3.0208 6.6802 18 0.45 0.6565</p>
+<p>sequence D 8.8542 6.6802 18 1.33 0.2016</p>
+<p>sequence E 7.5417 6.6802 18 1.13 0.2737</p>
+<p>sequence F 0 . . . .</p>
+<p>period 2 -2.5833 2.1697 42 -1.19 0.2405</p>
+<p>period 3 0.7500 2.1697 42 0.35 0.7313</p>
+<p>period 4 0 . . . .</p>
+<p>drug P -5.9375 2.4258 42 -2.45 0.0186</p>
+<p>drug S -3.6250 2.4258 42 -1.49 0.1426</p>
+<p>drug T 0 . . . .</p>
+<p>carrys -4.3958 1.8790 42 -2.34 0.0241</p>
+<p>carryt 0.2292 1.8790 42 0.12 0.9035</p>
+<p>Note that these results are the same as the results from the previous analysis, except for the intercept and the carrys and carryt. Because of the sum to zero constraint, the intercept for this model is shifted by the estimate of the carryt effect. We can verify this by adding the intercept and carryt estimates</p>
+<p>80.8333+.2292=81.0625</p>
+<p>which is the estimate of the intercept for the first analysis.</p>
+<p>We can calculate the differences in carryover effects using the sum to zero constraint for determining the carryp effect and then taking the differences:</p>
+<p>carryp= -carrys-carryt=4.3958-.2292=4.1666</p>
+<p>carry P-S = 4.1666-(-4.3958)=8.5624</p>
+<p>carry P-T = 4.1666-.2292=3.9374</p>
+<p>carry S-T = -4.3958-.2292=-4.625</p>
+<p>These agree with the results from the previous analysis</p>
+<p>Standard</p>
+<p>Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>carry P-S 8.5625 3.2545 42 2.63 0.0119</p>
+<p>carry P-T 3.9375 3.2545 42 1.21 0.2331</p>
+<p>carry S-T -4.6250 3.2545 42 -1.42 0.1627</p>
+<p>Least Squares Means</p>
+<p>Standard</p>
+<p>Effect drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>drug P 78.0556 2.3626 42 33.04 &lt;.0001</p>
+<p>drug S 80.3681 2.3626 42 34.02 &lt;.0001</p>
+<p>drug T 83.9931 2.3626 42 35.55 &lt;.0001</p>
+<p>Differences of Least Squares Means</p>
+<p>Standard</p>
+<p>Effect drug _drug Estimate Error DF t Value Pr &gt; |t|</p>
+<p>drug P S -2.3125 2.4258 42 -0.95 0.3459</p>
+<p>drug P T -5.9375 2.4258 42 -2.45 0.0186</p>
+<p>drug S T -3.6250 2.4258 42 -1.49 0.1426</p>
+<p>Type 3 Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>sequence 5 18 0.58 0.7165</p>
+<p>period 2 42 1.30 0.2835</p>
+<p>drug 2 42 3.04 0.0583</p>
+<p>carrys 1 42 5.47 0.0241</p>
+<p>carryt 1 42 0.01 0.9035</p>
+<p>The least square means for the treatment effects and the tests of the fixed effects of sequence, period and drug are also the same as the previous analysis.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

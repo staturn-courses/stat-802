@@ -1,0 +1,1175 @@
+# More than two levels per treatment factor in a Two-way Factorial
+
+# 
+
+# In our previous example, we had two levels for each of our two factors. Now we are going to consider a two-way factorial where we have more than two levels for each factor. This example is from "SAS for Linear Models". The researchers are investigating the effect of three seed growth-promoting methods on yield when applied to five varieties of turf grass. There were 6 replicates of each treatment combination. There are 3 x 5 or 15 treatment combinations. So there are a total of 90 yields measured. Following is the program for reading in the data. Note that the yield was entered without the decimal point. So we divided each of the observations by 10. Also note that we are using columns 1 and 2 two times. First, to separate out the method and variety and then to create a combined treatment variable.
+
+**data** grasses;
+
+input method \$ **1** variety **2** y1-y6 trt \$ **1**-**2**;
+
+y1=y1/**10**; y2=y2/**10**; y3=y3/**10**; y4=y4/**10**; y5=y5/**10**;
+y6=y6/**10**;
+
+cards;
+
+a1 221 241 191 221 251 181
+
+a2 271 151 206 286 151 246
+
+a3 223 258 228 283 213 183
+
+. . .
+
+c2 200 220 255 165 180 175
+
+c3 164 144 214 199 104 214
+
+c4 245 160 110 75 145 155
+
+c5 118 143 213 63 78 138
+
+;
+
+**proc** **print** data=grasses (obs=**5**);
+
+# 
+
+Obs method variety y1 y2 y3 y4 y5 y6 trt
+
+1 a 1 22.1 24.1 19.1 22.1 25.1 18.1 a1
+
+2 a 2 27.1 15.1 20.6 28.6 15.1 24.6 a2
+
+3 a 3 22.3 25.8 22.8 28.3 21.3 18.3 a3
+
+4 a 4 19.8 28.3 26.8 27.3 26.8 26.8 a4
+
+5 a 5 20.0 17.0 24.0 22.5 28.0 22.5 a5
+
+The data are not in a format that we can run the analysis. We need to
+have one record for each response.
+
+**data** factorial; set grasses; drop y1-y6;
+
+yield=y1; output;
+
+yield=y2; output;
+
+yield=y3; output;
+
+yield=y4; output;
+
+yield=y5; output;
+
+yield=y6; output;
+
+**proc** **print** data=factorial (obs=**12**);
+
+# 
+
+Obs method variety trt yield
+
+1 a 1 a1 22.1
+
+2 a 1 a1 24.1
+
+3 a 1 a1 19.1
+
+4 a 1 a1 22.1
+
+5 a 1 a1 25.1
+
+6 a 1 a1 18.1
+
+7 a 2 a2 27.1
+
+8 a 2 a2 15.1
+
+9 a 2 a2 20.6
+
+10 a 2 a2 28.6
+
+11 a 2 a2 15.1
+
+12 a 2 a2 24.6
+
+So the model would be
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+where ![](notes/qmd-conversion/media/media/image2.wmf) is the overall
+intercept
+
+![](notes/qmd-conversion/media/media/image3.wmf) is the effect of Method
+*i* on yield
+
+![](notes/qmd-conversion/media/media/image4.wmf) is the effect of
+Variety *j* on yield
+
+![](notes/qmd-conversion/media/media/image5.wmf) is the effect of using
+Method *i* with Variety *j* on yield.
+
+**In Class Exercise:** Fill in the ANOVA table:
+
+  ----------------- --------------- -------------- -----------------
+     **Source**         **df**          **MS**          **EMS**
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                                   
+
+                                          \-              \-
+  ----------------- --------------- -------------- -----------------
+
+We'll first look at the mean responses visually to see the presence or
+absence of an interaction with the following SAS program. Note that
+rather than using proc means to find the means and then using gplot to
+plot them, we are going to use GLIMMIX to construct the interaction
+plot.
+
+**proc** **glimmix** data=factorial;
+
+class method variety;
+
+model yield=method\|variety;
+
+lsmeans method\*variety/plots=meanplot(sliceby=method join);
+
+![](notes/qmd-conversion/media/media/image6.png){width="4.466666666666667in"
+height="3.35in"}
+
+If the lines are approximately parallel, then there is a lack of
+interaction. If the lines are not parallel, then there is an interaction
+between the two factors. It appears that the lines are not parallel. We
+can see that the magnitude of the differences in yield among the three
+methods are not the same for the 5 different varieties. However, we
+don't have information about the underlying variation. We can look at
+the output from our GLIMMIX program to see if the interaction we are
+seeing is really there.
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+method 2 75 24.25 \<.0001
+
+variety 4 75 0.14 0.9648
+
+method\*variety 8 75 2.38 0.0241
+
+# 
+
+# Verifying what we saw from the plot, the interaction term is significant (p=0.0241). Therefore, we must examine the simple effects and not the main effects. We'll use the same types of statements that we used in our rat example.
+
+**proc** **glimmix** data=factorial;
+
+class method variety;
+
+model yield=method\|variety;
+
+lsmeans method\*variety/slice=variety slice=method slicediff=(variety
+method);
+
+This produces a large amount of output. I am going to put only the
+results for the "slice=variety" and "slicediff=variety". The first set
+of results is from the slice statement, which gives us information about
+the magnitude of the method effect among the varieties. Note that the
+difference in the yields among the methods are significant for each
+variety. However, there is no additional information given. The second
+from the slicediff statement, which gives the pairwise comparisons of
+the methods within each variety.
+
+Tests of Effect Slices for method\*variety
+
+Sliced By variety
+
+Num Den
+
+variety DF DF F Value Pr \> F
+
+1 2 75 3.41 0.0383
+
+2 2 75 3.53 0.0341
+
+3 2 75 4.90 0.0100
+
+4 2 75 14.31 \<.0001
+
+5 2 75 7.63 0.0010
+
+Simple Effect Comparisons of method\*variety Least Squares Means By
+variety
+
+Simple
+
+Effect Standard
+
+Level method \_method Estimate Error DF t Value Pr \> \|t\|
+
+variety 1 a b 6.6833 2.5593 75 2.61 0.0109
+
+variety 1 a c 3.3500 2.5593 75 1.31 0.1945
+
+**variety 1 b c -3.3333 2.5593 75 -1.30 0.1968**
+
+variety 2 a b 6.6167 2.5593 75 2.59 0.0117
+
+variety 2 a c 1.9333 2.5593 75 0.76 0.4524
+
+**variety 2 b c -4.6833 2.5593 75 -1.83 0.0712**
+
+variety 3 a b 7.6833 2.5593 75 3.00 0.0036
+
+variety 3 a c 5.8167 2.5593 75 2.27 0.0259
+
+**variety 3 b c -1.8667 2.5593 75 -0.73 0.4681**
+
+variety 4 a b 12.4667 2.5593 75 4.87 \<.0001
+
+variety 4 a c 11.1333 2.5593 75 4.35 \<.0001
+
+**variety 4 b c -1.3333 2.5593 75 -0.52 0.6039**
+
+variety 5 a b 3.1167 2.5593 75 1.22 0.2271
+
+variety 5 a c 9.7833 2.5593 75 3.82 0.0003
+
+**variety 5 b c 6.6667 2.5593 75 2.60 0.0111**
+
+Looking at the output from the slicediff statement, we see the estimate
+of the differences between each pair of methods within each of the
+varieties. Note that Methods B and C are not significantly different
+from each other, except for within Variety 5. The p-values (Pr \> \|t\|)
+are the test statistics for the LSD mean comparison test. Because we are
+doing so many comparisons (210 in all), we can try to adjust for
+multiplicity of the test by adding an adjustment, such as Tukey. The
+following adds the adjustment as well as produces the confidence
+interval for each of the estimates.
+
+lsmeans method\*variety/slicediff=(variety method) cl adjust=tukey;
+
+Simple Effect Comparisons of method\*variety Least Squares Means By
+variety
+
+Adjustment for Multiple Comparisons: Holm-Tukey
+
+Simple
+
+Effect Adj Adj
+
+Level method \_method Lower Upper Lower Upper
+
+variety 1 a b 1.5849 11.7817 0.5637 12.8029
+
+variety 1 a c -1.7484 8.4484 -2.7696 9.4696
+
+variety 1 b c -8.4317 1.7651 -9.4529 2.7863
+
+variety 2 a b 1.5183 11.7151 0.4971 12.7363
+
+variety 2 a c -3.1651 7.0317 -4.1863 8.0529
+
+variety 2 b c -9.7817 0.4151 -10.8029 1.4363
+
+variety 3 a b 2.5849 12.7817 1.5637 13.8029
+
+variety 3 a c 0.7183 10.9151 -0.3029 11.9363
+
+variety 3 b c -6.9651 3.2317 -7.9863 4.2529
+
+variety 4 a b 7.3683 17.5651 6.3471 18.5863
+
+variety 4 a c 6.0349 16.2317 5.0137 17.2529
+
+variety 4 b c -6.4317 3.7651 -7.4529 4.7863
+
+variety 5 a b -1.9817 8.2151 -3.0029 9.2363
+
+variety 5 a c 4.6849 14.8817 3.6637 15.9029
+
+variety 5 b c 1.5683 11.7651 0.5471 12.7863
+
+Even with the Tukey adjustment, we need to remember that the total
+number of comparisons that we are doing far exceeds the degrees of
+freedom for treatment, so the experiment-wise error rate is going to be
+very high. A better way to try and keep the experiment-wise error rate
+reasonable is to only look at a small set of comparisons that you plan
+for prior to running the experiment. CONTRAST and ESTIMATE statements
+can be used to make these pre-planned comparisons, as well as
+LSMESTIMATE statements.
+
+# 
+
+# Planned comparisons
+
+In our example, we were not specific about what the researcher wanted to
+find out other than investigating the effect of method on yield on
+different varieties. Usually, a researcher has more information about
+the factors he is looking at and may have more specific questions based
+on the knowledge gained from previous research. For example, what if
+Method A is actually a new method and the researcher wants to compare
+the results to two standard methods, B and C. This leads to some
+specific hypotheses that he may want to test.
+
+- Compare A versus the average of B and C
+
+  - As main effect
+
+    - Averaged across all varieties
+
+  - As a simple effect
+
+    - Compare A vs B,C separately for each variety
+
+  - A compromise
+
+    - Compare A vs B,C averaged across each variety separately
+
+Remember that not all of these will be an appropriate comparison. It
+depends on whether or not the interaction is significant. If there is a
+significant interaction effect, then either the simple effect or the
+compromise can be investigated. If the comparisons are different from
+one variety to the next, then you would want to look at the simple
+effects. The compromise would be used if there are subsets of varieties
+where the method does not interact with the varieties. The hypothesis
+for the main effect can only be looked at if there is not a significant
+interaction.
+
+Now we'll see how we can use ESTIMATE, CONTRAST and LSMESTIMATE
+statements to determine which of the comparisons above are appropriate.
+As we saw before, the ESTIMATE statement is constructed based on the
+estimates of the effects in the model. The LSMESTIMATE statement is
+constructed based on the treatment LSMEANS.
+
+Dr. Stroup has proposed the following three-step procedure to construct
+the CONTRAST and ESTIMATE statements.
+
+1.  Write the linear combination you wish to test or estimate in terms
+    of the means
+
+2.  Convert means into model parameters
+
+3.  Gather like terms
+
+This will give you the coefficients for the model parameters that you
+can then use in your statements.
+
+Before determining the linear coefficients, we need to know what order
+SAS has the LSMEANS. This will tell us what order we need to put the
+coefficients in in our LSMESTIMATE and CONTRAST statements. The order is
+determined by the order the factors appear in the class statement (NOT
+the model statement) and arranged in alphanumeric order within the
+factor.
+
+For example, both model statements put the factors and levels in the
+same order
+
+class method variety;
+
+model yield=method\|variety;
+
+model yield=variety\|method;
+
+**In class exercise:**
+
+We have three methods with five varieties, so the order of the
+coefficients would be:
+
+However, if we have the following:
+
+class variety method;
+
+model yield=method\|variety;
+
+model yield=variety\|method;
+
+**In class exercise:**
+
+We have five varieties with three methods, so the order of the
+coefficients would be:
+
+If we want to find the coefficients that we need to look at our
+hypothesis of comparing A vs the average of B and C in the first
+variety, we do the first step:
+
+![](notes/qmd-conversion/media/media/image7.wmf)
+
+If we are using the program with model before variety in the class
+statement, our coefficients would be
+
+A1 A2 A3 A4 A5 B1 B2 B3 B4 B5 C1 C2 C3 C4 C5
+
+1 0 0 0 0 -.5 0 0 0 0 -.5 0 0 0 0
+
+We can now add the following LSMESTIMATE statement to our program. Note
+that I have added an equivalent LSMESTIMATE statement where we use the
+divisor statement.
+
+**proc** **glimmix** data=factorial;
+
+class method variety;
+
+model yield=method\|variety;
+
+lsmestimate method\*variety \'A vs B,C in V1 1\'
+
+**1** **0** **0** **0** **0** -**.5** **0** **0** **0** **0** -**.5**
+**0** **0** **0** **0**;
+
+lsmestimate method\*variety \'A vs B,C in V1 2\'
+
+**2** **0** **0** **0** **0** -**1** **0** **0** **0** **0** -**1**
+**0** **0** **0** **0**/divisor=**2**;
+
+**run**;
+
+The following statement can be written for looking at Method A vs
+Average of B and C for varieties 2, 3, and 4. As we noted earlier, there
+was a significant difference between Methods B and C within Variety 5,
+so it would not make sense to do the comparison.
+
+lsmestimate method\*variety
+
+\'A vs B,C in V1\' **2** **0** **0** **0** **0** -**1** **0** **0**
+**0** **0** -**1** **0** **0** **0** **0**,
+
+\'A vs B,C in V2\' **0** **2** **0** **0** **0** **0** -**1** **0**
+**0** **0** **0** -**1** **0** **0** **0**,
+
+\'A vs B,C in V3\' **0** **0** **2** **0** **0** **0** **0** -**1**
+**0** **0** **0** **0** -**1** **0** **0**,
+
+\'A vs B,C in V4\'**0** **0** **0** **2** **0** **0** **0** **0** -**1**
+**0** **0** **0** **0** -**1** **0** /divisor=**2**;
+
+**run**;
+
+Least Squares Means Estimates
+
+Standard
+
+Effect Label Estimate Error DF t Value Pr \> \|t\|
+
+method\*variety A vs B,C in V1 1 5.0167 2.2164 75 2.26 0.0265
+
+Least Squares Means Estimates
+
+Standard
+
+Effect Label Estimate Error DF t Value Pr \> \|t\|
+
+method\*variety A vs B,C in V1 2 5.0167 2.2164 75 2.26 0.0265
+
+Least Squares Means Estimates
+
+Standard
+
+Effect Label Estimate Error DF t Value Pr \> \|t\|
+
+method\*variety A vs B,C in V1 5.0167 2.2164 75 2.26 0.0265
+
+method\*variety A vs B,C in V2 4.2750 2.2164 75 1.93 0.0575
+
+method\*variety A vs B,C in V3 6.7500 2.2164 75 3.05 0.0032
+
+method\*variety A vs B,C in V4 11.8000 2.2164 75 5.32 \<.0001
+
+We see that the estimates differ for the different varieties, indicating
+a possible interaction between our comparison and variety. We can
+investigate this further by comparing the simple effects. In other
+words, do our comparisons differ between the varieties and we want to
+use the ESTIMATE statement to do this. To figure out the coefficients
+that we need for the ESTIMATE statement, we need to remember the
+difference between what the LSMESTIMATE statement uses compared to the
+ESTIMATE statement. The LSMESTIMATE statement uses the LSMEANS (or cell
+means) that are calculated from the parameter estimates. In our previous
+2x2 example, we had both LSMEAN statements and ESTIMATE statements that
+calculated the LSMEANS based on the model. We'll go through the three
+steps that Dr. Stroup defined to help us figure out what coefficients we
+need to go from the LSMESTIMATE to ESTIMATE
+
+1)  We first state the comparison in terms of the cell means model. So
+    if we are looking at the comparison of A vs the average of B and C
+    we have
+
+> ![](notes/qmd-conversion/media/media/image8.wmf)
+
+2)  Now we need to expand our cell means into the model effects. If our
+    original model is
+
+> ![](notes/qmd-conversion/media/media/image1.wmf)
+>
+> Then our comparison would be
+>
+> ![](notes/qmd-conversion/media/media/image9.wmf)
+
+3)  Now we gather the terms
+
+> ![](notes/qmd-conversion/media/media/image10.wmf)
+
+We see that the intercept drops from the model as well as the variety 1
+effect. So our estimate statement will only involve the method and
+method\*variety estimates.
+
+**proc** **glimmix** data=factorial;
+
+class method variety;
+
+model yield=method\|variety;
+
+estimate \'A vs B,C in V1\'
+
+method **2** -**1** -**1** method\*variety **2** **0** **0** **0** **0**
+-**1** **0** **0** **0** **0** -**1** **0** **0** **0**
+**0**/divisor=**2**;
+
+contrast \'A vs B,C in V1\'
+
+method **1** -**.5** -**.5** method\*variety **1** **0** **0** **0**
+**0** -**.5** **0** **0** **0** **0** -**.5** **0** **0** **0** **0**;
+
+producing:
+
+Estimates
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\|
+
+A vs B,C in V1 5.0167 2.2164 75 2.26 0.0265
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+A vs B,C in V1 1 75 5.12 0.0265
+
+Just like we saw with the LSMESTIMATE statement, we can look at all four
+comparisons at once with the estimate statement.
+
+**proc** **glimmix** data=factorial;
+
+class method variety;
+
+model yield=method\|variety;
+
+estimate \'A vs B,C in V1\'
+
+method **2** -**1** -**1** method\*variety **2** **0** **0** **0** **0**
+-**1** **0** **0** **0** **0** -**1** **0** **0** **0** **0**,
+
+\'A vs B,C in V2\'
+
+method **2** -**1** -**1** method\*variety **0** **2** **0** **0** **0**
+**0** -**1** **0** **0** **0** **0** -**1** **0** **0** **0**,
+
+\'A vs B,C in V3\'
+
+method **2** -**1** -**1** method\*variety **0** **0** **2** **0** **0**
+**0** **0** -**1** **0** **0** **0** **0** -**1** **0** **0**,
+
+\'A vs B,C in V4\'
+
+method **2** -**1** -**1** method\*variety **0** **0** **0** **2** **0**
+**0** **0** **0** -**1** **0** **0** **0** **0** -**1**
+**0**/divisor=**2**;
+
+As expected, these give us the same results that we had with our
+LSMESTIMATE statements.
+
+Now that we know how to use the estimate statements in order to estimate
+each of the A vs B,C comparisons, we can now build contrasts to see if
+there is a significant interaction between the comparison and variety.
+
+**In Class Exercise:** Write the null and alternative hypothesis for no
+interaction between the A vs B,C comparison and variety:
+
+This is a four degree of freedom test, because we are testing four
+equalities simultaneously. We can divide this into four comparisons by
+having each equal to the last. Dividing it up this way allows us to
+determine what we need for our contrast statement:
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+We'll use the same terms that we gathered from the three-step process.
+We'll look at V1 vs V5:
+
+![](notes/qmd-conversion/media/media/image12.wmf)
+
+So the main effects all cancel out and the only term that we need to
+include in our contrast statement is the method by treatment. If METHOD
+appears before VARIETY in the class statement, the order of the
+coefficients will be
+
+A1 A2 A3 A4 A5 B1 B2 B3 B4 B5 C1 C2 C3 C4 C5
+
+1 0 0 0 -1 -.5 0 0 0 .5 -.5 0 0 0 .5
+
+Our four degree of freedom contrast statement looks like
+
+contrast \'A vs B,C by Variety interaction\'
+
+method\*variety **1** **0** **0** **0** -**1** -**.5** **0** **0** **0**
+**.5** -**.5** **0** **0** **0** **.5**,
+
+method\*variety **0** **1** **0** **0** -**1** **0** -**.5** **0** **0**
+**.5** **0** -**.5** **0** **0** **.5**,
+
+method\*variety **0** **0** **1** **0** -**1** **0** **0** -**.5** **0**
+**.5** **0** **0** -**.5** **0** **.5**,
+
+method\*variety **0** **0** **0** **1** -**1** **0** **0** **0** -**.5**
+**.5** **0** **0** **0** -**.5** **.5**;
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+method 2 75 24.25 \<.0001
+
+variety 4 75 0.14 0.9648
+
+method\*variety 8 75 2.38 0.0241
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+A vs B,C by Variety interaction 4 75 1.76 0.1450
+
+The probability that we see is 0.1450. In other words, our alpha level
+would be that in order to reject the null hypothesis. Usually, we use an
+alpha=0.05 and would not consider this significant. However, we did have
+a significant method\*variety interaction term, where there were eight
+degrees of freedom for the overall test, compared to four for this one.
+Remember that the overall method\*variety interaction means that the
+difference between two methods is different depending on the variety. In
+other words, there may be one variety where the differences among the
+methods are different from the others. So when we do the four degree of
+freedom contrast, which concentrates the interaction into A the average
+of B,C, the other three degrees of freedom may mask a significant
+interaction. Therefore, we may want to use a more liberal alpha level
+(.2 or .25) for these contrasts in order to decrease the probability of
+making a Type II error (failing to reject the null hypothesis when the
+alternative is true). Declaring that there is a significant interaction
+when there really isn't is a less serious mistake than declaring that
+there is not when there is.
+
+**Response Curves and Quantitative Factors** - **Quantitative
+independent variables**
+
+Up to now we have examined factorial experiments with qualitative
+treatment factors (source of protein, type of protein, etc.).
+Quantitative treatment factors are also used in factorial experiments
+and it is useful to fit a response curve to the levels of the
+quantitative factor so that the researcher has an equation that relates
+the response to the factor. We saw how to do this in the one-factor
+design with the percent cotton example. The same principles can be
+applied to factorial designs where at least one of the factors is
+quantitative.
+
+When the independent variable is quantitative, the effect on the mean
+tends to be smooth. There are a variety of smooth functions available to
+model the response. Polynomials are a common choice. For a one factor
+design
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+Where ![](notes/qmd-conversion/media/media/image14.wmf)is the intercept
+
+![](notes/qmd-conversion/media/media/image15.wmf) is the slope at
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+![](notes/qmd-conversion/media/media/image17.wmf) is the numerical value
+of the independent variable
+
+Any variability in the mean that is not accounted for by the polynomial
+is called lack of fit.
+
+Polynomials are used for the following reasons:
+
+- They are simple
+
+- They area a linear function in the model parameters
+
+- Testing is accomplished using direct regression and Type 1 SS's
+
+- They are flexible
+
+There are some limitations in using a polynomial functions
+
+- They are poor at cyclic patterns
+
+- They are poor at asymptotic relationships
+
+- They are very poor at extrapolation beyond the range of the data
+
+There are many other choices of functions (Trigonometric, Asymptotic
+Regression, etc.), which we will not cover in this course.
+
+The first example we will look at of a factorial with at least one
+quantitative factor will be an A x B factorial where A is qualitative
+with two levels and B is quantitative with three levels. The three
+levels mean we could have a linear and a quadratic effect. There are
+then two interaction effects that may influence the response:
+
+- Linear effect of B x A
+
+- Quadratic effect of B x A
+
+As usual, we begin by testing the interaction effects. If they are
+negligible, we can then fit a common regression equation to the data.
+The model for determining the order of the polynomial for factor B as
+well as estimating the coefficients is
+
+![](notes/qmd-conversion/media/media/image18.wmf)
+
+Where ![](notes/qmd-conversion/media/media/image19.wmf)is the intercept
+for the *i^th^* level of factor A
+
+![](notes/qmd-conversion/media/media/image20.wmf) is the linear
+regression coefficient for factor B at the *i^th^* level of factor A
+
+![](notes/qmd-conversion/media/media/image21.wmf) is the quadratic
+regression coefficient for factor B at the *i^th^* level of factor A
+
+![](notes/qmd-conversion/media/media/image22.wmf)is the quantitative
+level at the *j^th^* level of factor B
+
+![](notes/qmd-conversion/media/media/image19.wmf) can also be written as
+![](notes/qmd-conversion/media/media/image23.wmf)
+
+**Battery example**
+
+An engineer is designing a battery to use in a device that will be
+subjected to very extreme temperature variability. He has a choice of
+three possible plate materials. He knows that temperature will probably
+impact the effective battery life, so he wants to test the three plate
+materials at three temperature levels: 15^o^ F, 70^o^ F, and 125^o^ F.
+He chose these temperatures because they are representative with the
+product end-use environment. Four batteries are tested at each
+combination of plate material and temperature. The 36 tests are run in
+random order. The engineer wants to answer the following:
+
+1)  What effects do material and temperature have on battery life?
+
+2)  Is there a choice of material that would give uniformly long life
+    regardless of temperature?
+
+This second question is important, because the engineer would like to be
+able to make batteries out of one material where the batteries are
+robust to the temperature variation in the field. Because there are
+three levels of temperature, we can compute a linear and quadratic
+temperature effect to determine how temperature affects the battery
+life. We can also examine the interaction between:
+
+- Material type and the linear effect of temperature
+
+- Material type and the quadratic effect of temperature.
+
+So the linear model would be:
+
+![](notes/qmd-conversion/media/media/image18.wmf)
+
+Where
+
+*y~ijk~* is the effective battery life of the *k*th battery made from
+the *i*th material and tested at the *j*th temperature
+
+![](notes/qmd-conversion/media/media/image19.wmf)is the intercept for
+the *i^th^* level of material
+
+![](notes/qmd-conversion/media/media/image20.wmf) is the linear
+regression coefficient for temperature at the *i^th^* level of material
+
+![](notes/qmd-conversion/media/media/image21.wmf) is the quadratic
+regression coefficient for temperature at the *i^th^* level of material
+
+![](notes/qmd-conversion/media/media/image22.wmf)is the temperature at
+the *j^th^* level of temperature
+
+The following SAS program accomplishes the analysis with the above
+model:
+
+**data** battery;
+
+do material=**1** to **3**;
+
+do temp=**15**, **70**, **125**;
+
+do i=**1** to **4**;
+
+input life @;
+
+output;
+
+end;
+
+end;
+
+end;
+
+datalines;
+
+130 155 74 180
+
+34 40 80 75
+
+20 70 82 58
+
+150 188 159 126
+
+136 122 106 115
+
+25 70 58 45
+
+138 110 168 160
+
+174 120 150 139
+
+96 104 82 60
+
+;
+
+**proc** glim**mix**;
+
+class material;
+
+> model life=material temp temp\*temp material\*temp
+>
+> material\*temp\*temp/ htype=**1**;
+
+**run**;
+
+Which produces the following output:
+
+Fit Statistics
+
+Pearson Chi-Square / DF 675.21
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+material 2 27 7.91 0.0020
+
+temp 1 27 57.82 \<.0001
+
+temp\*temp 1 27 0.11 0.7398
+
+temp\*material 2 27 1.71 0.1991
+
+temp\*temp\*material 2 27 5.40 0.0106
+
+From this, we can see that the temperature effect is linear and that
+there is evidence of a material type by quadratic temperature
+interaction effect. Because we have a significant linear temperature
+effect, we could fit a response curve to the data so that battery life
+could be predicted as a function of the temperature. However, the
+significant quadratic temperature by material interaction tells us that
+the battery life response to temperature is dependent on the material
+type. The experimenter would have to fit three response curves; one for
+each material. The could be accomplished with the following program
+
+**data** battery2;
+
+set battery;
+
+t2=temp\*temp;
+
+**proc** glim**mix** data=battery2;
+
+class material;
+
+model life=material temp(material) t2(material)/noint htype=**1**
+solution;
+
+**run**;
+
+Which produces the following:
+
+Parameter Estimates
+
+Standard
+
+Effect material Estimate Error DF t Value Pr \> \|t\|
+
+material 1 169.38 20.5677 27 8.24 \<.0001
+
+material 2 159.62 20.5677 27 7.76 \<.0001
+
+material 3 132.76 20.5677 27 6.45 \<.0001
+
+temp(material) 1 -2.5014 0.7551 27 -3.31 0.0026
+
+temp(material) 2 -0.1733 0.7551 27 -0.23 0.8202
+
+temp(material) 3 0.9029 0.7551 27 1.20 0.2422
+
+t2(material) 1 0.01285 0.005260 27 2.44 0.0214
+
+t2(material) 2 -0.00566 0.005260 27 -1.08 0.2914
+
+t2(material) 3 -0.01025 0.005260 27 -1.95 0.0619
+
+We can obtain the response curves another way, using the following:
+
+**proc** **sort** data=battery;
+
+by material;
+
+**proc** glim**mix** data=battery;
+
+by material;
+
+model life=temp temp\*temp/htype=**1** solution;
+
+**run**;
+
+Which produces the following output
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+material=1
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+Parameter Estimates
+
+Standard
+
+Effect Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 169.38 26.3901 9 6.42 0.0001
+
+temp -2.5014 0.9689 9 -2.58 0.0296
+
+temp\*temp 0.01285 0.006749 9 1.90 0.0893
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+material=2
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+Parameter Estimates
+
+Standard
+
+Effect Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 159.62 15.7478 9 10.14 \<.0001
+
+temp -0.1733 0.5782 9 -0.30 0.7711
+
+temp\*temp -0.00566 0.004028 9 -1.41 0.1934
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+material=3
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+Parameter Estimates
+
+Standard
+
+Effect Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 132.76 18.0182 9 7.37 \<.0001
+
+temp 0.9029 0.6615 9 1.36 0.2055
+
+temp\*temp -0.01025 0.004608 9 -2.22 0.0532
+
+The individual response curve parameter estimates are identical to the
+estimates from the first analysis. However, the estimates for the
+standard errors are larger, which leads to different p-values. This
+occurs because when we fit the curves separately we use fewer data
+points and therefore we sacrifice power.
+
+The second question that the engineer was interested in was whether
+there was a material that gives uniformly long battery life regardless
+of the temperature. To help us answer that question, we can plot the
+response curve for each material type using the following program. The
+first part performs the analysis and outputs the solutions into a file
+solf.
+
+**proc** glim**mix** data=battery;
+
+by material;
+
+model life=temp temp\*temp/htype=**1** solution;
+
+ods output parameterestimates=solf;
+
+proc print data=solf;
+
+The following is produced:
+
+Obs material Effect Estimate StdErr DF tValue Probt
+
+1 1 Intercept 169.38 26.3901 9 6.42 0.0001
+
+2 1 temp -2.5014 0.9689 9 -2.58 0.0296
+
+3 1 temp\*temp 0.01285 0.006749 9 1.90 0.0893
+
+4 1 Scale 1111.61 524.02 . . .
+
+5 2 Intercept 159.62 15.7478 9 10.14 \<.0001
+
+6 2 temp -0.1733 0.5782 9 -0.30 0.7711
+
+7 2 temp\*temp -0.00566 0.004028 9 -1.41 0.1934
+
+8 2 Scale 395.83 186.60 . . .
+
+9 3 Intercept 132.76 18.0182 9 7.37 \<.0001
+
+10 3 temp 0.9029 0.6615 9 1.36 0.2055
+
+11 3 temp\*temp -0.01025 0.004608 9 -2.22 0.0532
+
+12 3 Scale 518.19 244.28 . . .
+
+We need to get the estimates for each of the material types in order to
+create data to plot the predictions for each of the material types. The
+following program transposes the data into the format we need in order
+to predict battery life at temperatures ranging from 15 to 125 degrees
+F. Note that this is the inference space that the experiment was
+conducted over.
+
+**proc** **transpose** data=solf (keep=material effect estimate)
+out=solpl;
+
+by material;
+
+id effect;
+
+var estimate;
+
+**data** ploteq;
+
+set solpl;
+
+by material;
+
+do x=**15** to **125** by **10**;
+
+> life=intercept+temp\*x+temp_temp\*x\*x;
+>
+> output;
+
+end;
+
+goptions colors=(black) i=join;
+
+symbol1 v=star;
+
+symbol2 v=circle;
+
+symbol3 v=none;
+
+**proc** **gplot** data=ploteq;
+
+plot life\*x=material;
+
+The following plot of the response curves for each material type is
+produced. It does not look like any one material is superior over all
+temperature levels. As the temperature increases, it appears that
+Material 3 does the best.
+
+![**Type III and Type I
+Hypotheses**](notes/qmd-conversion/media/media/image24.png)
+
+## With the quantitative trait models, we have been specifying "htype=1" in order to use Type I Hypotheses instead of the default Type III Hypotheses. We'll now go into more detail about the differences between these.
+
+# Type III Hypotheses
+
+- The hypothesis being tested depends on the model equation
+
+![](notes/qmd-conversion/media/media/image25.wmf)
+
+- The hypothesis being tested does not depend on the order the terms are
+  in the model
+
+- The hypothesis being tested does not depend on which data are missing
+
+  - as long as the hypothesis contrast is "estimable"
+
+  - If there are no observations for a particular treatment combination,
+    say (1,1), then we can't estimate the
+    ![](notes/qmd-conversion/media/media/image26.wmf)and the
+    ![](notes/qmd-conversion/media/media/image27.wmf)must be zero!
+
+  - Type III Hypotheses is typically the correct choice and is the
+    default set of hypotheses used by SAS
+
+# 
+
+# Type I Hypotheses
+
+- These are a sequential set of hypotheses
+
+- They ask the question "Does adding this effect have a significant
+  effect?"
+
+- The hypothesis being tested depends on the order that the terms are
+  introduced to the model
+
+- The terms that occur later in the model are ignored when testing the
+  hypothesis for the earlier term
+
+  - the later terms are still there
+
+We'll look at a simple example of what we mean.
+
+The following table contains the cell means and the number of
+experimental units for each treatment combination.
+
++-----------+:---------:+:-------------------------------------------------:+:----------:+
+| ### A     | B         | ![](notes/qmd-conversion/media/media/image28.wmf) | *n*        |
++-----------+-----------+---------------------------------------------------+------------+
+| 1         | 1         | 110                                               | 1          |
++-----------+-----------+---------------------------------------------------+------------+
+| 1         | 2         | 120                                               | 9          |
++-----------+-----------+---------------------------------------------------+------------+
+| 2         | 1         | 118                                               | 9          |
++-----------+-----------+---------------------------------------------------+------------+
+| 2         | 2         | 128                                               | 1          |
++-----------+-----------+---------------------------------------------------+------------+
+
+We'll now look at the various effects:
+
+- Simple effect A(2-1) at B1 : 118-110=8
+
+- Simple effect A(2-1) at B2 : 128-120=8
+
+- Main effect of A=8 if interaction is zero
+
+- Average of treatments receiving A1
+
+> ![](notes/qmd-conversion/media/media/image29.wmf)
+
+- Average of treatments receiving A2
+
+![](notes/qmd-conversion/media/media/image30.wmf)
+
+- No Difference!
+
+- The problem is that we ignored the effect of treatment factor B when
+  we did the analysis
+
+> ![](notes/qmd-conversion/media/media/image31.wmf)
+
+# 

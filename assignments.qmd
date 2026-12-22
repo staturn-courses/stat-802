@@ -1,0 +1,24 @@
+---
+format: 
+  html:
+    toc: false
+---
+
+Unless otherwise stated, all assignments are due by 5 p.m. on Canvas. 
+
+| Project | Due date | Data | Solutions | Notes |
+| :---: | :---: | :---: | :---: | :---: |
+| Project 1 | |  | | |
+<!-- | Project 2 | |  | | | -->
+<!-- | **Exam 1** | | | | | -->
+<!-- | Project 3 | |  | | | -->
+<!-- | **Exam 2** | | | | | -->
+<!-- | Project 4 | |  | | | -->
+<!-- | Project 5 | |  | | | -->
+<!-- | **Exam 3** | | | | | -->
+
+---
+
+Final Information
+
+- TBA in class

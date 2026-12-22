@@ -1,0 +1,772 @@
+**Assumptions in the RCBD**
+
+Previously we saw that the model for an RCBD is
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+where we made the following assumptions
+
+- ![](notes/qmd-conversion/media/media/image2.wmf)
+
+- No block by treatment interaction
+
+We are now going to look into looking for a block by treatment
+interaction and what we can do if the interaction is significant. As
+we\'ve done previously, we can look at interaction plots to look for a
+block by treatment interaction. The following plot is a typical
+interaction plot that does not suggest a significant block by treatment
+interaction. Note that the treatments behave similarly within each of
+the blocks.
+
+![](notes/qmd-conversion/media/media/image3.png){width="5.615972222222222in"
+height="4.183333333333334in"}
+
+The following plot would be what a non-negligible block x treatment
+interaction might look like. Note that the treatments do not behave the
+same way within each block.
+
+![](notes/qmd-conversion/media/media/image4.png){width="5.055555555555555in"
+height="3.7666666666666666in"}
+
+Types of studies where you might see a significant block by treatment
+interaction include an animal breeding study where there is a genotype
+by environment interaction.
+
+Let's recall why we must assume that there is no treatment by block
+interaction by looking at the ANOVA table
+
+ANOVA
+
++-------------+:-------------------------:+:------------------------------------------------:+
+| #### Source | **Df**                    | **EMS**                                          |
++-------------+---------------------------+--------------------------------------------------+
+| Block       | *r* --1                   | ![](notes/qmd-conversion/media/media/image5.wmf) |
++-------------+---------------------------+--------------------------------------------------+
+| Treatment   | *t* --1                   | ![](notes/qmd-conversion/media/media/image6.wmf) |
++-------------+---------------------------+--------------------------------------------------+
+| Error       | (*r-*1)(*t-*1)=*rt-r-t+1* | ![](notes/qmd-conversion/media/media/image7.wmf) |
++-------------+---------------------------+--------------------------------------------------+
+
+The sum of squares for error is mathematically identical to the sum of
+squares for the block by treatment interaction. We want to have the
+degrees of freedom associated with this term for error and to have an
+error term to use for testing the treatment effects.
+
+Do we have any options if we suspect that there might be a significant
+block by treatment interaction and we want to test for it. Tukey (1949)
+gave a method for isolating a sum of squares from error for the purpose
+of testing the block by treatment interaction. We will not be covering
+this in class.
+
+# Missing Data in the RCBD
+
+When we were looking at CRDs, we saw how we could handle estimating the
+variances of the difference between two means when the sample sizes were
+not equal ![](notes/qmd-conversion/media/media/image8.wmf)
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+It is not as simple in the RCBD. Consider the following example with two
+treatments and four blocks
+
+  ---------- ----------- -------------
+             Treatment 1 Treatment 2
+
+  Block 1    20          16
+
+  Block 2    6           .
+
+  Block 3    .           22
+
+  Block 4    5           2
+  ---------- ----------- -------------
+
+Looking at the above, which treatment do you think produces the higher
+response?
+
+**In Class Exercise: Calculate the Treatment Means:**
+
+Do the treatment means you calculated go with what you expected?
+
+There are two kinds of missing data:
+
+1.  Data missing at random: where missing data occur independently of
+    treatment.
+
+2.  Informative missing data: where the missing data may possibly due to
+    the effect of the treatment.
+
+The kind of missing data we have will determine whether we use Type I or
+Type III tests.
+
+**Type I SS (Sequential SS)**
+
+- Fit CRD model
+
+> ![](notes/qmd-conversion/media/media/image10.wmf)
+
+- Add block to the model
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+**Type III SS (Partial SS)**
+
+- give SS for each term as if it was the last term to be fit
+
+> SS(trt\|block)
+>
+> SS(block\|trt)
+
+## We then use a test statistic to test the equality of the sample means
+
+![](notes/qmd-conversion/media/media/image12.wmf)
+
+The Type I *F* statistic is testing the null hypothesis H~0~:
+E(means)~i~ equal, or all τ~i~s +(some *b~j~* junk depending on what's
+missing ) equal.
+
+The Type III *F* statistic is testing the null hypothesis H~0~:
+E(lsmeans)~i~ equal, or all τ~i~s equal.
+
+We can see this better if we express the **sample means** in terms of
+the model
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+We'll use the following example to see how to use the above expression
+and to help us examine the distinction between Type I and Type III sums
+of squares. The data are from an experiment comparing four strains of
+wheat, observed in five different blocks. Hail destroyed two plots.
+
+  ----------- ----------- ----------- ----------- ----------- -----------
+  Strain      Block 1     Block 2     Block 3     Block 4     Block 5
+
+  A           32.3        35.0        34.8        35.0        36.4
+
+  B           31.8        33.0        .           36.8        34.4
+
+  C           30.3        33.3        35.8        32.3        35.7
+
+  D           .           26.0        29.8        28.0        28.8
+  ----------- ----------- ----------- ----------- ----------- -----------
+
+Ordinary means correspond to Type I sums of squares and tests. LSmeans
+correspond to Type III sums of squares and tests. The following program
+reads in the data and performs the test. Note that we get the ordinary
+means and LSmeans with PROC GLIMMIX.
+
+The bylevel option on the second lsmeans statement tells SAS that you
+want the observed **marginal means** instead of the LSmeans.
+
+**data** wheat;
+
+input strain \$ @;
+
+do block=**1** to **5**;
+
+input yield @; output; end;
+
+datalines;
+
+A 32.3 35.0 34.8 35.0 36.4
+
+B 31.8 33.0 . 36.8 34.4
+
+C 30.3 33.3 35.8 32.3 35.7
+
+D . 26.0 29.8 28.0 28.8
+
+;
+
+\*need to remove missing data;
+
+**data** wheat;
+
+set wheat;
+
+if yield=**.** then delete;
+
+**run**;
+
+**proc** **glimmix** data=wheat;
+
+class strain block;
+
+model yield=strain block;
+
+lsmeans strain;
+
+lsmeans strain/bylevel;
+
+**run**;
+
+The following output is produced:
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+strain 3 10 29.68 \<.0001
+
+block 4 10 6.13 0.0093
+
+strain Least Squares Means
+
+Standard
+
+strain Margins Estimate Error DF t Value Pr \> \|t\|
+
+A WORK.WHEAT 34.7000 0.5505 10 63.04 \<.0001
+
+B WORK.WHEAT 34.0000 0.6154 10 55.24 \<.0001
+
+C WORK.WHEAT 33.4800 0.5505 10 60.82 \<.0001
+
+D WORK.WHEAT 28.1500 0.6154 10 45.74 \<.0001
+
+strain Least Squares Means
+
+Standard
+
+strain Margins Estimate Error DF t Value Pr \> \|t\|
+
+A Balanced 34.7000 0.5505 10 63.04 \<.0001
+
+B Balanced 34.3959 0.6362 10 54.07 \<.0001
+
+C Balanced 33.4800 0.5505 10 60.82 \<.0001
+
+D Balanced 27.4687 0.6362 10 43.18 \<.0001
+
+Now we'll use the previous equation for expressing the sample mean in
+terms of the model. First we'll use it for calculating the Treatment B
+sample mean estimates.
+
+![](notes/qmd-conversion/media/media/image14.wmf)
+
+The treatment D sample mean is similarly determined
+
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+So to estimate the difference between B and D (B-D)
+
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+We'll now rerun the analysis adding the solution option to the model
+statement and the "e" option on the lsmeans statement, which requests
+that the **L** matrix coefficients for all LSMEANS effects be
+displayed.:
+
+**proc** glim**mix** data=wheat;
+
+class strain block;
+
+model yield=strain block/solution;
+
+lsmeans strain/e;
+
+The following output is produced (the scale parameter is the estimate of
+the variance):
+
+Parameter Estimates
+
+Standard
+
+Effect strain block Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 28.7825 0.8202 10 35.09 \<.0001
+
+strain A 7.2313 0.8413 10 8.60 \<.0001
+
+strain B 6.9273 0.9091 10 7.62 \<.0001
+
+strain C 6.0113 0.8413 10 7.15 \<.0001
+
+strain D 0 . . . .
+
+block 1 -4.0392 0.9573 10 -4.22 0.0018
+
+block 2 -2.0000 0.8704 10 -2.30 0.0444
+
+block 3 0.2699 0.9573 10 0.28 0.7837
+
+block 4 -0.8000 0.8704 10 -0.92 0.3797
+
+block 5 0 . . . .
+
+Scale 1.5151 0.6776 . . .
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+strain 3 10 29.68 \<.0001
+
+block 4 10 6.13 0.0093
+
+Coefficients for strain Least Squares Means
+
+Effect strain block Row1 Row2 Row3 Row4
+
+Intercept 1 1 1 1
+
+strain A 1
+
+strain B 1
+
+strain C 1
+
+strain D 1
+
+block 1 0.2 0.2 0.2 0.2
+
+block 2 0.2 0.2 0.2 0.2
+
+block 3 0.2 0.2 0.2 0.2
+
+block 4 0.2 0.2 0.2 0.2
+
+block 5 0.2 0.2 0.2 0.2
+
+strain Least Squares Means
+
+Standard
+
+strain Estimate Error DF t Value Pr \> \|t\|
+
+A 34.7000 0.5505 10 63.04 \<.0001
+
+B 34.3959 0.6362 10 54.07 \<.0001
+
+C 33.4800 0.5505 10 60.82 \<.0001
+
+D 27.4687 0.6362 10 43.18 \<.0001
+
+We can now use the estimates of the treatment and block effects in order
+to calculate the LSMEANS for Treatment B, as well as the sample mean. We
+use the coefficients above to calculate the LSmeans. Strain B is the
+second row in the estimates of the LSMEANS, therefore we use the
+coefficients in the column labeled "Row2" to calculate the LSMEANS for
+Treatment B.
+
+![](notes/qmd-conversion/media/media/image17.wmf)
+
+We'll use our previously derived formula to estimate the Treatment B
+sample mean
+
+![](notes/qmd-conversion/media/media/image18.wmf)
+
+The LSMean for B estimates
+
+![](notes/qmd-conversion/media/media/image19.wmf)
+
+While the LSMean for D estimates
+
+![](notes/qmd-conversion/media/media/image20.wmf)
+
+Therefore, the difference in the LSMeans between B and D estimates
+![](notes/qmd-conversion/media/media/image21.wmf), which is what we want
+to estimate.
+
+Remember that LSMeans correspond to Type III sums of squares and tests.
+
+When we have data missing at random, then the Type III tests are the
+appropriate ones to reference. The following table summarizes in which
+situations Type I and Type III tests are appropriate.
+
++--------------------------------------------------+------------+:---------:+
+|                                                  | ### Type I | **Type    |
+|                                                  |            | III**     |
++--------------------------------------------------+------------+-----------+
+| Trt Comparisons (ANOVA Model ) no missing data   | Doesn't matter         |
++--------------------------------------------------+------------+-----------+
+| ## Direct Regression Model                       | ✔          | ### NO!!! |
++--------------------------------------------------+------------+-----------+
+| Trt Comparison (ANOVA model) data missing at     | **NO!!!**  | ✔✔        |
+| random (99%)                                     |            |           |
++--------------------------------------------------+------------+-----------+
+| Trt Comparison (ANOVA model) data missing        | ✔          | X         |
+| according to pattern characteristic of & related |            |           |
+| to trt (1%)                                      |            |           |
++--------------------------------------------------+------------+-----------+
+
+In the previous example, we treated the blocks as fixed. What happens if
+we treat the blocks as random? We'll analyze the same data using random
+block with the following program:
+
+**proc** glim**mix** data=wheat;
+
+class strain block;
+
+model yield=strain/solution;
+
+random block;
+
+lsmeans strain/e;
+
+The following output is produced:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+block 2.5073 2.1555
+
+Residual 1.5298 0.6909
+
+Solutions for Fixed Effects
+
+Standard
+
+Effect strain Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 27.5890 0.9516 4 28.99 \<.0001
+
+strain A 7.1110 0.8427 10 8.44 \<.0001
+
+strain B 6.7317 0.9065 10 7.43 \<.0001
+
+strain C 5.8910 0.8427 10 6.99 \<.0001
+
+strain D 0 . . . .
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+strain 3 10 28.51 \<.0001
+
+Coefficients for strain Least Squares Means
+
+Effect strain Row1 Row2 Row3 Row4
+
+Intercept 1 1 1 1
+
+strain A 1
+
+strain B 1
+
+strain C 1
+
+strain D 1
+
+strain Least Squares Means
+
+Standard
+
+strain Estimate Error DF t Value Pr \> \|t\|
+
+A 34.7000 0.8986 10 38.62 \<.0001
+
+B 34.3207 0.9516 10 36.07 \<.0001
+
+C 33.4800 0.8986 10 37.26 \<.0001
+
+D 27.5890 0.9516 10 28.99 \<.0001
+
+We see that the LSMeans from this analysis where we treated block as
+random are similar to but not exactly the same as the LSMeans from the
+analysis where we treated the block as fixed. Which is the right one to
+use? As with a lot of statistics, there is no hard and fast rule. Just
+as with the balanced data case, if blocks are thought to be selected
+from a population, then it is reasonable to assume they have a
+probability distribution and the random block analysis is more
+efficient. However, as we've said before, because it takes information
+to estimate the block variance, the gain in efficiency in treating the
+blocks as random is typically not realized unless the number of blocks
+is greater than or equal to six.
+
+**Blocking and Power**
+
+Previously we saw how we could determine power and sample size for CRDs.
+We can modify the SAS programs that we used previously in order to
+include blocking in our experiment. In lab today, you'll see how you can
+use a pilot data set to first visualize the blocking scheme and to get
+confidence bounds for variance estimates.
+
+Following is an example of how you can use pilot data to get estimates
+of both the block variance and the residual variance. The researchers
+were interested in seeing the effect of three different types of
+insecticide on the count of seedlings. They knew that there could be
+variability due to location in the field, so they wanted to do a RCBD.
+They had pilot data from the field they wanted to use; 4 samples for 6
+plots selected at random. The following SAS program reads in the data.
+
+**data** seedlings;
+
+input plot count;
+
+datalines;
+
+1 79
+
+1 76
+
+1 80
+
+1 82
+
+2 69
+
+2 72
+
+2 75
+
+2 73
+
+3 86
+
+3 88
+
+3 82
+
+3 86
+
+4 82
+
+4 86
+
+4 85
+
+4 84
+
+5 79
+
+5 85
+
+5 82
+
+5 80
+
+6 72
+
+6 69
+
+6 65
+
+6 68
+
+;
+
+They want to treat block as random, so need to get estimates of both the
+block variance and the residual variance among the experimental units.
+The following SAS code gives us estimates of these variances, as well as
+the upper and lower 75% confidence bounds for the variance components.
+Note that since there is no treatment, there is no factor on the right
+hand side of the model statement. The option 'cl (type=plr alpha=.25) in
+the covtest statement tells SAS that you want the 75% confidence bounds
+(1-alpha) and to use a profile likelihood. Since the researchers are
+estimating the variance components from pilot data, they want to use the
+upper bound of the 75% confidence.
+
+**proc** **glimmix** noprofile data=seedlings;
+
+class plot;
+
+model count=;
+
+random plot;
+
+covtest / cl(type=plr alpha=**.25**);
+
+**run**;
+
+Covariance Parameter Estimates
+
+Profile Likelihood 75% Confidence Bounds
+
+\-\-\-\-\-\-- Lower \-\-\-\-\-- \-\-\-\-\-\-- Upper \-\-\-\-\--
+
+Standard Pr \> Pr \>
+
+Cov Parm Estimate Error Bound Chisq Bound Chisq
+
+plot 44.5903 29.1831 22.5497 0.2500 104.00 0.2500
+
+Residual 6.1806 2.0602 4.3102 0.2500 9.3093 0.2500
+
+The researches wanted to know the power associated with 1, 2, and 3
+units differences among the three treatments. They started out with the
+initial number of blocks of 6 and used the following SAS program. They
+want an alpha=.05 and power of .80.
+
+\*set up example data set with initial parameters;
+
+**data** seedlingsa;
+
+nblock=**6**;
+
+input insecticide mu;
+
+do plot=**1** to nblock;
+
+output;
+
+end;
+
+datalines;
+
+1 79
+
+2 82
+
+3 80
+
+;
+
+**proc** **glimmix** data=seedlingsa;
+
+class plot insecticide;
+
+model mu=insecticide;
+
+random plot;
+
+parms(**104**)(**9.3093**)/hold=**1**,**2**;
+
+contrast \'1 unit diff\' insecticide **1** **0** -**1**;
+
+contrast \'2 unit diff\' insecticide **0** **1** -**1**;
+
+contrast \'3 unit diff\' insecticide **1** -**1** **0**;
+
+lsmeans insecticide/diff cl;
+
+ods output tests3=overallF1 contrasts=contrastF1;
+
+**run**;
+
+/\* Power computation & Print step \*/
+
+**data** power1;
+
+set overallF1 contrastF1;
+
+alpha=**0.05**;
+
+ncparm=numDF\*Fvalue;
+
+Critical_F=Finv(**1**-alpha,numDF,denDF,**0**);
+
+Power=**1**-probF(Critical_F,numDF,denDF,ncparm);
+
+**proc** **print** data=power1;
+
+var effect label numdf dendf alpha critical_F ncparm Power;
+
+title \'power - RCBD\';
+
+**run**;
+
+Which produces the following:
+
+Num Critical\_
+
+Obs Effect Label DF DenDF alpha F ncparm Power
+
+1 insecticide 2 10 0.05 4.10282 3.00774 0.24820
+
+2 1 unit diff 1 10 0.05 4.96460 0.32226 0.08092
+
+3 2 unit diff 1 10 0.05 4.96460 1.28903 0.17731
+
+4 3 unit diff 1 10 0.05 4.96460 2.90033 0.33778
+
+So 6 blocks do not appear to give the researchers that power that they
+want for either the overall difference among the three insecticides or
+between the differences that they would like to be able to detect. So
+the increase the number of blocks per treatment to 20.
+
+\*try more plots;
+
+**data** seedlingsa;
+
+nblock=**20**;
+
+input insecticide mu;
+
+do plot=**1** to nblock;
+
+output;
+
+end;
+
+datalines;
+
+1 79
+
+2 82
+
+3 80
+
+;
+
+Num Critical\_
+
+Obs Effect Label DF DenDF alpha F ncparm Power
+
+1 insecticide 2 38 0.05 3.24482 10.0258 0.78291
+
+2 1 unit diff 1 38 0.05 4.09817 1.0742 0.17265
+
+3 2 unit diff 1 38 0.05 4.09817 4.2968 0.52411
+
+4 3 unit diff 1 38 0.05 4.09817 9.6678 0.85766
+
+They now have enough power for detecting a 3 unit difference between two
+of the treatments. However, they do not have quite the power the want
+for finding significant differences among the three insecticides
+overall. So they increase the number of blocks to 21.
+
+Num Critical\_
+
+Obs Effect Label DF DenDF alpha F ncparm Power
+
+1 insecticide 2 40 0.05 3.23173 10.5271 0.80531
+
+2 1 unit diff 1 40 0.05 4.08475 1.1279 0.17929
+
+3 2 unit diff 1 40 0.05 4.08475 4.5116 0.54499
+
+4 3 unit diff 1 40 0.05 4.08475 10.1511 0.87467
+
+With 21 blocks, they now have the power to find differences among the
+three insecticides, given the true means are 79,82 and 80. However, they
+do not have the power they would like to detect either a 2 or 1 unit
+difference. Going up to 40 blocks gives us the following:
+
+Num Critical\_
+
+Obs Effect Label DF DenDF alpha F ncparm Power
+
+1 insecticide 2 78 0.05 3.11379 20.0516 0.98200
+
+2 1 unit diff 1 78 0.05 3.96347 2.1484 0.30456
+
+3 2 unit diff 1 78 0.05 3.96347 8.5936 0.82517
+
+4 3 unit diff 1 78 0.05 3.96347 19.3355 0.99140
+
+Going up to 150 blocks gives us the following, where the researchers
+would finally have enough power to detect a difference of 1 unit between
+two of the treatments:
+
+Num Den Critical\_
+
+Obs Effect Label DF DF alpha F ncparm Power
+
+1 insecticide 2 298 0.05 3.02605 75.1936 1.00000
+
+2 1 unit diff 1 298 0.05 3.87285 8.0565 0.80765
+
+3 2 unit diff 1 298 0.05 3.87285 32.2258 0.99989
+
+4 3 unit diff 1 298 0.05 3.87285 72.5081 1.00000

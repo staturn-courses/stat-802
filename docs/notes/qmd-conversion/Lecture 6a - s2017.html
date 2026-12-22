@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-6a---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#randomized-complete-block-designs-introduction-to-blocking" id="toc-randomized-complete-block-designs-introduction-to-blocking" class="nav-link active" data-scroll-target="#randomized-complete-block-designs-introduction-to-blocking">Randomized Complete Block Designs – Introduction to Blocking</a>
+  <ul class="collapse">
+  <li><a href="#how-do-we-block" id="toc-how-do-we-block" class="nav-link" data-scroll-target="#how-do-we-block">How do we Block</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#the-simplest-block-design-is-the-randomized-complete-block-design-rcbd." id="toc-the-simplest-block-design-is-the-randomized-complete-block-design-rcbd." class="nav-link" data-scroll-target="#the-simplest-block-design-is-the-randomized-complete-block-design-rcbd.">The simplest block design is the randomized complete block design (RCBD).</a></li>
+  <li><a href="#one-experimental-unit-assigned-to-each-treatment-for-each-block" id="toc-one-experimental-unit-assigned-to-each-treatment-for-each-block" class="nav-link" data-scroll-target="#one-experimental-unit-assigned-to-each-treatment-for-each-block">one experimental unit assigned to each treatment for each block</a></li>
+  <li><a href="#complete-set-of-treatments-is-applied-to-units-within-each-block" id="toc-complete-set-of-treatments-is-applied-to-units-within-each-block" class="nav-link" data-scroll-target="#complete-set-of-treatments-is-applied-to-units-within-each-block">complete set of treatments is applied to units within each block</a></li>
+  <li><a href="#comparisons-among-treatments-are-made-on-a-within-group-block-basis." id="toc-comparisons-among-treatments-are-made-on-a-within-group-block-basis." class="nav-link" data-scroll-target="#comparisons-among-treatments-are-made-on-a-within-group-block-basis.">comparisons among treatments are made on a within-group (block) basis.</a></li>
+  <li><a href="#the-basic-design-is-to-divide-the-experimental-units-into-subsets" id="toc-the-basic-design-is-to-divide-the-experimental-units-into-subsets" class="nav-link" data-scroll-target="#the-basic-design-is-to-divide-the-experimental-units-into-subsets">The basic design is to divide the Experimental units into subsets</a>
+  <ul class="collapse">
+  <li><a href="#model" id="toc-model" class="nav-link" data-scroll-target="#model">Model</a></li>
+  </ul></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"></a></li>
+  <li><a href="#actual-numbers-would-be-used-in-the-df-ss-ms-columns" id="toc-actual-numbers-would-be-used-in-the-df-ss-ms-columns" class="nav-link" data-scroll-target="#actual-numbers-would-be-used-in-the-df-ss-ms-columns">Actual numbers would be used in the df, SS, MS columns</a></li>
+  </ul></li>
+  <li><a href="#common-criteria-for-choosing-blocks" id="toc-common-criteria-for-choosing-blocks" class="nav-link" data-scroll-target="#common-criteria-for-choosing-blocks">Common Criteria for Choosing Blocks</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"></a></li>
+  <li><a href="#blocks-as-fixed-or-random" id="toc-blocks-as-fixed-or-random" class="nav-link" data-scroll-target="#blocks-as-fixed-or-random">Blocks as Fixed or Random</a></li>
+  <li><a href="#rcbd-using-proc-glimmix" id="toc-rcbd-using-proc-glimmix" class="nav-link" data-scroll-target="#rcbd-using-proc-glimmix">RCBD Using PROC GLIMMIX</a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"></a></li>
+  <li><a href="#efficiency-of-blocking" id="toc-efficiency-of-blocking" class="nav-link" data-scroll-target="#efficiency-of-blocking">Efficiency of Blocking</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="randomized-complete-block-designs-introduction-to-blocking" class="level1">
+<h1>Randomized Complete Block Designs – Introduction to Blocking</h1>
+<p>Previously, we’ve seen that in a CRD assignment of treatments takes place completely at random</p>
+<ul>
+<li><p>Each treatment has an equal chance of being assigned to a more or less favorable material</p></li>
+<li><p>Some treatments will be assigned to more favorable material</p></li>
+<li><p>The role of the analysis is to determine how much of the observed differences can be accounted for by chance</p></li>
+</ul>
+<p>Many times it is possible for the research to systematically group the experimental material into “blocks” of similar material</p>
+<ul>
+<li><p>Blocks can be continuous sources</p>
+<ul>
+<li><p>light</p></li>
+<li><p>temperature</p></li>
+<li><p>moisture</p></li>
+</ul></li>
+<li><p>Blocks can be discrete sources</p>
+<ul>
+<li><p>location</p></li>
+<li><p>days</p></li>
+<li><p>operators</p></li>
+</ul></li>
+</ul>
+<p>By assigning each treatment to each block the distribution of experimental material will be more equitable</p>
+<ul>
+<li><p>Each treatment will receive an equal allocation of favorable material</p></li>
+<li><p>The ability of the experimenter to group the material will determine the effectiveness of blocking</p></li>
+<li><p>A poor job of blocking will result in a weaker experiment</p></li>
+</ul>
+<p>We can illustrate blocking with the following example.</p>
+<p>This is an experiment where they are interested in comparing six different treatments for mending horses</p>
+<ul>
+<li><p>four replications per treatment believed to be sufficient, therefore 24 horses</p></li>
+<li><p>two sources of horses</p>
+<ul>
+<li><p>24 horses on one farm, cared for by the same vet and farmer</p></li>
+<li><p>six horses each on four different farms cared for by different vets and other caregivers</p></li>
+</ul></li>
+</ul>
+<p><strong>In Class Exercise: In your group list one or two pluses and minuses for the two possible sources.</strong></p>
+<p>Which would you choose? There are arguments that can be made for both sets of horses. We’ll look at the horses on four farms first. The first question is how will we assign treatments to animals? If we randomly allocate horses to treatments and by chance four of six horses at one farm are assigned to treatment 1.</p>
+<ul>
+<li><p>leads to problem using CRD of a possible “conditional bias”</p>
+<ul>
+<li><p>treatment assignment is not balanced relative to any systematic variation (gradient: in this case farm).</p>
+<ul>
+<li>treatment is confounded with the farm. Can’t separate out whether the effect is due to the treatment or the farm</li>
+</ul></li>
+</ul></li>
+<li><p>using CRD leads to variance inflation. Suppose there is the following difference in the farms without any treatment effect:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 20%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Farm 1 :50</td>
+<td style="text-align: left;">Farm 2: 40</td>
+<td style="text-align: left;">Farm 3: 30</td>
+<td style="text-align: left;">Farm 4: 20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+<p>The average response would be 35. The variance among the residuals will be composed of two quantities</p>
+<ul>
+<li><p>the variance due to the gradient or farm</p></li>
+<li><p>the true variance of the experimental units</p></li>
+</ul>
+<p>The apparent variance will appear to be larger than it actually is.</p>
+<p>We can get around these two problems using blocking.</p>
+<p>Again, the idea behind blocking is to divide the experimental material into homogeneous sets of units and apply a set of treatments to these homogeneous units. Because other sources of variation have been removed, comparisons among the treatments will show up more clearly.</p>
+<p>Blocking also allows us to include a wide variety of experimental units (allowing us to increase the inference space of our study) while at the same time reducing unexplained variation as much as possible.</p>
+<p>Back to our horse example. If we used the one farm with the 24 horses, one vet and one manager, we would be making our experimental units as homogeneous as possible. Why wouldn’t we want to do that?</p>
+<p>Because this would limit the scope of our inference space. An article in <em>The Scientist</em> shows that it is common to inadvertently design experiments that don’t allow inferences to the population of interest by insisting on the uniformity of the experimental units. In our horse case, we would only be able to make inferences to that particular farm or possibly to farms that are managed in the same way.</p>
+<p>In summary, the principle idea behind blocking:</p>
+<ul>
+<li><p>organize the experimental units into groups that are as uniform as possible</p>
+<ul>
+<li><p>make the differences within a block as small as possible</p></li>
+<li><p>make the differences between blocks as large as possible</p></li>
+</ul></li>
+</ul>
+<section id="how-do-we-block" class="level3">
+<h3 class="anchored" data-anchor-id="how-do-we-block">How do we Block</h3>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"></h2>
+</section>
+<section id="the-simplest-block-design-is-the-randomized-complete-block-design-rcbd." class="level2">
+<h2 class="anchored" data-anchor-id="the-simplest-block-design-is-the-randomized-complete-block-design-rcbd.">The simplest block design is the randomized complete block design (RCBD).</h2>
+</section>
+<section id="one-experimental-unit-assigned-to-each-treatment-for-each-block" class="level2">
+<h2 class="anchored" data-anchor-id="one-experimental-unit-assigned-to-each-treatment-for-each-block">one experimental unit assigned to each treatment for each block</h2>
+</section>
+<section id="complete-set-of-treatments-is-applied-to-units-within-each-block" class="level2">
+<h2 class="anchored" data-anchor-id="complete-set-of-treatments-is-applied-to-units-within-each-block">complete set of treatments is applied to units within each block</h2>
+</section>
+<section id="comparisons-among-treatments-are-made-on-a-within-group-block-basis." class="level2">
+<h2 class="anchored" data-anchor-id="comparisons-among-treatments-are-made-on-a-within-group-block-basis.">comparisons among treatments are made on a within-group (block) basis.</h2>
+</section>
+<section id="the-basic-design-is-to-divide-the-experimental-units-into-subsets" class="level2">
+<h2 class="anchored" data-anchor-id="the-basic-design-is-to-divide-the-experimental-units-into-subsets">The basic design is to divide the Experimental units into subsets</h2>
+<ul>
+<li><p>subsets are different</p></li>
+<li><p>experimental units within subsets are homogeneous</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><em>r</em> Blocks <em>t</em> Treatments</p>
+</blockquote>
+<ul>
+<li><p>Each treatment appears in every block</p></li>
+<li><p>Randomly assign treatments to experimental units within each block, using a separate randomization for each block</p></li>
+</ul>
+<section id="model" class="level3">
+<h3 class="anchored" data-anchor-id="model">Model</h3>
+<p>The model for a RCBD</p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<ul>
+<li><p>Treatment differences</p>
+<ul>
+<li><p>Estimator <img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"></p></li>
+<li><p>Standard error <img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p></li>
+</ul></li>
+</ul>
+<p>Note that we assume that there is no interaction between treatment and block. This assumption can be tested. We’ll see how to do this later.</p>
+<p>ANOVA</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 42%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h4 id="source" class="anchored">Source</h4></td>
+<td style="text-align: center;"><strong>df</strong></td>
+<td style="text-align: center;"><strong>SS</strong></td>
+<td style="text-align: center;"><strong>MS</strong></td>
+<td style="text-align: center;"><strong>EMS</strong></td>
+</tr>
+<tr class="even">
+<td>Block</td>
+<td style="text-align: center;"><em>r</em> –1</td>
+<td style="text-align: center;">SSBlock</td>
+<td style="text-align: center;">MSBlock</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"></td>
+</tr>
+<tr class="odd">
+<td>Treatment</td>
+<td style="text-align: center;"><em>t</em> –1</td>
+<td style="text-align: center;">SStrt</td>
+<td style="text-align: center;">MSTrt</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td style="text-align: center;">(<em>r-</em>1)(<em>t-</em>1)=<em>rt-r-t+1</em></td>
+<td style="text-align: center;">SSError</td>
+<td style="text-align: center;">MSError</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1"></h2>
+</section>
+<section id="actual-numbers-would-be-used-in-the-df-ss-ms-columns" class="level2">
+<h2 class="anchored" data-anchor-id="actual-numbers-would-be-used-in-the-df-ss-ms-columns">Actual numbers would be used in the df, SS, MS columns</h2>
+<p><strong>Example:</strong></p>
+<p>Evaluate the effect of elevated CO<sub>2</sub> on rice grain yield</p>
+<ul>
+<li><p>4 blocks (each block owned by a different farmer, who used different fertilizers and different management practices over the years)</p>
+<ul>
+<li><p>2 paddies per block</p>
+<ul>
+<li><p>each paddy –12 m diameter circular experimental plot</p>
+<ul>
+<li><p>one paddy – ring of tubing around plot emitting CO<sub>2</sub> at a rate of 300 ppm above ambient level</p></li>
+<li><p>other paddy – no CO<sub>2</sub> emitted</p></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><p>Grain yield measured at 3 locations in each ring at the end of the season</p></li>
+</ul>
+<p>What does it mean if we assume no block x treatment interaction in this example?</p>
+<p>That the difference among treatment means is not affected by differences among the farmers’ past management practices. This is probably a reasonable assumption for these data. We can check it with an interaction plot using the following means.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 22%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Block</td>
+<td style="text-align: left;">Ambient CO<sub>2</sub></td>
+<td style="text-align: left;">Elevated CO<sub>2</sub></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">6.21</td>
+<td style="text-align: left;">6.41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">6.25</td>
+<td style="text-align: left;">6.42</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">6.10</td>
+<td style="text-align: left;">6.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">6.14</td>
+<td style="text-align: left;">6.30</td>
+</tr>
+</tbody>
+</table>
+<p><img src="notes/qmd-conversion/media/media/image7.png" style="width:5.8375in;height:4.34792in"></p>
+<p>How can we analyze these data? Since we only have two treatments in each block, we can use a matched-paired <em>t</em> test which you learned in Statistics 801.</p>
+<p><strong>In Class Exercise: In a group calculate the t-test</strong></p>
+<ol type="1">
+<li><p>Calculate the four differences</p></li>
+<li><p>Calculate the sample mean of the differences</p></li>
+<li><p>The sample standard deviation of the differences is <em>s</em>=0.0189. Calculate the test statistic is</p></li>
+</ol>
+<p><img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid"></p>
+<p>This is significant at the 0.01 level. So we can conclude that there is a difference between the yields of rice plants grown in ambient and elevated CO<sub>2</sub>.</p>
+<p>Note that an RCBD is an experimental design, not a treatment design. The RCBD can be used with any treatment design. With the unstructured treatment design, we could have an experiment that looks like:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 22%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Block 1</td>
+<td style="text-align: left;">Block 2</td>
+<td style="text-align: left;">Block 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Control</td>
+<td style="text-align: left;">Treatment 2</td>
+<td style="text-align: left;">Treatment 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Treatment 2</td>
+<td style="text-align: left;">Control</td>
+<td style="text-align: left;">Treatment 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment 3</td>
+<td style="text-align: left;">Treatment 4</td>
+<td style="text-align: left;">Treatment 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Treatment 4</td>
+<td style="text-align: left;">Treatment 3</td>
+<td style="text-align: left;">Control</td>
+</tr>
+</tbody>
+</table>
+<p>With the regression/response surface treatment design, we could have an experiment that looks like:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 22%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Block 1</td>
+<td style="text-align: left;">Block 2</td>
+<td style="text-align: left;">Block 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">60</td>
+<td style="text-align: left;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">60</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">60</td>
+</tr>
+</tbody>
+</table>
+<p>This would be a response surface design conducted in randomized complete blocks.</p>
+<p>With the factorial treatment design, we could have an experiment that looks like:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 22%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Block 1</td>
+<td style="text-align: left;">Block 2</td>
+<td style="text-align: left;">Block 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A1 &amp; B1</td>
+<td style="text-align: left;">A1 &amp; B2</td>
+<td style="text-align: left;">A2 &amp; B1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A1 &amp; B2</td>
+<td style="text-align: left;">A2 &amp; B1</td>
+<td style="text-align: left;">A2 &amp; B2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A2 &amp; B2</td>
+<td style="text-align: left;">A1 &amp; B1</td>
+<td style="text-align: left;">A1 &amp; B2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A2 &amp; B1</td>
+<td style="text-align: left;">A2 &amp; B2</td>
+<td style="text-align: left;">A1 &amp; B1</td>
+</tr>
+</tbody>
+</table>
+<p>This would be a 2 x 2 factorial treatment design conducted in randomized complete blocks.</p>
+<p>When you write a report, you need to identify both the treatment design and the experimental design in the Materials and Methods section.</p>
+<p>Tips in choosing blocks:</p>
+<ul>
+<li>want to maximize the difference between blocks and minimize the differences between experimental units within blocks.</li>
+</ul>
+<blockquote class="blockquote">
+<p>For example, a field has large variation in the horizontal direction and small variation in the vertical direction, which sets of the following blocks is good and which is bad?</p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Block 1</td>
+<td>Block 2</td>
+<td>Block 3</td>
+<td>Block 4</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 65%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Block 1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Block 2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Block 3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Block 4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>block size should not be excessively large</p>
+<ul>
+<li><p>The RCBD is not appropriate for large numbers of treatments (larger than 8-12)</p></li>
+<li><p>If you have a lot of treatments, less likely to have homogeneous experimental units within blocks</p></li>
+</ul></li>
+<li><p>must also remember assumption of no block x treatment interaction</p>
+<ul>
+<li>For example, if we were testing two experimental drugs (A and B) and each subject received each drug (cross over design) and two of the subjects were allergic to drug A, we would probably have a block x treatment interaction.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="common-criteria-for-choosing-blocks" class="level1">
+<h1>Common Criteria for Choosing Blocks</h1>
+<ul>
+<li><p>gradients that occur in the field, in greenhouses, in growth chambers</p></li>
+<li><p>weight groups in animal experimentation, litters, cage position in a room</p></li>
+<li><p>occasion (day, month, year)</p></li>
+<li><p>location (barn, different field, different room, different state)</p></li>
+<li><p>subjects (each subject serves as its own control – cross over experiment)</p></li>
+</ul>
+</section>
+<section id="section-2" class="level1">
+<h1></h1>
+</section>
+<section id="blocks-as-fixed-or-random" class="level1">
+<h1>Blocks as Fixed or Random</h1>
+<p>Blocks can be considered either as fixed or random effects. There are no hard and fast rules about when each should be considered. Normally, we assume that we are picking the blocks out of a population of blocks, so blocks should be considered a random factor. However, if the number of blocks is too few, then treating blocks as fixed can be used. The following ANOVA table presents the expected mean squares when blocks are treated as either fixed or random.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h4 id="source-1" class="anchored" data-anchor-id="blocks-as-fixed-or-random">Source</h4></td>
+<td style="text-align: center;"><strong>Df</strong></td>
+<td style="text-align: center;"><strong>SS</strong></td>
+<td style="text-align: center;"><strong>EMS(blocks fixed)</strong></td>
+<td style="text-align: center;"><strong>EMS (blocks random)</strong></td>
+</tr>
+<tr class="even">
+<td>Block</td>
+<td style="text-align: center;"><em>r</em> –1</td>
+<td style="text-align: center;">SSBlock</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image10.wmf" class="img-fluid"></td>
+</tr>
+<tr class="odd">
+<td>Treatment</td>
+<td style="text-align: center;"><em>t</em> –1</td>
+<td style="text-align: center;">SStrt</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image11.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image12.wmf" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td style="text-align: center;">(<em>r-</em>1)(<em>t-</em>1)</td>
+<td style="text-align: center;">SSError</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p>where <img src="notes/qmd-conversion/media/media/image13.wmf" class="img-fluid"> and <img src="notes/qmd-conversion/media/media/image14.wmf" class="img-fluid"></p>
+<p>Earlier we saw how to estimate the difference between two treatment means and the variance of the difference.</p>
+<p>To estimate the mean of treatment i, we use <img src="notes/qmd-conversion/media/media/image15.wmf" class="img-fluid">.</p>
+<p>When blocks are fixed, the estimate of the variance of <img src="notes/qmd-conversion/media/media/image16.wmf" class="img-fluid"> is</p>
+<p><img src="notes/qmd-conversion/media/media/image17.wmf" class="img-fluid"></p>
+<p>When blocks are random, the estimate of the variance of <img src="notes/qmd-conversion/media/media/image16.wmf" class="img-fluid"> is</p>
+<p><img src="notes/qmd-conversion/media/media/image18.wmf" class="img-fluid"></p>
+<p>If we want to construct a confidence interval for treatment means and differences, they’ll have the form</p>
+<p>estimate ± <em>t</em>standard error where the standard error=<img src="notes/qmd-conversion/media/media/image19.wmf" class="img-fluid"></p>
+<p>For example, for confidence intervals about a mean, the standard error is</p>
+<p><img src="notes/qmd-conversion/media/media/image20.wmf" class="img-fluid"></p>
+</section>
+<section id="rcbd-using-proc-glimmix" class="level1">
+<h1>RCBD Using PROC GLIMMIX</h1>
+<p>We’ll now use PROC GLIMMIX to analyze an RCBD. The basic SAS program with fixed blocks is</p>
+<p><strong>Proc</strong> GLIM<strong>MIX</strong>;</p>
+<p>Class block trt;</p>
+<p>MODEL y = block trt;</p>
+<p>The basic SAS program with random blocks is</p>
+<p><strong>Proc</strong> GLIM<strong>MIX</strong>;</p>
+<p>Class block trt;</p>
+<p>MODEL y = trt;</p>
+<p><strong>random block;</strong></p>
+<p>We’ll now look at an example. The experiment is looking at the emergence rate of seeds treated with four different chemical treatments and a check or control:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Treatment Number</strong></td>
+<td><strong>Treatment Name</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1</strong></td>
+<td>Check</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2</strong></td>
+<td>Arasan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>3</strong></td>
+<td>Spergon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>4</strong></td>
+<td>Semesan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>5</strong></td>
+<td>Fermate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Layout:</strong></p>
+<p>Comparing four chemical treatments of soybeans and an untreated control on the emergence rate of soybeans. The following layout was used:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 4%">
+<col style="width: 12%">
+<col style="width: 4%">
+<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 13%">
+<col style="width: 6%">
+<col style="width: 13%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Rep 1</strong></td>
+<td></td>
+<td style="text-align: center;"><strong>Rep 2</strong></td>
+<td></td>
+<td><strong>Rep 3</strong></td>
+<td></td>
+<td><strong>Rep 4</strong></td>
+<td></td>
+<td><strong>Rep 5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Design:</strong></p>
+<p>Treatment Design</p>
+<ul>
+<li><p>treatment factor – chemical treatment on seed</p></li>
+<li><p>treatment levels (5) – check, Arasan, Spergon, Semesan, and Fermate</p></li>
+</ul>
+<p>Experimental Design</p>
+<ul>
+<li><p>The field is located on a slope</p></li>
+<li><p>Form blocks based on elevation</p></li>
+<li><p>5 plots at each elevation</p></li>
+<li><p>5 replications of a RCBD</p></li>
+</ul>
+<p>Data consists of the number of plants that emerge out of a total of 100 seeds that were plated</p>
+<ul>
+<li>Binomial may be a better choice for the distribution</li>
+</ul>
+<p><strong>Formula:</strong></p>
+<p>The formula for the above would be</p>
+<p><img src="notes/qmd-conversion/media/media/image21.wmf" class="img-fluid"></p>
+<p>where <img src="notes/qmd-conversion/media/media/image22.wmf" class="img-fluid">is the emergence rate of seeds treated with treatment <em>i</em> in block <em>j</em></p>
+<p>μ is the overall average emergence rate</p>
+<p><img src="notes/qmd-conversion/media/media/image23.wmf" class="img-fluid">is the increase in emergence rate for seeds treated with treatment <em>i</em></p>
+<p><img src="notes/qmd-conversion/media/media/image24.wmf" class="img-fluid">is the increase in emergence rate for seeds planted in block <em>j</em></p>
+<p><img src="notes/qmd-conversion/media/media/image25.wmf" class="img-fluid">is the increase in emergence rate for using treatment <em>i</em> in block <em>j</em></p>
+<p>Assume:</p>
+<ul>
+<li><p>no block x treatment effect</p></li>
+<li><p><img src="notes/qmd-conversion/media/media/image25.wmf" class="img-fluid">are iid N(0,σ<sup>2</sup>) random variables</p></li>
+<li><p><img src="notes/qmd-conversion/media/media/image24.wmf" class="img-fluid">are iid N(0,<img src="notes/qmd-conversion/media/media/image26.wmf" class="img-fluid">) random variables if we are treating the blocks as random</p></li>
+</ul>
+<p>The basic analysis of variance can be calculated with the following program, which assumes the blocks are fixed. First we read in the data.</p>
+<p><strong>DATA</strong> seeds;</p>
+<p>length Chem $ <strong>7</strong>;</p>
+<p>DO TREAT =<strong>1</strong> TO <strong>5</strong>;</p>
+<p>DO REP=<strong>1</strong> TO <strong>5</strong>;</p>
+<p>INPUT FAIL @@;</p>
+<p>IF TREAT = <strong>1</strong> THEN Chem="Check";</p>
+<p>IF TREAT = <strong>2</strong> THEN Chem="Arasan";</p>
+<p>IF TREAT = <strong>3</strong> THEN Chem="Spergon";</p>
+<p>IF TREAT = <strong>4</strong> THEN Chem="Semesan";</p>
+<p>IF TREAT = <strong>5</strong> THEN Chem="Fermate";</p>
+<p>Emerge=<strong>100</strong>-FAIL;</p>
+<p>OUTPUT;</p>
+<p>END;</p>
+<p>END;</p>
+<p>DATALINES;</p>
+<p>8 10 12 13 11</p>
+<p>2 6 7 11 5</p>
+<p>4 10 9 8 10</p>
+<p>3 5 9 10 6</p>
+<p>9 7 5 5 3</p>
+<p>;</p>
+<p><strong>Proc</strong> GLIM<strong>MIX</strong> data=seeds;</p>
+<p>Class Chem Rep;</p>
+<p>MODEL Emerge = Chem rep;<strong>run</strong>;</p>
+<p>Which produces the following output (partial):</p>
+<p>Fit Statistics</p>
+<p>Pearson Chi-Square / DF 5.41</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>Chem 4 16 3.87 0.0219</p>
+<p>REP 4 16 2.30 0.1032</p>
+<p>Remember that with GLIMMIX, the estimate for MSE is the “Pearson Chi-Square/DF”. We see that there is a significant overall treatment effect. Because we are interested in comparing the four treatments to the check or control, we may want to use the Dunnett procedure to see if any of the chemicals are superior to the check. We add the following to our SAS program</p>
+<p>LSMEANS Chem /diff=control ('Check') adjust=dunnett;</p>
+<p>Which produces the following:</p>
+<p>Chem Least Squares Means</p>
+<p>Standard</p>
+<p>Chem Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Arasan 93.8000 1.0402 16 90.18 &lt;.0001</p>
+<p>Check 89.2000 1.0402 16 85.75 &lt;.0001</p>
+<p>Fermate 94.2000 1.0402 16 90.56 &lt;.0001</p>
+<p>Semesan 93.4000 1.0402 16 89.79 &lt;.0001</p>
+<p>Spergon 91.8000 1.0402 16 88.25 &lt;.0001</p>
+<p>Differences of Chem Least Squares Means</p>
+<p>Standard</p>
+<p>Chem _Chem Estimate Error DF t Value Pr &gt; |t| Adj P</p>
+<p>Arasan Check 4.6000 1.4711 16 3.13 0.0065 0.0218</p>
+<p>Fermate Check 5.0000 1.4711 16 3.40 0.0037 0.0125</p>
+<p>Semesan Check 4.2000 1.4711 16 2.86 0.0115 0.0375</p>
+<p>Spergon Check 2.6000 1.4711 16 1.77 0.0962 0.2680</p>
+<p>Chemicals Arasan, Fermate, and Semesan produce faster emergence rate than the control.</p>
+<p>We’ll now look at the analysis treating the blocks as random, which from the design of the study, is probably the most appropriate, using the following program:</p>
+<p><strong>Proc</strong> GLIM<strong>MIX</strong> data=seeds;</p>
+<p>Class Chem Rep;</p>
+<p>MODEL Emerge = Chem;</p>
+<p>Random Rep;</p>
+<p>LSMEANS Chem /diff=control ('Check') adjust=dunnett;</p>
+<p><strong>run</strong>;</p>
+<p>The following output is produced (partial):</p>
+<p>Fit Statistics</p>
+<p>Gener. Chi-Square / DF 5.41</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>REP 1.4100 1.8032</p>
+<p>Residual 5.4100 1.9127</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>Chem 4 16 3.87 0.0219</p>
+<p>Chem Least Squares Means</p>
+<p>Standard</p>
+<p>Chem Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Arasan 93.8000 1.1679 16 80.31 &lt;.0001</p>
+<p>Check 89.2000 1.1679 16 76.38 &lt;.0001</p>
+<p>Fermate 94.2000 1.1679 16 80.66 &lt;.0001</p>
+<p>Semesan 93.4000 1.1679 16 79.97 &lt;.0001</p>
+<p>Spergon 91.8000 1.1679 16 78.60 &lt;.0001</p>
+<p>Differences of Chem Least Squares Means</p>
+<p>Standard</p>
+<p>Chem _Chem Estimate Error DF t Value Pr &gt; |t| Adj P</p>
+<p>Arasan Check 4.6000 1.4711 16 3.13 0.0065 0.0218</p>
+<p>Fermate Check 5.0000 1.4711 16 3.40 0.0037 0.0125</p>
+<p>Semesan Check 4.2000 1.4711 16 2.86 0.0115 0.0375</p>
+<p>Spergon Check 2.6000 1.4711 16 1.77 0.0962 0.2680</p>
+<p>Note that under the fit statistic, that our MSE is now called “gener. Chi-Square / DF” and that this is the same as the residual variance parameter estimate a few lines down. These results, where we treated the blocks as random rather than fixed are not different from the output where we treated the blocks as fixed. This is because our data are balanced. If our data had not been balanced, then these results would have been different.</p>
+<p>We’ll now see how we can use the expected mean squares and the mean squares to estimate <img src="notes/qmd-conversion/media/media/image27.wmf" class="img-fluid">:</p>
+<p>From our table:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h4 id="source-2" class="anchored" data-anchor-id="rcbd-using-proc-glimmix">Source</h4></td>
+<td style="text-align: center;"><strong>df</strong></td>
+<td style="text-align: center;"><strong>SS</strong></td>
+<td style="text-align: center;"><strong>EMS(blocks fixed)</strong></td>
+<td style="text-align: center;"><strong>EMS (blocks random)</strong></td>
+</tr>
+<tr class="even">
+<td>Block</td>
+<td style="text-align: center;"><em>r</em> –1</td>
+<td style="text-align: center;">SSBlock</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image28.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image29.wmf" class="img-fluid"></td>
+</tr>
+<tr class="odd">
+<td>Treatment</td>
+<td style="text-align: center;"><em>t</em> –1</td>
+<td style="text-align: center;">SStrt</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image30.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image31.wmf" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td style="text-align: center;">(<em>r-</em>1)(<em>t-</em>1)</td>
+<td style="text-align: center;">SSError</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><img src="notes/qmd-conversion/media/media/image32.wmf" class="img-fluid"></p>
+<p>which agrees with the variance estimate given above for the block (REP).</p>
+<p>The previous example was using an RCBD experimental design in an unstructured treatment design. We’ll now look at an experiment that follows the regression/response surface treatment design structure.</p>
+<ul>
+<li><p>Seven soil samples were taken from the Canary Islands</p></li>
+<li><p>Each sample split into 5 subsamples</p></li>
+<li><p>Phospate added to these 5 subsamples (note even spacing of levels)</p>
+<ul>
+<li><p>0 ppm</p></li>
+<li><p>50 ppm</p></li>
+<li><p>100 ppm</p></li>
+<li><p>150 ppm</p></li>
+<li><p>200 ppm</p></li>
+</ul></li>
+<li><p>Amount of exchangeable calcium measured in each subsample</p></li>
+</ul>
+<p>The following SAS code reads in the data and performs the initial analysis:</p>
+<p><strong>data</strong> soil;</p>
+<p>input block @;</p>
+<p>do phos=<strong>0</strong>,<strong>50</strong>,<strong>100</strong>,<strong>150</strong>,<strong>200</strong>;</p>
+<p>input calcium@;</p>
+<p>output;</p>
+<p>end;</p>
+<p>datalines;</p>
+<p>1 3.51 3.68 3.62 3.75 3.71</p>
+<p>2 5.07 3.94 3.97 4.03 5.14</p>
+<p>3 2.97 2.86 2.92 2.93 3.60</p>
+<p>4 2.68 2.50 2.47 2.45 3.12</p>
+<p>5 6.54 7.25 7.27 7.13 7.96</p>
+<p>6 2.30 3.51 3.38 3.40 3.40</p>
+<p>7 2.06 2.06 2.61 2.06 2.22</p>
+<p>;</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class block;</p>
+<p>model calcium=block phos phos*phos phos*phos*phos phos*phos*phos*phos/htype=<strong>1</strong>;</p>
+<p>/*model calcium=block phos|phos*phos|phos/htype=<strong>1</strong>; produces same results above;</p>
+<p>Note that in this analysis we are treating the block as fixed. Because we have seven blocks, it may be more appropriate to treat block as random, but in this case, where the data are balanced, it doesn’t matter. The following out put is produced.</p>
+<p>Fit Statistics</p>
+<p>Pearson Chi-Square / DF 0.13</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>block 6 24 109.80 &lt;.0001</p>
+<p>phos 1 24 7.08 0.0137</p>
+<p>phos*phos 1 24 1.62 0.2147</p>
+<p>phos*phos*phos 1 24 1.88 0.1829</p>
+<p>phos*phos*phos*phos 1 24 0.48 0.4940</p>
+<p>We first look at the quartic term. It is not significant, so we proceed to the cubic term, which is also not significant, as is the quadratic term. The linear term is significant, so a linear model is appropriate. We can fit the linear model with the following program.</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class block;</p>
+<p>model calcium=block phos/htype=<strong>1</strong> solution;</p>
+<p>Which produces the following:</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect block Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 1.9737 0.1854 27 10.65 &lt;.0001</p>
+<p>block 1 1.4520 0.2312 27 6.28 &lt;.0001</p>
+<p>block 2 2.2280 0.2312 27 9.64 &lt;.0001</p>
+<p>block 3 0.8540 0.2312 27 3.69 0.0010</p>
+<p>block 4 0.4420 0.2312 27 1.91 0.0666</p>
+<p>block 5 5.0280 0.2312 27 21.75 &lt;.0001</p>
+<p>block 6 0.9960 0.2312 27 4.31 0.0002</p>
+<p>block 7 0 . . . .</p>
+<p>phos 0.002283 0.000874 27 2.61 0.0145</p>
+<p>Scale 0.1336 0.03637 . . .</p>
+<p>Note that the Scale parameter is the estimate of MSE.</p>
+<p>So what does the above block effect really mean? Using the above estimates we can build the following model.</p>
+<p><img src="notes/qmd-conversion/media/media/image33.wmf" class="img-fluid"></p>
+<p>But is this what we're interested in, the effect of Block 1 on the amount of exchangeable calcium? The soil samples were probably chosen at random and the researcher is not interested in the effect of Block 1. Therefore, it makes more sense to treat Block as random. The following program does this (starting back with the full model):</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class block;</p>
+<p>model calcium=phos phos*phos phos*phos*phos phos*phos*phos*phos/htype=<strong>1</strong>;</p>
+<p>random block;</p>
+<p>Which produces the following:</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>block 2.8049 1.6343</p>
+<p>Residual 0.1289 0.03721</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>phos 1 24 7.08 0.0137</p>
+<p>phos*phos 1 24 1.62 0.2147</p>
+<p>phos*phos*phos 1 24 1.88 0.1829</p>
+<p>phos*phos*phos*phos 1 24 0.48 0.4940</p>
+<p>Just as before, we look at the higher order terms first and drop out the quartic, cubic, and quadratic, leaving the linear model as the most appropriate. The following code fits the linear model:</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class block;</p>
+<p>model calcium=phos/htype=<strong>1</strong> solution;</p>
+<p>random block; run;</p>
+<p>Producing the following output:</p>
+<p>Covariance Parameter Estimates</p>
+<p>block 2.8040 1.6343</p>
+<p>Residual 0.1336 0.03637</p>
+<p>Solutions for Fixed Effects</p>
+<p>Standard</p>
+<p>Effect Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 3.5451 0.6419 6 5.52 0.0015</p>
+<p>phos 0.002283 0.000874 27 2.61 0.0145</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>phos 1 27 6.83 0.0145</p>
+<p>Note that when we treated block as either fixed or random:</p>
+<ul>
+<li><p>we ended up picking the same model (linear)</p></li>
+<li><p>the estimate for the slope for phos was the same</p></li>
+</ul>
+<p>Our goal is to describe the relationship between the treatment (phos) and the response (calcium). The blocks are a way to eliminate excess variance.</p>
+</section>
+<section id="section-3" class="level1">
+<h1></h1>
+</section>
+<section id="efficiency-of-blocking" class="level1">
+<h1>Efficiency of Blocking</h1>
+<p>A question that we may have using an RCBD, is “Did the blocking work?”. When we treated blocks as fixed effects, the p-value for block is meaningless, because there is no valid hypothesis test for evaluating the effect of block (even though a simplistic check is seeing if MSBlock/MSE &gt;&gt;1). We can check the efficiency of the design using block, relative to a competing design.</p>
+<p>Suppose we have <em>t</em> treatments and <em>rt</em> experimental units available to perform our experiment. Two possible choices that we have for performing the experiment is as a completely randomized design (CRD) or as a randomized complete block design (RCBD) as the experimental design. Note that the only difference between these two designs is whether or not we group the experimental units into blocks or sets before randomly assigning the treatments. In the CRD, the only restriction we have on the randomization, is that the treatments must be assigned to the same number of experimental units. The idea in looking at the efficiency of two designs, is that we want to choose the one that results in the smaller variance of estimated treatment differences.</p>
+<p>Estimate of the variance of the difference:</p>
+<p>CRD: <img src="notes/qmd-conversion/media/media/image34.wmf" class="img-fluid"></p>
+<p>RCBD: <img src="notes/qmd-conversion/media/media/image35.wmf" class="img-fluid"></p>
+<p>We want to compare these two estimates in order to choose which is better by looking at the ratio of the two variances, which is called the relative efficiency. The relative efficiency of the RCBD compared to the CRD is</p>
+<p><img src="notes/qmd-conversion/media/media/image36.wmf" class="img-fluid"></p>
+<p>If RE &gt; 1, then the precision for the RCBD is higher (in other words, the variances of estimates from the RCBD are lower than those from the CRD). If RE=2, then a CRD would require twice as many replications as an RCBD to achieve the same standard error for treatment contrasts.</p>
+<p>After we’ve conducted an RCBD experiment, we can look and see whether we did the right thing when we used blocks. We have the estimate of <img src="notes/qmd-conversion/media/media/image37.wmf" class="img-fluid"> from the experiment. If we rerun the analysis dropping block from the model, we would be analyzing the experiment as if it were a CRD and we would have the estimate of <img src="notes/qmd-conversion/media/media/image38.wmf" class="img-fluid">.</p>
+<p>If we have the sum of squares for blocks (which we don’t get with PROC MIXED unless we use the “method=type3” option), we can get an estimate of <img src="notes/qmd-conversion/media/media/image38.wmf" class="img-fluid"> without rerunning the analysis with dropped block.</p>
+<p>Note that there is a difference in the degrees of freedom associated with error between the CRD and the RCBD which could possibly have an impact. We can adjust for this difference in degrees of freedom by calculating an adjusted relative efficiency:</p>
+<p><img src="notes/qmd-conversion/media/media/image39.wmf" class="img-fluid"></p>
+<p>Note that the correction factor is always less than one and usually won’t make much difference. If the number of treatments and replications is small, this correction factor can make a noticeable change in the estimate of the relative efficiency.</p>
+<p>We’ll go back to the rice example where we had four blocks and two treatments. The following analyzes the data as first an RCBD and then a CRD. Note that for the CRD I added the solutions option in order to get an estimate of the MSE printed to more significant digits.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=co2;</p>
+<p>class block treat;</p>
+<p>model yield=treat;</p>
+<p>random block;</p>
+<p><strong>run</strong>;</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=co2;</p>
+<p>class treat;</p>
+<p>model yield =treat/s;</p>
+<p><strong>run</strong>;</p>
+<p>RCBD Results:</p>
+<p>Covariance Parameter Estimates</p>
+<p>Standard</p>
+<p>Cov Parm Estimate Error</p>
+<p>block 0.005283 0.004388</p>
+<p>Residual 0.000179 0.000146</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>treat 1 3 332.16 0.0004</p>
+<p>CRD Results:</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect treat Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 6.3475 0.03695 6 171.77 &lt;.0001</p>
+<p>treat a -0.1725 0.05226 6 -3.30 0.0164</p>
+<p>treat b 0 . . . .</p>
+<p>Scale 0.005463 0.003154 . . .</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>treat 1 6 10.89 0.0164</p>
+<p>For the RCBD the MSE is <img src="notes/qmd-conversion/media/media/image40.wmf" class="img-fluid"> =.000179 with 3 degrees of freedom.</p>
+<p>Rerunning the analysis without block (CRD), the MSE is <img src="notes/qmd-conversion/media/media/image41.wmf" class="img-fluid">=.005463 with 6 degrees of freedom. The adjusted relative efficiency is</p>
+<p><img src="notes/qmd-conversion/media/media/image42.wmf" class="img-fluid"></p>
+<p>This means that the RCBD was 26 times as efficient as the CRD would have been. In other words, if we had used a CRD we would have needed 26 as times as many experimental units to get the same standard errors for treatment means and contrasts. This would have been 104 instead of 4.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

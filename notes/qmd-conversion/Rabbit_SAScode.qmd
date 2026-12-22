@@ -1,0 +1,395 @@
+options ls=**80**;
+
+ods listing;
+
+**data** temp;
+
+attrib treatment format=\$6.;
+
+do treatment=\'X\',\'Y\',\'Saline\';
+
+do j=**1** to **6**;
+
+input tempdiff @@;
+
+output;
+
+end;
+
+end;
+
+datalines;
+
+0.3 0.0 0.6 0.0 -0.3 0.2
+
+0.1 0.1 0.2 0.3 0.1 0.1
+
+2.2 1.6 0.8 1.8 1.4 0.4
+
+;
+
+**proc** **print**;
+
+**run**;
+
+**proc** **means**;
+
+var tempdiff;
+
+**run**;
+
+**proc** **sort**;
+
+by treatment;
+
+**run**;
+
+**proc** **print**;
+
+**run**;
+
+**proc** **means**;
+
+by treatment;
+
+var tempdiff;
+
+**run**;
+
+**proc** **mixed** method=type3;
+
+class treatment;
+
+model tempdiff=treatment/s;
+
+lsmeans treatment/diff cl;
+
+contrast \'X vs Y\' treatment **0** **1** -**1**;
+
+**run**;
+
+The SAS System 1
+
+19:14 Sunday, January 8, 2017
+
+Obs treatment j tempdiff
+
+1 X 1 0.3
+
+2 X 2 0.0
+
+3 X 3 0.6
+
+4 X 4 0.0
+
+5 X 5 -0.3
+
+6 X 6 0.2
+
+7 Y 1 0.1
+
+8 Y 2 0.1
+
+9 Y 3 0.2
+
+10 Y 4 0.3
+
+11 Y 5 0.1
+
+12 Y 6 0.1
+
+13 Saline 1 2.2
+
+14 Saline 2 1.6
+
+15 Saline 3 0.8
+
+16 Saline 4 1.8
+
+17 Saline 5 1.4
+
+18 Saline 6 0.4
+
+The SAS System 2
+
+19:14 Sunday, January 8, 2017
+
+The MEANS Procedure
+
+Analysis Variable : tempdiff
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+18 0.5500000 0.7155829 -0.3000000 2.2000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+The SAS System 3
+
+19:14 Sunday, January 8, 2017
+
+Obs treatment j tempdiff
+
+1 Saline 1 2.2
+
+2 Saline 2 1.6
+
+3 Saline 3 0.8
+
+4 Saline 4 1.8
+
+5 Saline 5 1.4
+
+6 Saline 6 0.4
+
+7 X 1 0.3
+
+8 X 2 0.0
+
+9 X 3 0.6
+
+10 X 4 0.0
+
+11 X 5 -0.3
+
+12 X 6 0.2
+
+13 Y 1 0.1
+
+14 Y 2 0.1
+
+15 Y 3 0.2
+
+16 Y 4 0.3
+
+17 Y 5 0.1
+
+18 Y 6 0.1
+
+The SAS System 4
+
+19:14 Sunday, January 8, 2017
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+treatment=Saline
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+The MEANS Procedure
+
+Analysis Variable : tempdiff
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 1.3666667 0.6623192 0.4000000 2.2000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+treatment=X
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+Analysis Variable : tempdiff
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 0.1333333 0.3076795 -0.3000000 0.6000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+treatment=Y
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+Analysis Variable : tempdiff
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 0.1500000 0.0836660 0.1000000 0.3000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+The SAS System 5
+
+19:14 Sunday, January 8, 2017
+
+The Mixed Procedure
+
+Model Information
+
+Data Set WORK.TEMP
+
+Dependent Variable tempdiff
+
+Covariance Structure Diagonal
+
+Estimation Method Type 3
+
+Residual Variance Method Factor
+
+Fixed Effects SE Method Model-Based
+
+Degrees of Freedom Method Residual
+
+Class Level Information
+
+Class Levels Values
+
+treatment 3 Saline X Y
+
+Dimensions
+
+Covariance Parameters 1
+
+Columns in X 4
+
+Columns in Z 0
+
+Subjects 1
+
+Max Obs per Subject 18
+
+Number of Observations
+
+Number of Observations Read 18
+
+Number of Observations Used 18
+
+Number of Observations Not Used 0
+
+Type 3 Analysis of Variance
+
+Sum of
+
+Source DF Squares Mean Square Expected Mean Square
+
+treatment 2 6.003333 3.001667 Var(Residual) + Q(treatment)
+
+Residual 15 2.701667 0.180111 Var(Residual)
+
+Type 3 Analysis of Variance
+
+Error
+
+Source Error Term DF F Value Pr \> F
+
+treatment MS(Residual) 15 16.67 0.0002
+
+Residual . . . .
+
+The SAS System 6
+
+19:14 Sunday, January 8, 2017
+
+The Mixed Procedure
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+Residual 0.1801
+
+Fit Statistics
+
+-2 Res Log Likelihood 22.2
+
+AIC (Smaller is Better) 24.2
+
+AICC (Smaller is Better) 24.5
+
+BIC (Smaller is Better) 24.9
+
+Solution for Fixed Effects
+
+Standard
+
+Effect treatment Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 0.1500 0.1733 15 0.87 0.4003
+
+treatment Saline 1.2167 0.2450 15 4.97 0.0002
+
+treatment X -0.01667 0.2450 15 -0.07 0.9467
+
+treatment Y 0 . . . .
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+treatment 2 15 16.67 0.0002
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+X vs Y 1 15 0.00 0.9467
+
+Least Squares Means
+
+Standard
+
+Effect treatment Estimate Error DF t Value Pr \> \|t\| Alpha
+
+treatment Saline 1.3667 0.1733 15 7.89 \<.0001 0.05
+
+treatment X 0.1333 0.1733 15 0.77 0.4535 0.05
+
+The SAS System 7
+
+19:14 Sunday, January 8, 2017
+
+The Mixed Procedure
+
+Least Squares Means
+
+Standard
+
+Effect treatment Estimate Error DF t Value Pr \> \|t\| Alpha
+
+treatment Y 0.1500 0.1733 15 0.87 0.4003 0.05
+
+Least Squares Means
+
+Effect treatment Lower Upper
+
+treatment Saline 0.9974 1.7360
+
+treatment X -0.2360 0.5026
+
+treatment Y -0.2193 0.5193
+
+Differences of Least Squares Means
+
+Standard
+
+Effect treatment \_treatment Estimate Error DF t Value Pr \> \|t\|
+
+treatment Saline X 1.2333 0.2450 15 5.03 0.0001
+
+treatment Saline Y 1.2167 0.2450 15 4.97 0.0002
+
+treatment X Y -0.01667 0.2450 15 -0.07 0.9467
+
+Differences of Least Squares Means
+
+Effect treatment \_treatment Alpha Lower Upper
+
+treatment Saline X 0.05 0.7111 1.7556
+
+treatment Saline Y 0.05 0.6944 1.7389
+
+treatment X Y 0.05 -0.5389 0.5056

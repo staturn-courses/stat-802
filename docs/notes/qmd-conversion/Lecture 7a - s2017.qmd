@@ -1,0 +1,969 @@
+# Multilevel Designs: Split-Plots, Strip-Plots, Repeated Measures
+
+# 
+
+# Up to now, we have been dealing with designs only involve one size of experimental unit. We are now going to introduce design structures where there is more than one size of experimental unit. These are called multilevel designs and some of the most common ones include split-plot types of designs, repeated measures, as well as nested designs. We will be covering split-plot, strip-plot, and repeated measures in this class.
+
+# Split-Plot Designs
+
+Suppose we conducted an experiment to examine the effect of different
+cooking methods (steam, stir frying, and boiling) on the β-carotene
+retention for four different vegetables (spinach, bean sprouts, cabbage,
+and green beans). The experiment is conducted as follows:
+
+- A sample of a vegetable (for example, spinach) is chopped up
+
+- The sample is divided into three portions
+
+- One portion is randomly assigned to each of the three cooking methods
+
+- After cooking, the β-carotene retention is measured for each portion
+
+There were a total of 16 samples (four samples of each four vegetables)
+
+There were a total of 48 portions (three portions of each of the 16
+samples)
+
+There are several questions to consider for this experiment which we
+will address in this section:
+
+**In Class Exercise: Work in groups to answer the following:**
+
+1.  What are the treatment factors and levels?
+
+2.  What is the experimental unit for comparing different types of
+    vegetables?
+
+3.  What is the experimental unit for comparing different cooking
+    methods?
+
+4.  What is the ANOVA?
+
+    a.  We'll address this later
+
+As we can see from the description of the experiment above that it may
+be desirable, necessary or convenient to use different size experimental
+units for different treatment factors. In our example:
+
+- four samples were selected from each vegetable
+
+- cooking methods were randomly assigned to the portions within the
+  sample
+
+This experiment is called a split-plot experiment where:
+
+- *Main Plot --* where the experimental unit for vegetable is a sample
+
+  - *Whole Plot = Main Plot*
+
+- *Subplots* -- where the main plot (sample) is then split into portions
+  and these subplots form the experimental units for cooking method
+  comparisons.
+
+Why would we want to run a split-plot experiment?
+
+There are two main reasons for running a split-plot
+
+1.  Convenience/necessity
+
+> \- in the β-carotene example the variable of interest is retention
+>
+> \- to measure retention, we first need to know how much there was to
+> start with
+>
+> \- to determine this a fourth portion of each sample had the level of
+> β-carotene measure in the raw sample
+>
+> \- The other three portions were cooked and then had their β-carotene
+> level measured.
+>
+> \- Retention was then measured as the
+>
+> ![](notes/qmd-conversion/media/media/image1.wmf)
+>
+> \- by measuring the raw level once per sample as opposed to taking 12
+> separate samples and measuring raw and cooked for each, the number of
+> β-carotene measurements were reduced by a third.
+
+2.  Extra precision for some comparisons
+
+    - in the β-carotene example an obvious blocking factor for cooking
+      method is to use the same sample of vegetable for the three
+      cooking methods
+
+    - however different vegetables must come from different samples
+
+    - by using all three cooking methods on each sample, the sample to
+      sample variability is removed from cooking method comparisons
+      resulting in more precise cooking method comparisons
+
+    - if we had decided to keep the experimental unit the same size for
+      both vegetable and cooking method then the sample to sample
+      variability would be present in both vegetable and cooking method
+      comparisons.
+
+Other situations where the split-plot design is desirable:
+
+- When an additional factor is to be incorporated in an experiment to
+  increase its scope. For example:
+
+  - experiment to compare the effects of several fungicides as
+    protectants against infection from a disease
+
+  - increase the scope of the experiment by including several varieties
+    that are known to differ in their resistance to the disease.
+
+    - main plot: experimental unit varieties
+
+    - sub plots: experimental unit seed protectants in subunits
+
+  <!-- -->
+
+  - When it is known from previous information that larger differences
+    can be expected among the levels of certain factors than among
+    levels of others.
+
+    - treatment combinations for the factors where large differences are
+      expected assigned at random to the main units simply as a matter
+      of convenience.
+
+Summary:
+
+In split-plot experiments
+
+- variation among subunits expected to be less than that among main plot
+  units
+
+- assign factors to the subunits that:
+
+  - require smaller amounts of experimental material
+
+  - that are of major importance
+
+  - that are expected to exhibit smaller differences
+
+  - for which greater precision is desired for any reason
+
+Split-plots can be used in combination with:
+
+- completely randomized designs
+
+- block designs
+
+- row-column designs
+
+Its important to be able to pick out the main and subplot experimental
+units in order to identify the appropriate model. We\'ll look at an
+example experiment to identify the main and subplot experimental units
+and then have you figure out for two more examples.
+
+**Example 1:**
+
+  -------- -------- -------- -------- -------- --------
+   **A1**   **A2**   **A1**   **A1**   **A2**   **A2**
+
+   **B2**   **B1**   **B1**   **B1**   **B2**   **B2**
+
+   **B1**   **B2**   **B2**   **B2**   **B1**   **B1**
+  -------- -------- -------- -------- -------- --------
+
+What is the main plot factor? (A)
+
+What is the main plot experimental unit? (columns)
+
+The main plot experimental units are applied in what experimental
+design? (CRD)
+
+What is the subplot factor? (B)
+
+What is the subplot experimental unit? (individual cells)
+
+**In Class Exercise:**
+
+**Example 2:**
+
++:------:+:------:+:------:+:------:+:------:+:------:+
+| **Block 1**     | **Block 2**     | **Block 3**     |
++--------+--------+--------+--------+--------+--------+
+| **A1** | **A2** | **A2** | **A1** | **A2** | **A1** |
++--------+--------+--------+--------+--------+--------+
+| **B2** | **B1** | **B1** | **B1** | **B2** | **B2** |
++--------+--------+--------+--------+--------+--------+
+| **B1** | **B2** | **B2** | **B2** | **B1** | **B1** |
++--------+--------+--------+--------+--------+--------+
+
+What is the main plot factor?
+
+What is the main plot experimental unit?
+
+The main plot experimental units are applied in what experimental
+design?
+
+What is the subplot factor?
+
+What is the subplot experimental unit?
+
+**Model and Analysis of Variance**
+
+To determine the model, we'll begin with the main plot, considering the
+following arrangement:
+
+  -------- -------- -------- -------- -------- --------
+   **A1**   **A2**   **A1**   **A1**   **A2**   **A2**
+
+                                               
+  -------- -------- -------- -------- -------- --------
+
+Note that there are three reps nested within each level of A. This is
+designated as rep(A).
+
+The ANOVA sketch for this is:
+
+[Source df]{.underline}
+
+A 1 (a-1)
+
+[Error 4 a(r-1)]{.underline}
+
+Total 5 (ar-1)
+
+We have 6 main plot experimental units (2 levels of A, with 3 reps each
+level), so there are 5 main plot degrees of freedom. Now we'll look at
+only the subplot arrangement
+
+  -------- -------- -------- -------- -------- --------
+     B1       B2       B2       B1       B2       B1
+
+     B2       B1       B1       B2       B1       B2
+  -------- -------- -------- -------- -------- --------
+
+We have 12 experimental units, so there are 11 subplot degrees of
+freedom. The ANOVA sketch for this is
+
+[Source df]{.underline}
+
+Block 5 ar-1
+
+B 1 (b-1)
+
+[Error (block x B) 5 (ar-1)(b-1)]{.underline}
+
+Total 11 (arb-1)
+
+Note that in order to get the main unit analysis, the block is
+partitioned. The error from the subplot analysis can also be partitioned
+as each component times B, so that we can examine the A x B interaction.
+If we put the two analyses together, the ANOVA we get (for the CRD) is
+
+[Source df]{.underline}
+
+A 1 (a-1)
+
+main plot exp. unit 4 a(r-1)
+
+B 1 (b-1)
+
+A x B 1 (a-1)(b-1)
+
+[main plot exp. unit x B 4 a(r-1)(b-1)]{.underline}
+
+Total 11 (arb-1)
+
+So for a split-plot experiment where the main plot factor is laid out in
+randomized complete blocks, this ANOVA table would look like:
+
+[Source df]{.underline}
+
+block 2 (r-1)
+
+A 1 (a-1)
+
+main plot error=block x A 2 (r-1)(a-1)
+
+B 1 (b-1)
+
+A x B 1 (a-1)(b-1)
+
+[split plot error 4 a(r-1)(b-1)]{.underline}
+
+Total 11
+
+Following is the model for the split-plot design for a CRD
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+r is the number of replications of each main plot factor level.
+
+We'll now look at the tests of hypothesis in the split-plot, by first
+looking at the expected mean squares.
+
+We'll consider a CRD first and build from there.
+
+[Source df E(MS)]{.underline}
+
+A a-1 ![](notes/qmd-conversion/media/media/image3.wmf)
+
+B b-1 ![](notes/qmd-conversion/media/media/image4.wmf)
+
+A x B (a-1)(b-1) ![](notes/qmd-conversion/media/media/image5.wmf)
+
+[error ab(r-1) σ^2^]{.underline}
+
+The function of the effects phi will be greater than zero if there is a
+significant main or interaction effect. We test to see if this term is
+greater than zero by looking at the ratio of the factor (or interaction)
+mean square to the error mean square. This ratio would be close to 1 if
+there is no effect and significantly greater than zero if there is an
+effect. Now we'll look at the ANOVA and expected mean squares for a
+split-plot.
+
+[Source df E(MS)]{.underline}
+
+A a-1 ![](notes/qmd-conversion/media/media/image6.wmf)
+
+main plot error a(r-1) ![](notes/qmd-conversion/media/media/image7.wmf)
+
+B b-1 ![](notes/qmd-conversion/media/media/image4.wmf)
+
+A x B (a-1)(b-1) ![](notes/qmd-conversion/media/media/image5.wmf)
+
+[subplot error a(b-1)(r-1) σ^2^]{.underline}
+
+We see from the expected mean squares that the *F* statistics for
+testing hypotheses in a split-plot design are different from those in a
+completely randomized design.
+
+The appropriate test for the null hypothesis
+
+![](notes/qmd-conversion/media/media/image8.wmf)
+
+The appropriate test for the null hypothesis
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+The appropriate test for the null hypothesis
+
+![](notes/qmd-conversion/media/media/image10.wmf)
+
+What we note using these split units
+
+1.  tests of the main plot effects
+
+- generally less powerful than you would have with a CRD
+
+<!-- -->
+
+- expect main plot error to be \>= subplot error
+
+- fewer degrees of freedom for the estimation of the error
+
+2.  tests of the subplot effects
+
+- generally more powerful than you would have with a CRD
+
+> \- making comparisons among very homogeneous units (similar idea to
+> blocking)
+
+- variation among subunits of a main plot should be small,
+
+> \- most of the variation found attributable to the subunit factor
+
+# Example using SAS
+
+As stressed earlier, we must be careful to identify the model terms
+correctly in order to obtain the correct analysis in SAS. We'll start
+with the following example:
+
+**Replication**
+
+**1-A1 1-A2 2-A1 2-A2 3-A2 3-A1**
+
+  ---------- ---------- ---------- ---------- ---------- ----------
+    **A1**     **A2**     **A1**     **A2**     **A2**     **A1**
+
+     **B1       **B2       **B1       **B1       **B2       **B1
+    5.22**     6.52**     6.13**     5.77**     5.81**     5.49**
+
+     **B2       **B1       **B2       **B2       **B1       **B2
+    5.61**     5.78**     6.14**     6.23**     6.43**     4.60**
+  ---------- ---------- ---------- ---------- ---------- ----------
+
+The main plot treatment factor is A. There is no blocking, so how do we
+identify the main plot experimental unit? We need to identify the main
+plot experimental unit in order to identify for SAS the main plot error
+term.
+
+Main plot experimental unit -- rep(A)
+
+Subplot treatment factor -- B
+
+Subplot experimental unit -- B x rep(A)
+
+Pay careful attention to the experimental unit (thus, error term)
+associated with each treatment effect
+
+Because rep(A) is the experimental unit associated with Factor A, the
+term rep(A) will go into the random statement to identify the main plot
+error. SAS will then know to use this error term to test Factor A
+effect.
+
+Because B x rep(A) is the subplot experimental unit associated with
+Factor B and the A x B interaction, the term B x rep(A) is the subplot
+error. We don't need to specify this term, because it is the usual
+"residual", or mean squared error. Following is the SAS program to
+analyze these data as a split plot. Note that we're using PROC MIXED
+rather than PROC GLIMMIX, so that we can use the "method=type3" option.
+This gives us output of how the expected mean squares are calculated, so
+that we can see where the *F* values come from.
+
+**data** a;
+
+do rep=**1** to **3**;
+
+do i=**1** to **4**;
+
+input a b y @@;
+
+output;
+
+end;
+
+end;
+
+datalines;
+
+1 1 5.22 1 2 5.61 2 2 6.52 2 1 5.78
+
+1 1 6.13 1 2 6.14 2 1 5.77 2 2 6.23
+
+2 2 5.81 2 1 6.43 1 1 5.49 1 2 4.60
+
+;
+
+**proc** **mixed** method=type3;
+
+class rep a b;
+
+model y=a b a\*b;
+
+random rep(a);
+
+**run**;
+
+The first output is from the method=type3 option.
+
+Type 3 Analysis of Variance
+
+Sum of
+
+Source DF Squares Mean Square Expected Mean Square
+
+a 1 0.935208 0.935208 Var(Residual) + 2 Var(rep(a)) + Q(a,a\*b)
+
+b 1 0.000675 0.000675 Var(Residual) + Q(b,a\*b)
+
+a\*b 1 0.095408 0.095408 Var(Residual) + Q(a\*b)
+
+rep(a) 4 1.254133 0.313533 Var(Residual) + 2 Var(rep(a))
+
+Residual 4 0.947867 0.236967 Var(Residual)
+
+Type 3 Analysis of Variance
+
+Error
+
+Source Error Term DF F Value Pr \> F
+
+a MS(rep(a)) 4 2.98 0.1592
+
+b MS(Residual) 4 0.00 0.9600
+
+a\*b MS(Residual) 4 0.40 0.5602
+
+rep(a) MS(Residual) 4 1.32 0.3964
+
+Residual . . . .
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+rep(a) 0.03828
+
+Residual 0.2370
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+a 1 4 2.98 0.1592
+
+b 1 4 0.00 0.9600
+
+a\*b 1 4 0.40 0.5602
+
+We see that the *F* value for Factor A is 2.98. This comes from the
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+For the A x B interaction, the *F* value is 0.40. This comes from the
+
+![](notes/qmd-conversion/media/media/image12.wmf)
+
+We'll now look at a more complex example. An experiment is designed to
+test the validity of crop rotation, using alfalfa, clover, and a
+non-legume grass. These were planted in five blocks according to a RCBD.
+These planting later served as the main plots for the second year, when
+four varieties of grain were planted in random subplots on each main
+plot. The experiment layout looks like this:
+
++:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+:-----:+
+| Block 1               | Block 2               | Block 3               | Block 4               | Block 5               |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| A1    | A2    | A3    | A1    | A2    | A3    | A1    | A2    | A3    | A1    | A2    | A3    | A1    | A2    | A3    |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    | B1    |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 21.7  | 26.3  | 17.5  | 20.8  | 23.1  | 18.5  | 18.2  | 20.0  | 21.2  | 25.2  | 20.3  | 18.6  | 17.8  | 17.3  | 13.0  |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    | B2    |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 18.8  | 19.8  | 15.2  | 14.5  | 16.0  | 14.6  | 14.2  | 22,5  | 17.7  | 17.9  | 13.7  | 13.5  | 14.5  | 14.4  | 10.0  |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    | B3    |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 25.0  | 21.6  | 15.5  | 18.1  | 20.0  | 17.2  | 18.7  | 21.2  | 19.9  | 20.9  | 18.0  | 15.5  | 15.9  | 19.8  | 15.0  |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    | B4    |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 24.3  | 25.7  | 15.6  | 22.0  | 21.1  | 17.2  | 20.3  | 23.1  | 19.9  | 23.0  | 17.0  | 15.5  | 18.6  | 16.3  | 16.3  |
++-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+
+Block -- Block
+
+Main plot treatment factor -- Treatment A
+
+Main Plot Experimental Unit -- Block x A
+
+Subplot treatment factor -- Treatment B
+
+Subplot Experimental Unit -- Block x A x B
+
+Therefore, Block x A term will go in the random statement to identify
+main plot error. SAS will then know to use this error term to test
+Factor A effect.
+
+Factor B and A x B interaction tested over Block x A x B. We don't need
+to specify this term, because this is our usual "residual", or mean
+squared error. The following SAS program will be used. We'll assume that
+blocks are fixed.
+
+**data** b;
+
+do block=**1** to **5**;
+
+do a=**1** to **3**;
+
+do b=**1** to **4**;
+
+input y @@;
+
+output;
+
+end; end; end;
+
+datalines;
+
+21.7 18.8 25.0 24.3
+
+26.3 19.8 21.6 25.7
+
+17.5 15.2 15.5 15.6
+
+20.8 14.5 18.1 22.0
+
+23.1 16.0 20.0 21.1
+
+18.5 14.6 17.2 17.2
+
+18.2 14.2 18.7 20.3
+
+20.0 22.5 21.2 23.1
+
+21.2 17.7 19.9 19.9
+
+25.2 17.9 20.9 23.0
+
+20.3 13.7 18.0 17.0
+
+18.6 13.5 15.5 15.5
+
+17.8 14.5 15.9 18.6
+
+17.3 14.4 19.8 16.3
+
+13.0 10.0 15.0 16.3
+
+;
+
+**run**;
+
+**proc** **mixed** method=type3;
+
+class block A B;
+
+model y=block A B A\*B;
+
+random block\*A;
+
+**run**;
+
+Just as with the previous program, we are including the method=type3 in
+order to see where the *F* statistics come from.
+
+Type 3 Analysis of Variance
+
+Sum of
+
+Source DF Squares Mean Square Expected Mean Square
+
+block 4 162.270000 40.567500 Var(Residual) + 4 Var(block\*a) + Q(block)
+
+a 2 148.121333 74.060667 Var(Residual) + 4 Var(block\*a) + Q(a,a\*b)
+
+b 3 163.692667 54.564222 Var(Residual) + Q(b,a\*b)
+
+a\*b 6 12.521333 2.086889 Var(Residual) + Q(a\*b)
+
+block\*a 8 138.332000 17.291500 Var(Residual) + 4 Var(block\*a)
+
+Residual 36 93.946000 2.609611 Var(Residual)
+
+Type 3 Analysis of Variance
+
+Error
+
+Source Error Term DF F Value Pr \> F
+
+block MS(block\*a) 8 2.35 0.1417
+
+a MS(block\*a) 8 4.28 0.0544
+
+b MS(Residual) 36 20.91 \<.0001
+
+a\*b MS(Residual) 36 0.80 0.5766
+
+block\*a MS(Residual) 36 6.63 \<.0001
+
+Residual . . . .
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+block\*a 3.6705
+
+Residual 2.6096
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+block 4 8 2.35 0.1417
+
+a 2 8 4.28 0.0544
+
+b 3 36 20.91 \<.0001
+
+a\*b 6 36 0.80 0.5766
+
+We see that the *F* value for Factor A is 4.28. This comes from the
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+We see that the *F* value for Factor B is 20.91. This comes from the
+
+![](notes/qmd-conversion/media/media/image14.wmf)
+
+We will now look at the block as a random effect using the following
+program. Note I've gone back to proc glimmix, because I don't need to
+print out the expected mean squares.
+
+**proc** glimm**ix**;
+
+class block A B;
+
+model y= A B A\*B;
+
+random block block\*A;
+
+Part of the output looks like:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+block 1.9397 2.4967
+
+block\*a 3.6705 2.1669
+
+Residual 2.6096 0.6151
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+a 2 8 4.28 0.0544
+
+b 3 36 20.91 \<.0001
+
+a\*b 6 36 0.80 0.5766
+
+When we compare these results to the results from the fixed block
+analysis, we see that with respect to the inferences on treatment
+differences, the choice of fixed versus random blocks is not an issue.
+
+Now we want to determine what to use in order to estimate treatment
+means and differences in a split plot experiment. We'll start by
+recalling the model with blocks:
+
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+The main plot treatment mean is μ~i.~. The natural estimator of this
+(with balanced data) is
+
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+Going back to our crop rotation example, the estimate for the main plot
+mean for treatment 1 would be
+
+![](notes/qmd-conversion/media/media/image17.wmf)
+
+We now want to estimate the variance of the mean. This is much harder to
+do. First recall the following:
+
+![](notes/qmd-conversion/media/media/image18.wmf)
+
+Also
+
+Var(aX)=a^2^Var(X)
+
+With this we can now determine how to estimate the variance of
+![](notes/qmd-conversion/media/media/image19.wmf). We'll start by
+thinking about what ![](notes/qmd-conversion/media/media/image19.wmf) is
+actually estimating (assuming fixed blocks):
+
+![](notes/qmd-conversion/media/media/image20.wmf)
+
+So,
+
+![](notes/qmd-conversion/media/media/image21.wmf)
+
+We can estimate the variance of
+![](notes/qmd-conversion/media/media/image19.wmf) for our example using
+
+![](notes/qmd-conversion/media/media/image22.wmf)
+
+The standard error is the square root of this, so the standard error of
+a Factor A treatment mean is
+
+![](notes/qmd-conversion/media/media/image23.wmf)
+
+We can check this by using the lsmeans statement with our analysis using
+block as fixed. The output follows:
+
+Least Squares Means
+
+Standard
+
+a Estimate Error DF t Value Pr \> \|t\|
+
+1 19.5200 0.9298 8 20.99 \<.0001
+
+2 19.8600 0.9298 8 21.36 \<.0001
+
+3 16.3700 0.9298 8 17.61 \<.0001
+
+We can do the same thing with the difference between two main plot
+treatment means? We estimate the difference
+
+![](notes/qmd-conversion/media/media/image24.wmf)
+
+and the variance of the difference
+
+![](notes/qmd-conversion/media/media/image25.wmf)
+
+Taking the square root of this gives us the standard error of the
+difference between two main plot treatment means
+
+![](notes/qmd-conversion/media/media/image26.wmf)
+
+Again, we can check this with an lsmeans statement with the diff option
+in SAS.
+
+Differences of a Least Squares Means
+
+Standard
+
+a \_a Estimate Error DF t Value Pr \> \|t\|
+
+1 2 -0.3400 1.3150 8 -0.26 0.8025
+
+1 3 3.1500 1.3150 8 2.40 0.0435
+
+2 3 3.4900 1.3150 8 2.65 0.0291
+
+What if we are interested in looking at the difference between two main
+plot means at the same level of the subplot factor or
+
+![](notes/qmd-conversion/media/media/image27.wmf)
+
+This difference can be estimated as follows
+
+![](notes/qmd-conversion/media/media/image28.wmf)
+
+with the following variance
+
+![](notes/qmd-conversion/media/media/image29.wmf)
+
+So in our example, the estimate of the variance of the difference
+between two main plot levels over the same level of the subplot is
+
+![](notes/qmd-conversion/media/media/image30.wmf)
+
+Checking against SAS (partial output)
+
+Differences of a\*b Least Squares Means
+
+Standard
+
+a b \_a \_b Estimate Error DF t Value Pr \> \|t\|
+
+. . .
+
+1 1 1 2 4.7600 1.0217 36 4.66 \<.0001
+
+1 1 1 3 1.0200 1.0217 36 1.00 0.3248
+
+1 1 1 4 -0.9000 1.0217 36 -0.88 0.3842
+
+**1 1 2 1 -0.6600 1.5849 36 -0.42 0.6796**
+
+**1 1 2 2 3.4600 1.5849 36 2.18 0.0356**
+
+**1 1 2 3 0.6200 1.5849 36 0.39 0.6980**
+
+**1 1 2 4 0.1000 1.5849 36 0.06 0.9500**
+
+**1 1 3 1 2.9800 1.5849 36 1.88 0.0682**
+
+**1 1 3 2 6.5400 1.5849 36 4.13 0.0002**
+
+**1 1 3 3 4.1200 1.5849 36 2.60 0.0135**
+
+**1 1 3 4 3.8400 1.5849 36 2.42 0.0206**
+
+**. . .**
+
+Note that the default degrees of freedom calculated by SAS may or may
+not be correct. It depends on the form of the standard error. Any time
+the standard error can\'t be estimated in a single mean square (for
+example, the standard error for the difference between two main plot
+factor means at the same level of the subplot factor), the degrees of
+freedom must be approximated using Satterthwaite\'s formula. In SAS,
+this can be accomplished by adding the following option to the model
+statement
+
+ddfm=satterth
+
+So for our experiment, the SAS code would be
+
+**proc** **glimmix**;
+
+class block A B;
+
+model y=block A B A\*B/ddfm=satterth;
+
+random block\*A;
+
+lsmeans a b a\*b/diff;
+
+Partial output from this would be:
+
+Differences of a Least Squares Means
+
+Standard
+
+a \_a Estimate Error DF t Value Pr \> \|t\|
+
+1 2 -0.3400 1.3150 8 -0.26 0.8025
+
+1 3 3.1500 1.3150 8 2.40 0.0435
+
+2 3 3.4900 1.3150 8 2.65 0.0291
+
+Differences of b Least Squares Means
+
+Standard
+
+b \_b Estimate Error DF t Value Pr \> \|t\|
+
+1 2 4.1467 0.5899 36 7.03 \<.0001
+
+1 3 1.1467 0.5899 36 1.94 0.0598
+
+1 4 0.2400 0.5899 36 0.41 0.6865
+
+2 3 -3.0000 0.5899 36 -5.09 \<.0001
+
+2 4 -3.9067 0.5899 36 -6.62 \<.0001
+
+3 4 -0.9067 0.5899 36 -1.54 0.1330
+
+Differences of a\*b Least Squares Means
+
+Standard
+
+a b \_a \_b Estimate Error DF t Value Pr \> \|t\|
+
+1 1 1 2 4.7600 1.0217 36 4.66 \<.0001
+
+1 1 1 3 1.0200 1.0217 36 1.00 0.3248
+
+1 1 1 4 -0.9000 1.0217 36 -0.88 0.3842
+
+1 1 2 1 -0.6600 1.5849 16.15 -0.42 0.6826
+
+1 1 2 2 3.4600 1.5849 16.15 2.18 0.0441
+
+1 1 2 3 0.6200 1.5849 16.15 0.39 0.7008
+
+1 1 2 4 0.1000 1.5849 16.15 0.06 0.9505
+
+1 1 3 1 2.9800 1.5849 16.15 1.88 0.0782
+
+1 1 3 2 6.5400 1.5849 16.15 4.13 0.0008
+
+1 1 3 3 4.1200 1.5849 16.15 2.60 0.0193
+
+1 1 3 4 3.8400 1.5849 16.15 2.42 0.0275
+
+. . .
+
+The degrees of freedom for the differences for Factor A and Factor B
+have not changed or the degrees of freedom for the first three A\*B
+effects. This is because their standard errors can be calculated from a
+single mean square. The rest have new degrees of freedom (16.1 versus
+36).

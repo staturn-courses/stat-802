@@ -1,0 +1,835 @@
+**Analysis of Covariance (ANCOVA)**
+
+The analysis of covariance is a technique that is occasionally useful
+for improving the precision. Suppose we have an experiment that has both
+a response variable *y* and another variable *x*, where *y* is linearly
+related to *x*, and *x* cannot be controlled by the experimenter, but
+can be observed along with *y*. We can adjust the observed response
+variable for the effect of the covariate (uncontrollable nuisance
+variable) using the analysis of covariance.
+
+ANOVA+Regression
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+where
+
+![](notes/qmd-conversion/media/media/image2.wmf)- jth observation taken
+under ith treatment level
+
+![](notes/qmd-conversion/media/media/image3.wmf)- measurement made on
+the covariate corresponding to
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+![](notes/qmd-conversion/media/media/image4.wmf)- mean of the
+![](notes/qmd-conversion/media/media/image3.wmf)values
+
+![](notes/qmd-conversion/media/media/image5.wmf) - intercept
+
+![](notes/qmd-conversion/media/media/image6.wmf) -treatment effect
+
+![](notes/qmd-conversion/media/media/image7.wmf) - coefficient
+indicating the dependency of
+![](notes/qmd-conversion/media/media/image2.wmf) on
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+![](notes/qmd-conversion/media/media/image8.wmf) - random error
+
+Assumptions:
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+and
+
+the true relationship between
+![](notes/qmd-conversion/media/media/image2.wmf)and
+![](notes/qmd-conversion/media/media/image3.wmf)is linear
+
+![](notes/qmd-conversion/media/media/image7.wmf) s the same for all
+treatment groups
+
+The treatments do not influence the covariate
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+**Uses of ANCOVA**
+
+-Account (adjust) for "pre-existing" condition
+
+\- initial weight
+
+\- soil mousture/fertility at planting
+
+\- baseline value (y at start of experiment)
+
+**What does ANCOVA Accomplish?**
+
+-Adjusts the treatment mean to a common X when the randomization falls
+short (ONLY when the treatment and X are independent!!!)
+
+-Reduces the magnitude of the error variance
+(![](notes/qmd-conversion/media/media/image10.wmf) ) -- like blocking
+
+# 
+
+# Means and Variances
+
+We're usually interested in testing for treatment effects and estimating
+adjusted treatment means and differences between adjusted treatment
+means. The adjusted treatment means are computed according to:
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+The standard error of any adjusted treatment mean is
+
+![](notes/qmd-conversion/media/media/image12.wmf)
+
+The standard error for the difference between any two adjusted treatment
+means is
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+**Example 1: Completely Randomized Design(CRD)**
+
+**4 treatments, 8 e.u. per treatment**
+
+## 
+
+## We begin by reading in the data
+
+**data** ancov;
+
+input trt \$ x y;
+
+datalines;
+
+C 385 1.91
+
+C 413 2.55
+
+.
+
+.
+
+.
+
+.3 337 1.4
+
+3 414 2.31
+
+3 368 2.08
+
+3 345 1.56
+
+3 372 1.77
+
+3 410 1.77
+
+;
+
+Once the data are read in we need to center the
+![](notes/qmd-conversion/media/media/image3.wmf) variables, before
+fitting the analysis of covariance model. We do this with the following
+
+**proc** **means** noprint;
+
+var x;
+
+output out=ancovc mean=xbar; **run**;
+
+**data** ancov2;
+
+if \_n\_=**1** then set ancovc;
+
+set ancov;
+
+drop \_type\_ \_freq\_;
+
+center=x-xbar; **run**;
+
+**proc** **print**;
+
+var trt y x xbar;
+
+**run**;
+
+Obs trt y x center
+
+1 C 1.91 385 6.8438
+
+2 C 2.55 413 34.8438
+
+3 C 2.03 435 56.8438
+
+4 C 1.88 403 24.8438
+
+5 C 2.33 432 53.8438
+
+6 C 2.11 439 60.8438
+
+7 C 2.54 407 28.8438
+
+8 C 1.86 399 20.8438
+
+9 1 1.55 330 -48.1563
+
+10 1 1.92 340 -38.1563
+
+11 1 2.31 353 -25.1563
+
+12 1 2.26 384 5.8438
+
+13 1 1.48 325 -53.1563
+
+14 1 2.54 374 -4.1563
+
+15 1 1.30 323 -55.1563
+
+16 1 2.21 345 -33.1563
+
+17 2 2.64 421 42.8438
+
+18 2 1.81 379 0.8438
+
+19 2 2.09 391 12.8438
+
+20 2 2.36 371 -7.1563
+
+21 2 1.62 355 -23.1563
+
+22 2 2.08 364 -14.1563
+
+23 2 2.44 389 10.8438
+
+24 2 1.69 373 -5.1563
+
+25 3 1.46 345 -33.1563
+
+26 3 1.26 380 1.8438
+
+27 3 1.40 337 -41.1563
+
+28 3 2.31 414 35.8438
+
+29 3 2.08 368 -10.1563
+
+30 3 1.56 345 -33.1563
+
+31 3 1.77 372 -6.1563
+
+32 3 1.77 410 31.8438
+
+## 
+
+## Run 1: ANOVA without Covariate
+
+![](notes/qmd-conversion/media/media/image14.wmf)
+
+**proc** **GLIMMIX**;
+
+class trt;
+
+model y=trt;
+
+lsmeans trt/diff;
+
+**run**;
+
+Fit Statistics
+
+Pearson Chi-Square / DF 0.14
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 3 28 2.32 0.0964
+
+trt Least Squares Means
+
+Standard
+
+trt Estimate Error DF t Value Pr \> \|t\|
+
+1 1.9463 0.1314 28 14.82 \<.0001
+
+2 2.0913 0.1314 28 15.92 \<.0001
+
+3 1.7013 0.1314 28 12.95 \<.0001
+
+C 2.1513 0.1314 28 16.38 \<.0001
+
+Differences of trt Least Squares Means
+
+Standard
+
+trt \_trt Estimate Error DF t Value Pr \> \|t\|
+
+1 2 -0.1450 0.1858 28 -0.78 0.4416
+
+1 3 0.2450 0.1858 28 1.32 0.1979
+
+1 C -0.2050 0.1858 28 -1.10 0.2792
+
+2 3 0.3900 0.1858 28 2.10 0.0449
+
+2 C -0.06000 0.1858 28 -0.32 0.7491
+
+3 C -0.4500 0.1858 28 -2.42 0.0221
+
+**Run 2: ANOVA with Covariate :**
+
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+**proc** glimmix;
+
+class trt;
+
+model y=trt center/ solution;
+
+**run**;
+
+Fit Statistics
+
+Pearson Chi-Square / DF 0.08
+
+Parameter Estimates
+
+Standard
+
+Effect trt Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 1.7799 0.1330 27 13.38 \<.0001
+
+trt 1 0.4906 0.2152 27 2.28 0.0307
+
+trt 2 0.2884 0.1653 27 1.75 0.0923
+
+trt 3 -0.00864 0.1765 27 -0.05 0.9613
+
+trt C 0 . . . .
+
+center 0.01032 0.002362 27 4.37 0.0002
+
+Scale 0.08384 0.02282 . . .
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 3 27 3.95 0.0186
+
+center 1 27 19.10 0.0002
+
+## We can see that with adding the covariate, the differences among the treatments are now significant. We can now look to see what effect the adjustment has on the treatment means. The unadjusted treatment means are presented in the following table, along with the mean covariate.
+
+  ----------- -------------------- ---------------
+  Treatment   Unadjusted Mean y    Mean Cov x
+
+  1           1.9462500            346.7500000
+
+  2           2.0912500            380.3750000
+
+  3           1.7012500            371.3750000
+
+  C           2.1512500            414.1250000
+  ----------- -------------------- ---------------
+
+## 
+
+## **We can calculate the adjusted treatment means using** 
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+So for Treatment 1, the adjusted treatment mean is
+
+![](notes/qmd-conversion/media/media/image16.wmf)
+
+Note how different this is from the unadjusted mean for Treatment 1. For
+Treatment C, the adjusted treatment mean is
+
+![](notes/qmd-conversion/media/media/image17.wmf)
+
+Now we'll look at the differences between the treatment 1 and C means.
+For the unadjusted means
+
+1.94625-2.15125=-0.205
+
+While for the adjusted means, the difference is
+
+2.2705-1.7800=0.4905
+
+Note that the differences are not only different in magnitude, but also
+in direction. Part of the difference between the unadjusted means was
+due to the difference of over 67 units in the average covariate in the
+two treatment groups. The adjusted means are estimates of the *y*
+variable at a common level of *x*. Therefore, the differences between
+the adjusted means reflects only the effect of the treatment on *y*. We
+can obtain these same adjusted means and differences between them in SAS
+by adding the following line to the above program:
+
+lsmeans trt/diff;
+
+Which produces the following output:
+
+Least Squares Means
+
+Standard
+
+Effect trt Estimate Error DF t Value Pr \> \|t\|
+
+trt 1 2.2705 0.1264 27 17.96 \<.0001
+
+trt 2 2.0683 0.1025 27 20.18 \<.0001
+
+trt 3 1.7713 0.1036 27 17.09 \<.0001
+
+trt C 1.7799 0.1330 27 13.38 \<.0001
+
+Differences of Least Squares Means
+
+Standard
+
+Effect trt \_trt Estimate Error DF t Value Pr \> \|t\|
+
+trt 1 2 0.2022 0.1651 27 1.22 0.2315
+
+trt 1 3 0.4992 0.1560 27 3.20 0.0035
+
+trt 1 C 0.4906 0.2152 27 2.28 0.0307
+
+trt 2 3 0.2971 0.1463 27 2.03 0.0523
+
+trt 2 C 0.2884 0.1653 27 1.75 0.0923
+
+trt 3 C -0.00864 0.1765 27 -0.05 0.9613
+
+Note, that except for rounding, that these results are the same as we
+calculated by hand.
+
+**Efficiency**
+
+Just as with blocking, we can test the effectiveness of adding a
+covariance to the model as a means of error control, by comparing the
+variances of a treatment mean with and without the covariance
+adjustment. The estimate of the experimental error variance from the
+model without the covariate is MSE(reduced)=0.1380. The estimate of the
+experimental error with the covariate is MSE(cov)= 0.08384. This value
+must be adjusted upward to allow for sampling error in the regression
+coefficient. The effective error mean square after adjustment for *x* is
+given by
+
+![](notes/qmd-conversion/media/media/image18.wmf)
+
+where
+
+![](notes/qmd-conversion/media/media/image19.wmf)
+
+For our example, the effective error mean square is
+
+![](notes/qmd-conversion/media/media/image20.wmf)
+
+So the efficiency is
+
+![](notes/qmd-conversion/media/media/image21.wmf)
+
+Without the covariance adjustment, 1.165 times as many subjects would be
+required to achieve the same precision on the estimated treatment means.
+Our study had eight subjects per treatment.
+
+8\*1.165=9.32 =\> 10
+
+subjects per treatment or 40 subjects would be required to achieve the
+same precision if we did not include the covariance adjustment.
+
+# Assumptions for a Valid Analysis of Covariance
+
+In the previous section we covered the assumptions for the analysis of
+covariance, given the following model
+
+![](notes/qmd-conversion/media/media/image22.wmf)
+
+This is also sometimes called the common slope model, because we assume
+that the slopes (![](notes/qmd-conversion/media/media/image7.wmf)) are
+the same for all treatments.
+
+Assumptions:
+
+![](notes/qmd-conversion/media/media/image23.wmf)
+
+3\) the true relationship between
+![](notes/qmd-conversion/media/media/image2.wmf)and
+![](notes/qmd-conversion/media/media/image3.wmf)is linear
+
+4\) ![](notes/qmd-conversion/media/media/image7.wmf) is the same for all
+treatment groups
+
+5\) The treatments do not influence the covariate
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+We'll now look into the validity of the assumptions, concentrating on
+the last two. If the validity of the last two assumptions are violated,
+then the model is the general or separate slopes analysis of covariance
+model,
+
+![](notes/qmd-conversion/media/media/image24.wmf)
+
+where the ![](notes/qmd-conversion/media/media/image25.wmf) indicate
+that there is a separate slope coefficient for each treatment group. In
+other words, the variability in the treatment means is partly due to the
+treatments and the analysis of covariance removes part of the treatment
+effect. Therefore, we need to be reasonably sure that the treatments do
+not affect the values of
+![](notes/qmd-conversion/media/media/image3.wmf). In our example, there
+may be a difference in the x values among the four treatments. Cochran
+and Cox (1957) suggest that an analysis of variance on the
+![](notes/qmd-conversion/media/media/image3.wmf) values might be helpful
+in determining the validity of the fifth assumption. For our example,
+this yields
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+Residual 536.58
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 3 28 11.58 \<.0001
+
+So we may have a problem with treatments affecting the covariate.
+However, if we are sure that the treatment and covariate are
+independent, then we can still go ahead and include the covariate in the
+model.
+
+We can use SAS to test the null hypothesis of equal slopes (the fourth
+assumption)
+
+H~o~: all β~I~ equal (β)
+
+If the relationship between *y* and *x* differs among the treatment
+groups, then differences between adjusted treatment means depend on the
+level of *x* chosen for the adjustment. If we reject the null
+hypothesis, this resembles an interaction between factors in the usual
+factorial design. We can think about the test for equal slopes as a test
+for a treatment by linear covariate interaction. So we have both the
+main effects of the treatment and the linear covariate and then the
+interaction term.
+
+**proc** **glimmix** data=ancov2;
+
+class trt;
+
+model y=trt center center\*trt/solution;
+
+Producing the following:
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 3 24 4.65 0.0106
+
+center 1 24 19.14 0.0002
+
+center\*trt 3 24 1.51 0.2361
+
+We fail to reject H~o~: and accept the original model with equal slopes.
+
+We'll look at another experiment. In this experiment, the shear strength
+of spot welds for three types of steel alloy were investigated. Six
+welds were made on each of the alloys and the force required to shear
+the weld was measured. The diameter of the weld was measured because it
+was believed that the strength of the weld was affected by its diameter.
+The following SAS program reads in the data:
+
+**data** shearstrength;
+
+input alloy y x @@;
+
+datalines;
+
+1 37.5 12.5 2 57.5 16.5 3 38.0 15.5
+
+1 40.5 14.0 2 69.5 17.5 3 44.5 16.0
+
+1 49.0 16.0 2 87.0 19.0 3 53.0 19.0
+
+1 51.0 15.0 2 92.0 19.5 3 55.0 18.0
+
+1 61.5 18.0 2 107.0 24.0 3 58.5 19.0
+
+1 63.0 19.5 2 119.5 22.5 3 60.0 20.5
+
+;
+
+The first thing we need to do is center the covariate data. We do this
+the same way as for the previous example:
+
+**proc** **means** noprint;
+
+var x;
+
+output out=shearout mean=xbar;
+
+**run**;
+
+**data** shear2;
+
+if \_n\_=**1** then set shearout;
+
+set shearstrength;
+
+drop \_type\_ \_freq\_;
+
+center=x-xbar;
+
+**run**;
+
+## 
+
+## The data in shear2 are 
+
+Obs xbar alloy y x center
+
+1 17.8889 1 37.5 12.5 -5.38889
+
+2 17.8889 2 57.5 16.5 -1.38889
+
+. . .
+
+16 17.8889 1 63.0 19.5 1.61111
+
+17 17.8889 2 119.5 22.5 4.61111
+
+18 17.8889 3 60.0 20.5 2.61111
+
+Our first step is to see if the regression coefficients differ for the
+three alloys. We use the following SAS code:
+
+**proc** **glimmix** data=shear2;
+
+class alloy;
+
+model y=alloy center alloy\*center;
+
+**run**;
+
+Which gives us the following output:
+
+> Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+alloy 2 12 17.05 0.0003
+
+center 1 12 58.02 \<.0001
+
+center\*alloy 2 12 3.38 0.0683
+
+It looks like there may be a difference among the regression
+coefficients. We should therefore use different
+![](notes/qmd-conversion/media/media/image7.wmf)values for each alloy.
+In order to do this, we need to re-center the data so that each
+![](notes/qmd-conversion/media/media/image3.wmf)is centered about its
+alloy mean (rather than the grand mean). The first step is to find the
+![](notes/qmd-conversion/media/media/image26.wmf) for the three alloys
+using the following SAS code
+
+**proc** **sort** data=shearstrength;
+
+by alloy;
+
+**proc** **means** data=shearstrength;
+
+by alloy;
+
+var x;
+
+**run**;
+
+From this we get the following output of the means
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- alloy=1
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 15.8333333 2.5819889 12.5000000 19.5000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- alloy=2
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 19.8333333 2.8925191 16.5000000 24.0000000
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-- alloy=3
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+
+N Mean Std Dev Minimum Maximum
+
+ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ
+
+6 18.0000000 1.9235384 15.5000000 20.5000000
+
+We use these means to center the
+![](notes/qmd-conversion/media/media/image3.wmf) using the following SAS
+code:
+
+**data** shear3;
+
+set shearstrength;
+
+if alloy=**1** then xbar=**15.833**;
+
+if alloy=**2** then xbar=**19.833**;
+
+if alloy=**3** then xbar=**18.000**;
+
+center=x-xbar;
+
+Producing the following output:
+
+Obs alloy y x xbar center
+
+1 1 37.5 12.5 15.833 -3.333
+
+2 1 40.5 14.0 15.833 -1.833
+
+3 1 49.0 16.0 15.833 0.167
+
+4 1 51.0 15.0 15.833 -0.833
+
+5 1 61.5 18.0 15.833 2.167
+
+6 1 63.0 19.5 15.833 3.667
+
+7 2 57.5 16.5 19.833 -3.333
+
+8 2 69.5 17.5 19.833 -2.333
+
+9 2 87.0 19.0 19.833 -0.833
+
+10 2 92.0 19.5 19.833 -0.333
+
+11 2 107.0 24.0 19.833 4.167
+
+12 2 119.5 22.5 19.833 2.667
+
+13 3 38.0 15.5 18.000 -2.500
+
+14 3 44.5 16.0 18.000 -2.000
+
+15 3 53.0 19.0 18.000 1.000
+
+16 3 55.0 18.0 18.000 0.000
+
+17 3 58.5 19.0 18.000 1.000
+
+18 3 60.0 20.5 18.000 2.500
+
+Now we need to fit a separate regression line for each alloy using the
+following:
+
+**proc** **glimmix** data=shear3;
+
+class alloy;
+
+model y=alloy center(alloy)/noint solution;
+
+**run**;
+
+Producing the following output:
+
+Fit Statistics
+
+Pearson Chi-Square / DF 38.16
+
+Parameter Estimates
+
+Standard
+
+Effect alloy Estimate Error DF t Value Pr \> \|t\|
+
+alloy 1 50.4154 2.5218 12 19.99 \<.0001
+
+alloy 2 88.7475 2.5218 12 35.19 \<.0001
+
+alloy 3 51.5000 2.5218 12 20.42 \<.0001
+
+center(alloy) 1 3.9200 1.0699 12 3.66 0.0032
+
+center(alloy) 2 7.3506 0.9551 12 7.70 \<.0001
+
+center(alloy) 3 4.1892 1.4362 12 2.92 0.0129
+
+Scale 38.1583 15.5780 . . .
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+alloy 3 12 685.05 \<.0001
+
+center(alloy) 3 12 27.06 \<.0001
+
+So the three regression lines that we get for the three different alloys
+are:
+
+![](notes/qmd-conversion/media/media/image27.wmf)
+
+We can use SAS to plot these with the following code.
+
+**data** graph;
+
+do trt=**1** to **3**;
+
+do x=**12.5** to **24** by **.5**;
+
+if trt=**1** then y=**50.4154**+**3.92**\*(x-**15.8333**);
+
+if trt=**2** then y=**88.7475**+**7.35**\*(x-**19.833**);
+
+if trt=**3** then y=**51.5**+**4.1892**\*(x-**18**);
+
+output;
+
+end;
+
+end;
+
+symbol i=j;
+
+**proc** **gplot**;
+
+plot y\*x=trt;
+
+![](notes/qmd-conversion/media/media/image28.png){width="5.634027777777778in"
+height="2.5805555555555557in"}
+
+So we can see how the slopes are different for the three different
+alloys.

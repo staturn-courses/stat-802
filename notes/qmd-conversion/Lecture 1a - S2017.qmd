@@ -1,0 +1,178 @@
+# Review of Stat 801: Treatment Effects Model
+
+**Pre/In Class Exercise:** Researchers wanted to investigate the
+differences in two different drugs used in intravenously (IV)
+administered solutions in their ability to reduce the incidence of
+inflammation of the vein. Eighteen (18) rabbits were used as test
+animals and were randomly assigned to three treatments (two drugs and a
+saline control). They inserted an IV needle in a vein of one ear of the
+rabbits using the assigned treatment. An increase in temperature of the
+treated ear was considered an indication of vein inflammation. After 4.5
+hours they measured the temperature in both ears and observed the
+difference in temperature for each rabbit.
+
++----------+-----------------------------------------------------------------------+
+| Drug     | Ear Temperature Difference (treated -- untreated)                     |
++==========+===========+===========+===========+===========+===========+===========+
+| X        | 0.3       | 0.0       | 0.6       | 0.0       | -0.3      | 0.2       |
++----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| Y        | 0.1       | 0.1       | 0.2       | 0.3       | 0.1       | 0.1       |
++----------+-----------+-----------+-----------+-----------+-----------+-----------+
+| Saline   | 2.2       | 1.6       | 0.8       | 1.8       | 1.4       | 0.4       |
++----------+-----------+-----------+-----------+-----------+-----------+-----------+
+
+1\) Write the linear statistical model for this experiment, explain each
+component and state the relevant assumptions needed for the analysis of
+the data.
+
+2\) Fill out the following analysis of variance for the data **using SAS
+(Don't calculate the SS by hand)***.* Include sources of variation,
+degrees of freedom, sums of squares, mean squares and F. We will go over
+what the E(MS) is and how to construct it in a bit.
+
+Following is the ANOVA table that we need to fill out:
+
+  -------------------------------------------------------------------------
+  Source   Df        SS             MS           E(MS)         F
+  -------- --------- -------------- ------------ ------------- ------------
+  Model    t-1=                                                
+
+  Error    t(n-1)=                                             
+
+  Total    tn-1=                                               
+  -------------------------------------------------------------------------
+
+We'll now review how the different sums of squares are calculated and
+what parameters the different mean squares estimate. As in 801, you will
+not be asked to calculate these by hand.
+
+***Sample Mean:***
+
+estimate of population mean,
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+Applying the Central Limit Theorem, the sample mean will be \~N(*μ~i~,*
+σ^2^/n)
+
+We need the sample means as well as the overall mean to calculate the
+sums of squares and mean squares.
+
+***Mean Squared Treatment (MSTrt):***
+
+Estimate of the amount of variation accounted for by treatment and is
+estimated by dividing the SSTrt by degrees of freedom for treatment
+(t-1). The SSTrt is calculated by summing the deviations of each sample
+treatment mean from the sample grand mean:
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+We've calculated the sample treatment means above. The sample grand mean
+is:
+
+![](notes/qmd-conversion/media/media/image4.wmf)
+
+![](notes/qmd-conversion/media/media/image5.wmf)
+
+So
+
+![](notes/qmd-conversion/media/media/image6.wmf)
+
+***Mean Squared Error (MSE):***
+
+estimate of experimental error variance, *σ^2^*
+
+![](notes/qmd-conversion/media/media/image7.wmf)
+
+sum of squares for error divided by degrees of freedom for error.
+
+For our experiment, the sum of squares is calculated as follows:
+
+![](notes/qmd-conversion/media/media/image8.wmf)
+
+So
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+***Expected Mean Squares:***
+
+The MSE is an unbiased estimate of the experimental error variance,
+*σ^2^.* Therefore, the expected value of MSE is *σ^2^.*
+
+The expected value of MST is
+![](notes/qmd-conversion/media/media/image10.wmf)
+
+where ![](notes/qmd-conversion/media/media/image11.wmf) is the variance
+among the treatment means.
+
+So our completed ANOVA table is:
+
+  -----------------------------------------------------------------------------------------------------------------
+  Source    Df                 SS         MS         EMS                                                 F
+  --------- ------------------ ---------- ---------- --------------------------------------------------- ----------
+  Model     t-1=2              6.003333   3.001667   ![](notes/qmd-conversion/media/media/image10.wmf)   16.67
+
+  Error     t(n-1)=3(6-1)=15   2.701667   0.180111   ![](notes/qmd-conversion/media/media/image12.wmf)   
+
+  Total     3\*6-1=17          8.705                                                                     
+  -----------------------------------------------------------------------------------------------------------------
+
+**Pre/In Class Exercise (continued):**
+
+3\) Write out both the null and alternative hypothesis (in symbols) of
+no difference among the three treatments.
+
+4)From the ANOVA above, what can you conclude based on the original
+research question.
+
+![](notes/qmd-conversion/media/media/image13.wmf)
+
+5\) Compute and interpret the LSD (least significant difference)
+statistics for α=0.05.
+
+![](notes/qmd-conversion/media/media/image14.wmf), where
+![](notes/qmd-conversion/media/media/image15.wmf)
+
+6\) Calculate and interpret 95% confidence intervals for
+
+a\) the mean difference in temperature for Treatment X
+
+b\) the difference between the mean differences in temperature for
+Treatments X and Y.
+
+We will need the standard error of the mean and the standard error of
+the difference between two means in order to construct the confidence
+intervals.
+
+Standard error of
+![](notes/qmd-conversion/media/media/image16.wmf)![](notes/qmd-conversion/media/media/image17.wmf)
+
+Standard error of
+![](notes/qmd-conversion/media/media/image18.wmf)![](notes/qmd-conversion/media/media/image19.wmf)
+
+The following equation is used to construct a 100(1-α)% confidence
+interval (CI) for a mean:
+
+![](notes/qmd-conversion/media/media/image20.wmf)
+
+For part b) we formally test H~0~: *μ~1~* = *μ~2\ ~*or estimating
+*μ~1~* - *μ~2\ ~*with confidence
+
+![](notes/qmd-conversion/media/media/image21.wmf)
+
+which follows a *t* distribution with t(n-1) df.
+
+To construct the confidence interval for the difference between two
+means, we use the following equation:
+
+![](notes/qmd-conversion/media/media/image22.wmf)
+
+7\) Determine the contrast to compare Treatments X and Y. Perform and
+interpret the test.
+
+The sum of squares for testing a contrast is
+
+![](notes/qmd-conversion/media/media/image23.wmf)
+
+8\) Give the estimate of the experimental error variance.

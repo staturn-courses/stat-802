@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-4b---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#more-than-two-levels-per-treatment-factor-in-a-two-way-factorial" id="toc-more-than-two-levels-per-treatment-factor-in-a-two-way-factorial" class="nav-link active" data-scroll-target="#more-than-two-levels-per-treatment-factor-in-a-two-way-factorial">More than two levels per treatment factor in a Two-way Factorial</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#in-our-previous-example-we-had-two-levels-for-each-of-our-two-factors.-now-we-are-going-to-consider-a-two-way-factorial-where-we-have-more-than-two-levels-for-each-factor.-this-example-is-from-sas-for-linear-models.-the-researchers-are-investigating-the-effect-of-three-seed-growth-promoting-methods-on-yield-when-applied-to-five-varieties-of-turf-grass.-there-were-6-replicates-of-each-treatment-combination.-there-are-3-x-5-or-15-treatment-combinations.-so-there-are-a-total-of-90-yields-measured.-following-is-the-program-for-reading-in-the-data.-note-that-the-yield-was-entered-without-the-decimal-point.-so-we-divided-each-of-the-observations-by-10.-also-note-that-we-are-using-columns-1-and-2-two-times.-first-to-separate-out-the-method-and-variety-and-then-to-create-a-combined-treatment-variable." id="toc-in-our-previous-example-we-had-two-levels-for-each-of-our-two-factors.-now-we-are-going-to-consider-a-two-way-factorial-where-we-have-more-than-two-levels-for-each-factor.-this-example-is-from-sas-for-linear-models.-the-researchers-are-investigating-the-effect-of-three-seed-growth-promoting-methods-on-yield-when-applied-to-five-varieties-of-turf-grass.-there-were-6-replicates-of-each-treatment-combination.-there-are-3-x-5-or-15-treatment-combinations.-so-there-are-a-total-of-90-yields-measured.-following-is-the-program-for-reading-in-the-data.-note-that-the-yield-was-entered-without-the-decimal-point.-so-we-divided-each-of-the-observations-by-10.-also-note-that-we-are-using-columns-1-and-2-two-times.-first-to-separate-out-the-method-and-variety-and-then-to-create-a-combined-treatment-variable." class="nav-link" data-scroll-target="#in-our-previous-example-we-had-two-levels-for-each-of-our-two-factors.-now-we-are-going-to-consider-a-two-way-factorial-where-we-have-more-than-two-levels-for-each-factor.-this-example-is-from-sas-for-linear-models.-the-researchers-are-investigating-the-effect-of-three-seed-growth-promoting-methods-on-yield-when-applied-to-five-varieties-of-turf-grass.-there-were-6-replicates-of-each-treatment-combination.-there-are-3-x-5-or-15-treatment-combinations.-so-there-are-a-total-of-90-yields-measured.-following-is-the-program-for-reading-in-the-data.-note-that-the-yield-was-entered-without-the-decimal-point.-so-we-divided-each-of-the-observations-by-10.-also-note-that-we-are-using-columns-1-and-2-two-times.-first-to-separate-out-the-method-and-variety-and-then-to-create-a-combined-treatment-variable.">In our previous example, we had two levels for each of our two factors. Now we are going to consider a two-way factorial where we have more than two levels for each factor. This example is from “SAS for Linear Models”. The researchers are investigating the effect of three seed growth-promoting methods on yield when applied to five varieties of turf grass. There were 6 replicates of each treatment combination. There are 3 x 5 or 15 treatment combinations. So there are a total of 90 yields measured. Following is the program for reading in the data. Note that the yield was entered without the decimal point. So we divided each of the observations by 10. Also note that we are using columns 1 and 2 two times. First, to separate out the method and variety and then to create a combined treatment variable.</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"></a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"></a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"></a></li>
+  <li><a href="#verifying-what-we-saw-from-the-plot-the-interaction-term-is-significant-p0.0241.-therefore-we-must-examine-the-simple-effects-and-not-the-main-effects.-well-use-the-same-types-of-statements-that-we-used-in-our-rat-example." id="toc-verifying-what-we-saw-from-the-plot-the-interaction-term-is-significant-p0.0241.-therefore-we-must-examine-the-simple-effects-and-not-the-main-effects.-well-use-the-same-types-of-statements-that-we-used-in-our-rat-example." class="nav-link" data-scroll-target="#verifying-what-we-saw-from-the-plot-the-interaction-term-is-significant-p0.0241.-therefore-we-must-examine-the-simple-effects-and-not-the-main-effects.-well-use-the-same-types-of-statements-that-we-used-in-our-rat-example.">Verifying what we saw from the plot, the interaction term is significant (p=0.0241). Therefore, we must examine the simple effects and not the main effects. We’ll use the same types of statements that we used in our rat example.</a></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4"></a></li>
+  <li><a href="#planned-comparisons" id="toc-planned-comparisons" class="nav-link" data-scroll-target="#planned-comparisons">Planned comparisons</a>
+  <ul class="collapse">
+  <li><a href="#with-the-quantitative-trait-models-we-have-been-specifying-htype1-in-order-to-use-type-i-hypotheses-instead-of-the-default-type-iii-hypotheses.-well-now-go-into-more-detail-about-the-differences-between-these." id="toc-with-the-quantitative-trait-models-we-have-been-specifying-htype1-in-order-to-use-type-i-hypotheses-instead-of-the-default-type-iii-hypotheses.-well-now-go-into-more-detail-about-the-differences-between-these." class="nav-link" data-scroll-target="#with-the-quantitative-trait-models-we-have-been-specifying-htype1-in-order-to-use-type-i-hypotheses-instead-of-the-default-type-iii-hypotheses.-well-now-go-into-more-detail-about-the-differences-between-these.">With the quantitative trait models, we have been specifying “htype=1” in order to use Type I Hypotheses instead of the default Type III Hypotheses. We’ll now go into more detail about the differences between these.</a></li>
+  </ul></li>
+  <li><a href="#type-iii-hypotheses" id="toc-type-iii-hypotheses" class="nav-link" data-scroll-target="#type-iii-hypotheses">Type III Hypotheses</a></li>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5"></a></li>
+  <li><a href="#type-i-hypotheses" id="toc-type-i-hypotheses" class="nav-link" data-scroll-target="#type-i-hypotheses">Type I Hypotheses</a></li>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6"></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="more-than-two-levels-per-treatment-factor-in-a-two-way-factorial" class="level1">
+<h1>More than two levels per treatment factor in a Two-way Factorial</h1>
+</section>
+<section id="section" class="level1">
+<h1></h1>
+</section>
+<section id="in-our-previous-example-we-had-two-levels-for-each-of-our-two-factors.-now-we-are-going-to-consider-a-two-way-factorial-where-we-have-more-than-two-levels-for-each-factor.-this-example-is-from-sas-for-linear-models.-the-researchers-are-investigating-the-effect-of-three-seed-growth-promoting-methods-on-yield-when-applied-to-five-varieties-of-turf-grass.-there-were-6-replicates-of-each-treatment-combination.-there-are-3-x-5-or-15-treatment-combinations.-so-there-are-a-total-of-90-yields-measured.-following-is-the-program-for-reading-in-the-data.-note-that-the-yield-was-entered-without-the-decimal-point.-so-we-divided-each-of-the-observations-by-10.-also-note-that-we-are-using-columns-1-and-2-two-times.-first-to-separate-out-the-method-and-variety-and-then-to-create-a-combined-treatment-variable." class="level1">
+<h1>In our previous example, we had two levels for each of our two factors. Now we are going to consider a two-way factorial where we have more than two levels for each factor. This example is from “SAS for Linear Models”. The researchers are investigating the effect of three seed growth-promoting methods on yield when applied to five varieties of turf grass. There were 6 replicates of each treatment combination. There are 3 x 5 or 15 treatment combinations. So there are a total of 90 yields measured. Following is the program for reading in the data. Note that the yield was entered without the decimal point. So we divided each of the observations by 10. Also note that we are using columns 1 and 2 two times. First, to separate out the method and variety and then to create a combined treatment variable.</h1>
+<p><strong>data</strong> grasses;</p>
+<p>input method $ <strong>1</strong> variety <strong>2</strong> y1-y6 trt $ <strong>1</strong>-<strong>2</strong>;</p>
+<p>y1=y1/<strong>10</strong>; y2=y2/<strong>10</strong>; y3=y3/<strong>10</strong>; y4=y4/<strong>10</strong>; y5=y5/<strong>10</strong>; y6=y6/<strong>10</strong>;</p>
+<p>cards;</p>
+<p>a1 221 241 191 221 251 181</p>
+<p>a2 271 151 206 286 151 246</p>
+<p>a3 223 258 228 283 213 183</p>
+<p>. . .</p>
+<p>c2 200 220 255 165 180 175</p>
+<p>c3 164 144 214 199 104 214</p>
+<p>c4 245 160 110 75 145 155</p>
+<p>c5 118 143 213 63 78 138</p>
+<p>;</p>
+<p><strong>proc</strong> <strong>print</strong> data=grasses (obs=<strong>5</strong>);</p>
+</section>
+<section id="section-1" class="level1">
+<h1></h1>
+<p>Obs method variety y1 y2 y3 y4 y5 y6 trt</p>
+<p>1 a 1 22.1 24.1 19.1 22.1 25.1 18.1 a1</p>
+<p>2 a 2 27.1 15.1 20.6 28.6 15.1 24.6 a2</p>
+<p>3 a 3 22.3 25.8 22.8 28.3 21.3 18.3 a3</p>
+<p>4 a 4 19.8 28.3 26.8 27.3 26.8 26.8 a4</p>
+<p>5 a 5 20.0 17.0 24.0 22.5 28.0 22.5 a5</p>
+<p>The data are not in a format that we can run the analysis. We need to have one record for each response.</p>
+<p><strong>data</strong> factorial; set grasses; drop y1-y6;</p>
+<p>yield=y1; output;</p>
+<p>yield=y2; output;</p>
+<p>yield=y3; output;</p>
+<p>yield=y4; output;</p>
+<p>yield=y5; output;</p>
+<p>yield=y6; output;</p>
+<p><strong>proc</strong> <strong>print</strong> data=factorial (obs=<strong>12</strong>);</p>
+</section>
+<section id="section-2" class="level1">
+<h1></h1>
+<p>Obs method variety trt yield</p>
+<p>1 a 1 a1 22.1</p>
+<p>2 a 1 a1 24.1</p>
+<p>3 a 1 a1 19.1</p>
+<p>4 a 1 a1 22.1</p>
+<p>5 a 1 a1 25.1</p>
+<p>6 a 1 a1 18.1</p>
+<p>7 a 2 a2 27.1</p>
+<p>8 a 2 a2 15.1</p>
+<p>9 a 2 a2 20.6</p>
+<p>10 a 2 a2 28.6</p>
+<p>11 a 2 a2 15.1</p>
+<p>12 a 2 a2 24.6</p>
+<p>So the model would be</p>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>where <img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"> is the overall intercept</p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"> is the effect of Method <em>i</em> on yield</p>
+<p><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"> is the effect of Variety <em>j</em> on yield</p>
+<p><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"> is the effect of using Method <em>i</em> with Variety <em>j</em> on yield.</p>
+<p><strong>In Class Exercise:</strong> Fill in the ANOVA table:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 20%">
+<col style="width: 25%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Source</strong></td>
+<td style="text-align: center;"><strong>df</strong></td>
+<td style="text-align: center;"><strong>MS</strong></td>
+<td style="text-align: center;"><strong>EMS</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+</tbody>
+</table>
+<p>We’ll first look at the mean responses visually to see the presence or absence of an interaction with the following SAS program. Note that rather than using proc means to find the means and then using gplot to plot them, we are going to use GLIMMIX to construct the interaction plot.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=factorial;</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>lsmeans method*variety/plots=meanplot(sliceby=method join);</p>
+<p><img src="notes/qmd-conversion/media/media/image6.png" style="width:4.46667in;height:3.35in"></p>
+<p>If the lines are approximately parallel, then there is a lack of interaction. If the lines are not parallel, then there is an interaction between the two factors. It appears that the lines are not parallel. We can see that the magnitude of the differences in yield among the three methods are not the same for the 5 different varieties. However, we don’t have information about the underlying variation. We can look at the output from our GLIMMIX program to see if the interaction we are seeing is really there.</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>method 2 75 24.25 &lt;.0001</p>
+<p>variety 4 75 0.14 0.9648</p>
+<p>method*variety 8 75 2.38 0.0241</p>
+</section>
+<section id="section-3" class="level1">
+<h1></h1>
+</section>
+<section id="verifying-what-we-saw-from-the-plot-the-interaction-term-is-significant-p0.0241.-therefore-we-must-examine-the-simple-effects-and-not-the-main-effects.-well-use-the-same-types-of-statements-that-we-used-in-our-rat-example." class="level1">
+<h1>Verifying what we saw from the plot, the interaction term is significant (p=0.0241). Therefore, we must examine the simple effects and not the main effects. We’ll use the same types of statements that we used in our rat example.</h1>
+<p><strong>proc</strong> <strong>glimmix</strong> data=factorial;</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>lsmeans method*variety/slice=variety slice=method slicediff=(variety method);</p>
+<p>This produces a large amount of output. I am going to put only the results for the “slice=variety” and “slicediff=variety”. The first set of results is from the slice statement, which gives us information about the magnitude of the method effect among the varieties. Note that the difference in the yields among the methods are significant for each variety. However, there is no additional information given. The second from the slicediff statement, which gives the pairwise comparisons of the methods within each variety.</p>
+<p>Tests of Effect Slices for method*variety</p>
+<p>Sliced By variety</p>
+<p>Num Den</p>
+<p>variety DF DF F Value Pr &gt; F</p>
+<p>1 2 75 3.41 0.0383</p>
+<p>2 2 75 3.53 0.0341</p>
+<p>3 2 75 4.90 0.0100</p>
+<p>4 2 75 14.31 &lt;.0001</p>
+<p>5 2 75 7.63 0.0010</p>
+<p>Simple Effect Comparisons of method*variety Least Squares Means By variety</p>
+<p>Simple</p>
+<p>Effect Standard</p>
+<p>Level method _method Estimate Error DF t Value Pr &gt; |t|</p>
+<p>variety 1 a b 6.6833 2.5593 75 2.61 0.0109</p>
+<p>variety 1 a c 3.3500 2.5593 75 1.31 0.1945</p>
+<p><strong>variety 1 b c -3.3333 2.5593 75 -1.30 0.1968</strong></p>
+<p>variety 2 a b 6.6167 2.5593 75 2.59 0.0117</p>
+<p>variety 2 a c 1.9333 2.5593 75 0.76 0.4524</p>
+<p><strong>variety 2 b c -4.6833 2.5593 75 -1.83 0.0712</strong></p>
+<p>variety 3 a b 7.6833 2.5593 75 3.00 0.0036</p>
+<p>variety 3 a c 5.8167 2.5593 75 2.27 0.0259</p>
+<p><strong>variety 3 b c -1.8667 2.5593 75 -0.73 0.4681</strong></p>
+<p>variety 4 a b 12.4667 2.5593 75 4.87 &lt;.0001</p>
+<p>variety 4 a c 11.1333 2.5593 75 4.35 &lt;.0001</p>
+<p><strong>variety 4 b c -1.3333 2.5593 75 -0.52 0.6039</strong></p>
+<p>variety 5 a b 3.1167 2.5593 75 1.22 0.2271</p>
+<p>variety 5 a c 9.7833 2.5593 75 3.82 0.0003</p>
+<p><strong>variety 5 b c 6.6667 2.5593 75 2.60 0.0111</strong></p>
+<p>Looking at the output from the slicediff statement, we see the estimate of the differences between each pair of methods within each of the varieties. Note that Methods B and C are not significantly different from each other, except for within Variety 5. The p-values (Pr &gt; |t|) are the test statistics for the LSD mean comparison test. Because we are doing so many comparisons (210 in all), we can try to adjust for multiplicity of the test by adding an adjustment, such as Tukey. The following adds the adjustment as well as produces the confidence interval for each of the estimates.</p>
+<p>lsmeans method*variety/slicediff=(variety method) cl adjust=tukey;</p>
+<p>Simple Effect Comparisons of method*variety Least Squares Means By variety</p>
+<p>Adjustment for Multiple Comparisons: Holm-Tukey</p>
+<p>Simple</p>
+<p>Effect Adj Adj</p>
+<p>Level method _method Lower Upper Lower Upper</p>
+<p>variety 1 a b 1.5849 11.7817 0.5637 12.8029</p>
+<p>variety 1 a c -1.7484 8.4484 -2.7696 9.4696</p>
+<p>variety 1 b c -8.4317 1.7651 -9.4529 2.7863</p>
+<p>variety 2 a b 1.5183 11.7151 0.4971 12.7363</p>
+<p>variety 2 a c -3.1651 7.0317 -4.1863 8.0529</p>
+<p>variety 2 b c -9.7817 0.4151 -10.8029 1.4363</p>
+<p>variety 3 a b 2.5849 12.7817 1.5637 13.8029</p>
+<p>variety 3 a c 0.7183 10.9151 -0.3029 11.9363</p>
+<p>variety 3 b c -6.9651 3.2317 -7.9863 4.2529</p>
+<p>variety 4 a b 7.3683 17.5651 6.3471 18.5863</p>
+<p>variety 4 a c 6.0349 16.2317 5.0137 17.2529</p>
+<p>variety 4 b c -6.4317 3.7651 -7.4529 4.7863</p>
+<p>variety 5 a b -1.9817 8.2151 -3.0029 9.2363</p>
+<p>variety 5 a c 4.6849 14.8817 3.6637 15.9029</p>
+<p>variety 5 b c 1.5683 11.7651 0.5471 12.7863</p>
+<p>Even with the Tukey adjustment, we need to remember that the total number of comparisons that we are doing far exceeds the degrees of freedom for treatment, so the experiment-wise error rate is going to be very high. A better way to try and keep the experiment-wise error rate reasonable is to only look at a small set of comparisons that you plan for prior to running the experiment. CONTRAST and ESTIMATE statements can be used to make these pre-planned comparisons, as well as LSMESTIMATE statements.</p>
+</section>
+<section id="section-4" class="level1">
+<h1></h1>
+</section>
+<section id="planned-comparisons" class="level1">
+<h1>Planned comparisons</h1>
+<p>In our example, we were not specific about what the researcher wanted to find out other than investigating the effect of method on yield on different varieties. Usually, a researcher has more information about the factors he is looking at and may have more specific questions based on the knowledge gained from previous research. For example, what if Method A is actually a new method and the researcher wants to compare the results to two standard methods, B and C. This leads to some specific hypotheses that he may want to test.</p>
+<ul>
+<li><p>Compare A versus the average of B and C</p>
+<ul>
+<li><p>As main effect</p>
+<ul>
+<li>Averaged across all varieties</li>
+</ul></li>
+<li><p>As a simple effect</p>
+<ul>
+<li>Compare A vs B,C separately for each variety</li>
+</ul></li>
+<li><p>A compromise</p>
+<ul>
+<li>Compare A vs B,C averaged across each variety separately</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Remember that not all of these will be an appropriate comparison. It depends on whether or not the interaction is significant. If there is a significant interaction effect, then either the simple effect or the compromise can be investigated. If the comparisons are different from one variety to the next, then you would want to look at the simple effects. The compromise would be used if there are subsets of varieties where the method does not interact with the varieties. The hypothesis for the main effect can only be looked at if there is not a significant interaction.</p>
+<p>Now we’ll see how we can use ESTIMATE, CONTRAST and LSMESTIMATE statements to determine which of the comparisons above are appropriate. As we saw before, the ESTIMATE statement is constructed based on the estimates of the effects in the model. The LSMESTIMATE statement is constructed based on the treatment LSMEANS.</p>
+<p>Dr.&nbsp;Stroup has proposed the following three-step procedure to construct the CONTRAST and ESTIMATE statements.</p>
+<ol type="1">
+<li><p>Write the linear combination you wish to test or estimate in terms of the means</p></li>
+<li><p>Convert means into model parameters</p></li>
+<li><p>Gather like terms</p></li>
+</ol>
+<p>This will give you the coefficients for the model parameters that you can then use in your statements.</p>
+<p>Before determining the linear coefficients, we need to know what order SAS has the LSMEANS. This will tell us what order we need to put the coefficients in in our LSMESTIMATE and CONTRAST statements. The order is determined by the order the factors appear in the class statement (NOT the model statement) and arranged in alphanumeric order within the factor.</p>
+<p>For example, both model statements put the factors and levels in the same order</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>model yield=variety|method;</p>
+<p><strong>In class exercise:</strong></p>
+<p>We have three methods with five varieties, so the order of the coefficients would be:</p>
+<p>However, if we have the following:</p>
+<p>class variety method;</p>
+<p>model yield=method|variety;</p>
+<p>model yield=variety|method;</p>
+<p><strong>In class exercise:</strong></p>
+<p>We have five varieties with three methods, so the order of the coefficients would be:</p>
+<p>If we want to find the coefficients that we need to look at our hypothesis of comparing A vs the average of B and C in the first variety, we do the first step:</p>
+<p><img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid"></p>
+<p>If we are using the program with model before variety in the class statement, our coefficients would be</p>
+<p>A1 A2 A3 A4 A5 B1 B2 B3 B4 B5 C1 C2 C3 C4 C5</p>
+<p>1 0 0 0 0 -.5 0 0 0 0 -.5 0 0 0 0</p>
+<p>We can now add the following LSMESTIMATE statement to our program. Note that I have added an equivalent LSMESTIMATE statement where we use the divisor statement.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=factorial;</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>lsmestimate method*variety 'A vs B,C in V1 1'</p>
+<p><strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>;</p>
+<p>lsmestimate method*variety 'A vs B,C in V1 2'</p>
+<p><strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>/divisor=<strong>2</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>The following statement can be written for looking at Method A vs Average of B and C for varieties 2, 3, and 4. As we noted earlier, there was a significant difference between Methods B and C within Variety 5, so it would not make sense to do the comparison.</p>
+<p>lsmestimate method*variety</p>
+<p>'A vs B,C in V1' <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V2' <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V3' <strong>0</strong> <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V4'<strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> /divisor=<strong>2</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>Least Squares Means Estimates</p>
+<p>Standard</p>
+<p>Effect Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>method*variety A vs B,C in V1 1 5.0167 2.2164 75 2.26 0.0265</p>
+<p>Least Squares Means Estimates</p>
+<p>Standard</p>
+<p>Effect Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>method*variety A vs B,C in V1 2 5.0167 2.2164 75 2.26 0.0265</p>
+<p>Least Squares Means Estimates</p>
+<p>Standard</p>
+<p>Effect Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>method*variety A vs B,C in V1 5.0167 2.2164 75 2.26 0.0265</p>
+<p>method*variety A vs B,C in V2 4.2750 2.2164 75 1.93 0.0575</p>
+<p>method*variety A vs B,C in V3 6.7500 2.2164 75 3.05 0.0032</p>
+<p>method*variety A vs B,C in V4 11.8000 2.2164 75 5.32 &lt;.0001</p>
+<p>We see that the estimates differ for the different varieties, indicating a possible interaction between our comparison and variety. We can investigate this further by comparing the simple effects. In other words, do our comparisons differ between the varieties and we want to use the ESTIMATE statement to do this. To figure out the coefficients that we need for the ESTIMATE statement, we need to remember the difference between what the LSMESTIMATE statement uses compared to the ESTIMATE statement. The LSMESTIMATE statement uses the LSMEANS (or cell means) that are calculated from the parameter estimates. In our previous 2x2 example, we had both LSMEAN statements and ESTIMATE statements that calculated the LSMEANS based on the model. We’ll go through the three steps that Dr.&nbsp;Stroup defined to help us figure out what coefficients we need to go from the LSMESTIMATE to ESTIMATE</p>
+<ol type="1">
+<li>We first state the comparison in terms of the cell means model. So if we are looking at the comparison of A vs the average of B and C we have</li>
+</ol>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid"></p>
+</blockquote>
+<ol start="2" type="1">
+<li>Now we need to expand our cell means into the model effects. If our original model is</li>
+</ol>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>Then our comparison would be</p>
+<p><img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></p>
+</blockquote>
+<ol start="3" type="1">
+<li>Now we gather the terms</li>
+</ol>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image10.wmf" class="img-fluid"></p>
+</blockquote>
+<p>We see that the intercept drops from the model as well as the variety 1 effect. So our estimate statement will only involve the method and method*variety estimates.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=factorial;</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>estimate 'A vs B,C in V1'</p>
+<p>method <strong>2</strong> -<strong>1</strong> -<strong>1</strong> method*variety <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>/divisor=<strong>2</strong>;</p>
+<p>contrast 'A vs B,C in V1'</p>
+<p>method <strong>1</strong> -<strong>.5</strong> -<strong>.5</strong> method*variety <strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>;</p>
+<p>producing:</p>
+<p>Estimates</p>
+<p>Standard</p>
+<p>Label Estimate Error DF t Value Pr &gt; |t|</p>
+<p>A vs B,C in V1 5.0167 2.2164 75 2.26 0.0265</p>
+<p>Contrasts</p>
+<p>Num Den</p>
+<p>Label DF DF F Value Pr &gt; F</p>
+<p>A vs B,C in V1 1 75 5.12 0.0265</p>
+<p>Just like we saw with the LSMESTIMATE statement, we can look at all four comparisons at once with the estimate statement.</p>
+<p><strong>proc</strong> <strong>glimmix</strong> data=factorial;</p>
+<p>class method variety;</p>
+<p>model yield=method|variety;</p>
+<p>estimate 'A vs B,C in V1'</p>
+<p>method <strong>2</strong> -<strong>1</strong> -<strong>1</strong> method*variety <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V2'</p>
+<p>method <strong>2</strong> -<strong>1</strong> -<strong>1</strong> method*variety <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V3'</p>
+<p>method <strong>2</strong> -<strong>1</strong> -<strong>1</strong> method*variety <strong>0</strong> <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong>,</p>
+<p>'A vs B,C in V4'</p>
+<p>method <strong>2</strong> -<strong>1</strong> -<strong>1</strong> method*variety <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>2</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong>/divisor=<strong>2</strong>;</p>
+<p>As expected, these give us the same results that we had with our LSMESTIMATE statements.</p>
+<p>Now that we know how to use the estimate statements in order to estimate each of the A vs B,C comparisons, we can now build contrasts to see if there is a significant interaction between the comparison and variety.</p>
+<p><strong>In Class Exercise:</strong> Write the null and alternative hypothesis for no interaction between the A vs B,C comparison and variety:</p>
+<p>This is a four degree of freedom test, because we are testing four equalities simultaneously. We can divide this into four comparisons by having each equal to the last. Dividing it up this way allows us to determine what we need for our contrast statement:</p>
+<p><img src="notes/qmd-conversion/media/media/image11.wmf" class="img-fluid"></p>
+<p>We’ll use the same terms that we gathered from the three-step process. We’ll look at V1 vs V5:</p>
+<p><img src="notes/qmd-conversion/media/media/image12.wmf" class="img-fluid"></p>
+<p>So the main effects all cancel out and the only term that we need to include in our contrast statement is the method by treatment. If METHOD appears before VARIETY in the class statement, the order of the coefficients will be</p>
+<p>A1 A2 A3 A4 A5 B1 B2 B3 B4 B5 C1 C2 C3 C4 C5</p>
+<p>1 0 0 0 -1 -.5 0 0 0 .5 -.5 0 0 0 .5</p>
+<p>Our four degree of freedom contrast statement looks like</p>
+<p>contrast 'A vs B,C by Variety interaction'</p>
+<p>method*variety <strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>.5</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>.5</strong>,</p>
+<p>method*variety <strong>0</strong> <strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>.5</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>.5</strong>,</p>
+<p>method*variety <strong>0</strong> <strong>0</strong> <strong>1</strong> <strong>0</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>.5</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>0</strong> <strong>.5</strong>,</p>
+<p>method*variety <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>.5</strong> <strong>0</strong> <strong>0</strong> <strong>0</strong> -<strong>.5</strong> <strong>.5</strong>;</p>
+<p>Type III Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>method 2 75 24.25 &lt;.0001</p>
+<p>variety 4 75 0.14 0.9648</p>
+<p>method*variety 8 75 2.38 0.0241</p>
+<p>Contrasts</p>
+<p>Num Den</p>
+<p>Label DF DF F Value Pr &gt; F</p>
+<p>A vs B,C by Variety interaction 4 75 1.76 0.1450</p>
+<p>The probability that we see is 0.1450. In other words, our alpha level would be that in order to reject the null hypothesis. Usually, we use an alpha=0.05 and would not consider this significant. However, we did have a significant method*variety interaction term, where there were eight degrees of freedom for the overall test, compared to four for this one. Remember that the overall method*variety interaction means that the difference between two methods is different depending on the variety. In other words, there may be one variety where the differences among the methods are different from the others. So when we do the four degree of freedom contrast, which concentrates the interaction into A the average of B,C, the other three degrees of freedom may mask a significant interaction. Therefore, we may want to use a more liberal alpha level (.2 or .25) for these contrasts in order to decrease the probability of making a Type II error (failing to reject the null hypothesis when the alternative is true). Declaring that there is a significant interaction when there really isn’t is a less serious mistake than declaring that there is not when there is.</p>
+<p><strong>Response Curves and Quantitative Factors</strong> - <strong>Quantitative independent variables</strong></p>
+<p>Up to now we have examined factorial experiments with qualitative treatment factors (source of protein, type of protein, etc.). Quantitative treatment factors are also used in factorial experiments and it is useful to fit a response curve to the levels of the quantitative factor so that the researcher has an equation that relates the response to the factor. We saw how to do this in the one-factor design with the percent cotton example. The same principles can be applied to factorial designs where at least one of the factors is quantitative.</p>
+<p>When the independent variable is quantitative, the effect on the mean tends to be smooth. There are a variety of smooth functions available to model the response. Polynomials are a common choice. For a one factor design</p>
+<p><img src="notes/qmd-conversion/media/media/image13.wmf" class="img-fluid"></p>
+<p>Where <img src="notes/qmd-conversion/media/media/image14.wmf" class="img-fluid">is the intercept</p>
+<p><img src="notes/qmd-conversion/media/media/image15.wmf" class="img-fluid"> is the slope at <img src="notes/qmd-conversion/media/media/image16.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image17.wmf" class="img-fluid"> is the numerical value of the independent variable</p>
+<p>Any variability in the mean that is not accounted for by the polynomial is called lack of fit.</p>
+<p>Polynomials are used for the following reasons:</p>
+<ul>
+<li><p>They are simple</p></li>
+<li><p>They area a linear function in the model parameters</p></li>
+<li><p>Testing is accomplished using direct regression and Type 1 SS’s</p></li>
+<li><p>They are flexible</p></li>
+</ul>
+<p>There are some limitations in using a polynomial functions</p>
+<ul>
+<li><p>They are poor at cyclic patterns</p></li>
+<li><p>They are poor at asymptotic relationships</p></li>
+<li><p>They are very poor at extrapolation beyond the range of the data</p></li>
+</ul>
+<p>There are many other choices of functions (Trigonometric, Asymptotic Regression, etc.), which we will not cover in this course.</p>
+<p>The first example we will look at of a factorial with at least one quantitative factor will be an A x B factorial where A is qualitative with two levels and B is quantitative with three levels. The three levels mean we could have a linear and a quadratic effect. There are then two interaction effects that may influence the response:</p>
+<ul>
+<li><p>Linear effect of B x A</p></li>
+<li><p>Quadratic effect of B x A</p></li>
+</ul>
+<p>As usual, we begin by testing the interaction effects. If they are negligible, we can then fit a common regression equation to the data. The model for determining the order of the polynomial for factor B as well as estimating the coefficients is</p>
+<p><img src="notes/qmd-conversion/media/media/image18.wmf" class="img-fluid"></p>
+<p>Where <img src="notes/qmd-conversion/media/media/image19.wmf" class="img-fluid">is the intercept for the <em>i<sup>th</sup></em> level of factor A</p>
+<p><img src="notes/qmd-conversion/media/media/image20.wmf" class="img-fluid"> is the linear regression coefficient for factor B at the <em>i<sup>th</sup></em> level of factor A</p>
+<p><img src="notes/qmd-conversion/media/media/image21.wmf" class="img-fluid"> is the quadratic regression coefficient for factor B at the <em>i<sup>th</sup></em> level of factor A</p>
+<p><img src="notes/qmd-conversion/media/media/image22.wmf" class="img-fluid">is the quantitative level at the <em>j<sup>th</sup></em> level of factor B</p>
+<p><img src="notes/qmd-conversion/media/media/image19.wmf" class="img-fluid"> can also be written as <img src="notes/qmd-conversion/media/media/image23.wmf" class="img-fluid"></p>
+<p><strong>Battery example</strong></p>
+<p>An engineer is designing a battery to use in a device that will be subjected to very extreme temperature variability. He has a choice of three possible plate materials. He knows that temperature will probably impact the effective battery life, so he wants to test the three plate materials at three temperature levels: 15<sup>o</sup> F, 70<sup>o</sup> F, and 125<sup>o</sup> F. He chose these temperatures because they are representative with the product end-use environment. Four batteries are tested at each combination of plate material and temperature. The 36 tests are run in random order. The engineer wants to answer the following:</p>
+<ol type="1">
+<li><p>What effects do material and temperature have on battery life?</p></li>
+<li><p>Is there a choice of material that would give uniformly long life regardless of temperature?</p></li>
+</ol>
+<p>This second question is important, because the engineer would like to be able to make batteries out of one material where the batteries are robust to the temperature variation in the field. Because there are three levels of temperature, we can compute a linear and quadratic temperature effect to determine how temperature affects the battery life. We can also examine the interaction between:</p>
+<ul>
+<li><p>Material type and the linear effect of temperature</p></li>
+<li><p>Material type and the quadratic effect of temperature.</p></li>
+</ul>
+<p>So the linear model would be:</p>
+<p><img src="notes/qmd-conversion/media/media/image18.wmf" class="img-fluid"></p>
+<p>Where</p>
+<p><em>y<sub>ijk</sub></em> is the effective battery life of the <em>k</em>th battery made from the <em>i</em>th material and tested at the <em>j</em>th temperature</p>
+<p><img src="notes/qmd-conversion/media/media/image19.wmf" class="img-fluid">is the intercept for the <em>i<sup>th</sup></em> level of material</p>
+<p><img src="notes/qmd-conversion/media/media/image20.wmf" class="img-fluid"> is the linear regression coefficient for temperature at the <em>i<sup>th</sup></em> level of material</p>
+<p><img src="notes/qmd-conversion/media/media/image21.wmf" class="img-fluid"> is the quadratic regression coefficient for temperature at the <em>i<sup>th</sup></em> level of material</p>
+<p><img src="notes/qmd-conversion/media/media/image22.wmf" class="img-fluid">is the temperature at the <em>j<sup>th</sup></em> level of temperature</p>
+<p>The following SAS program accomplishes the analysis with the above model:</p>
+<p><strong>data</strong> battery;</p>
+<p>do material=<strong>1</strong> to <strong>3</strong>;</p>
+<p>do temp=<strong>15</strong>, <strong>70</strong>, <strong>125</strong>;</p>
+<p>do i=<strong>1</strong> to <strong>4</strong>;</p>
+<p>input life @;</p>
+<p>output;</p>
+<p>end;</p>
+<p>end;</p>
+<p>end;</p>
+<p>datalines;</p>
+<p>130 155 74 180</p>
+<p>34 40 80 75</p>
+<p>20 70 82 58</p>
+<p>150 188 159 126</p>
+<p>136 122 106 115</p>
+<p>25 70 58 45</p>
+<p>138 110 168 160</p>
+<p>174 120 150 139</p>
+<p>96 104 82 60</p>
+<p>;</p>
+<p><strong>proc</strong> glim<strong>mix</strong>;</p>
+<p>class material;</p>
+<blockquote class="blockquote">
+<p>model life=material temp temp*temp material*temp</p>
+<p>material*temp*temp/ htype=<strong>1</strong>;</p>
+</blockquote>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output:</p>
+<p>Fit Statistics</p>
+<p>Pearson Chi-Square / DF 675.21</p>
+<p>Type I Tests of Fixed Effects</p>
+<p>Num Den</p>
+<p>Effect DF DF F Value Pr &gt; F</p>
+<p>material 2 27 7.91 0.0020</p>
+<p>temp 1 27 57.82 &lt;.0001</p>
+<p>temp*temp 1 27 0.11 0.7398</p>
+<p>temp*material 2 27 1.71 0.1991</p>
+<p>temp*temp*material 2 27 5.40 0.0106</p>
+<p>From this, we can see that the temperature effect is linear and that there is evidence of a material type by quadratic temperature interaction effect. Because we have a significant linear temperature effect, we could fit a response curve to the data so that battery life could be predicted as a function of the temperature. However, the significant quadratic temperature by material interaction tells us that the battery life response to temperature is dependent on the material type. The experimenter would have to fit three response curves; one for each material. The could be accomplished with the following program</p>
+<p><strong>data</strong> battery2;</p>
+<p>set battery;</p>
+<p>t2=temp*temp;</p>
+<p><strong>proc</strong> glim<strong>mix</strong> data=battery2;</p>
+<p>class material;</p>
+<p>model life=material temp(material) t2(material)/noint htype=<strong>1</strong> solution;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following:</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect material Estimate Error DF t Value Pr &gt; |t|</p>
+<p>material 1 169.38 20.5677 27 8.24 &lt;.0001</p>
+<p>material 2 159.62 20.5677 27 7.76 &lt;.0001</p>
+<p>material 3 132.76 20.5677 27 6.45 &lt;.0001</p>
+<p>temp(material) 1 -2.5014 0.7551 27 -3.31 0.0026</p>
+<p>temp(material) 2 -0.1733 0.7551 27 -0.23 0.8202</p>
+<p>temp(material) 3 0.9029 0.7551 27 1.20 0.2422</p>
+<p>t2(material) 1 0.01285 0.005260 27 2.44 0.0214</p>
+<p>t2(material) 2 -0.00566 0.005260 27 -1.08 0.2914</p>
+<p>t2(material) 3 -0.01025 0.005260 27 -1.95 0.0619</p>
+<p>We can obtain the response curves another way, using the following:</p>
+<p><strong>proc</strong> <strong>sort</strong> data=battery;</p>
+<p>by material;</p>
+<p><strong>proc</strong> glim<strong>mix</strong> data=battery;</p>
+<p>by material;</p>
+<p>model life=temp temp*temp/htype=<strong>1</strong> solution;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following output</p>
+<p>-------------------------------------------- material=1 --------------------------------------------</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 169.38 26.3901 9 6.42 0.0001</p>
+<p>temp -2.5014 0.9689 9 -2.58 0.0296</p>
+<p>temp*temp 0.01285 0.006749 9 1.90 0.0893</p>
+<p>-------------------------------------------- material=2 --------------------------------------------</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 159.62 15.7478 9 10.14 &lt;.0001</p>
+<p>temp -0.1733 0.5782 9 -0.30 0.7711</p>
+<p>temp*temp -0.00566 0.004028 9 -1.41 0.1934</p>
+<p>-------------------------------------------- material=3 --------------------------------------------</p>
+<p>Parameter Estimates</p>
+<p>Standard</p>
+<p>Effect Estimate Error DF t Value Pr &gt; |t|</p>
+<p>Intercept 132.76 18.0182 9 7.37 &lt;.0001</p>
+<p>temp 0.9029 0.6615 9 1.36 0.2055</p>
+<p>temp*temp -0.01025 0.004608 9 -2.22 0.0532</p>
+<p>The individual response curve parameter estimates are identical to the estimates from the first analysis. However, the estimates for the standard errors are larger, which leads to different p-values. This occurs because when we fit the curves separately we use fewer data points and therefore we sacrifice power.</p>
+<p>The second question that the engineer was interested in was whether there was a material that gives uniformly long battery life regardless of the temperature. To help us answer that question, we can plot the response curve for each material type using the following program. The first part performs the analysis and outputs the solutions into a file solf.</p>
+<p><strong>proc</strong> glim<strong>mix</strong> data=battery;</p>
+<p>by material;</p>
+<p>model life=temp temp*temp/htype=<strong>1</strong> solution;</p>
+<p>ods output parameterestimates=solf;</p>
+<p>proc print data=solf;</p>
+<p>The following is produced:</p>
+<p>Obs material Effect Estimate StdErr DF tValue Probt</p>
+<p>1 1 Intercept 169.38 26.3901 9 6.42 0.0001</p>
+<p>2 1 temp -2.5014 0.9689 9 -2.58 0.0296</p>
+<p>3 1 temp*temp 0.01285 0.006749 9 1.90 0.0893</p>
+<p>4 1 Scale 1111.61 524.02 . . .</p>
+<p>5 2 Intercept 159.62 15.7478 9 10.14 &lt;.0001</p>
+<p>6 2 temp -0.1733 0.5782 9 -0.30 0.7711</p>
+<p>7 2 temp*temp -0.00566 0.004028 9 -1.41 0.1934</p>
+<p>8 2 Scale 395.83 186.60 . . .</p>
+<p>9 3 Intercept 132.76 18.0182 9 7.37 &lt;.0001</p>
+<p>10 3 temp 0.9029 0.6615 9 1.36 0.2055</p>
+<p>11 3 temp*temp -0.01025 0.004608 9 -2.22 0.0532</p>
+<p>12 3 Scale 518.19 244.28 . . .</p>
+<p>We need to get the estimates for each of the material types in order to create data to plot the predictions for each of the material types. The following program transposes the data into the format we need in order to predict battery life at temperatures ranging from 15 to 125 degrees F. Note that this is the inference space that the experiment was conducted over.</p>
+<p><strong>proc</strong> <strong>transpose</strong> data=solf (keep=material effect estimate) out=solpl;</p>
+<p>by material;</p>
+<p>id effect;</p>
+<p>var estimate;</p>
+<p><strong>data</strong> ploteq;</p>
+<p>set solpl;</p>
+<p>by material;</p>
+<p>do x=<strong>15</strong> to <strong>125</strong> by <strong>10</strong>;</p>
+<blockquote class="blockquote">
+<p>life=intercept+temp*x+temp_temp*x*x;</p>
+<p>output;</p>
+</blockquote>
+<p>end;</p>
+<p>goptions colors=(black) i=join;</p>
+<p>symbol1 v=star;</p>
+<p>symbol2 v=circle;</p>
+<p>symbol3 v=none;</p>
+<p><strong>proc</strong> <strong>gplot</strong> data=ploteq;</p>
+<p>plot life*x=material;</p>
+<p>The following plot of the response curves for each material type is produced. It does not look like any one material is superior over all temperature levels. As the temperature increases, it appears that Material 3 does the best.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="notes/qmd-conversion/media/media/image24.png" class="img-fluid figure-img"></p>
+<figcaption><strong>Type III and Type I Hypotheses</strong></figcaption>
+</figure>
+</div>
+<section id="with-the-quantitative-trait-models-we-have-been-specifying-htype1-in-order-to-use-type-i-hypotheses-instead-of-the-default-type-iii-hypotheses.-well-now-go-into-more-detail-about-the-differences-between-these." class="level2">
+<h2 class="anchored" data-anchor-id="with-the-quantitative-trait-models-we-have-been-specifying-htype1-in-order-to-use-type-i-hypotheses-instead-of-the-default-type-iii-hypotheses.-well-now-go-into-more-detail-about-the-differences-between-these.">With the quantitative trait models, we have been specifying “htype=1” in order to use Type I Hypotheses instead of the default Type III Hypotheses. We’ll now go into more detail about the differences between these.</h2>
+</section>
+</section>
+<section id="type-iii-hypotheses" class="level1">
+<h1>Type III Hypotheses</h1>
+<ul>
+<li>The hypothesis being tested depends on the model equation</li>
+</ul>
+<p><img src="notes/qmd-conversion/media/media/image25.wmf" class="img-fluid"></p>
+<ul>
+<li><p>The hypothesis being tested does not depend on the order the terms are in the model</p></li>
+<li><p>The hypothesis being tested does not depend on which data are missing</p>
+<ul>
+<li><p>as long as the hypothesis contrast is “estimable”</p></li>
+<li><p>If there are no observations for a particular treatment combination, say (1,1), then we can’t estimate the <img src="notes/qmd-conversion/media/media/image26.wmf" class="img-fluid">and the <img src="notes/qmd-conversion/media/media/image27.wmf" class="img-fluid">must be zero!</p></li>
+<li><p>Type III Hypotheses is typically the correct choice and is the default set of hypotheses used by SAS</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="section-5" class="level1">
+<h1></h1>
+</section>
+<section id="type-i-hypotheses" class="level1">
+<h1>Type I Hypotheses</h1>
+<ul>
+<li><p>These are a sequential set of hypotheses</p></li>
+<li><p>They ask the question “Does adding this effect have a significant effect?”</p></li>
+<li><p>The hypothesis being tested depends on the order that the terms are introduced to the model</p></li>
+<li><p>The terms that occur later in the model are ignored when testing the hypothesis for the earlier term</p>
+<ul>
+<li>the later terms are still there</li>
+</ul></li>
+</ul>
+<p>We’ll look at a simple example of what we mean.</p>
+<p>The following table contains the cell means and the number of experimental units for each treatment combination.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 57%">
+<col style="width: 14%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h3 id="a" class="anchored" data-anchor-id="type-i-hypotheses">A</h3></td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;"><img src="notes/qmd-conversion/media/media/image28.wmf" class="img-fluid"></td>
+<td style="text-align: center;"><em>n</em></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">118</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">128</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>We’ll now look at the various effects:</p>
+<ul>
+<li><p>Simple effect A(2-1) at B1 : 118-110=8</p></li>
+<li><p>Simple effect A(2-1) at B2 : 128-120=8</p></li>
+<li><p>Main effect of A=8 if interaction is zero</p></li>
+<li><p>Average of treatments receiving A1</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image29.wmf" class="img-fluid"></p>
+</blockquote>
+<ul>
+<li>Average of treatments receiving A2</li>
+</ul>
+<p><img src="notes/qmd-conversion/media/media/image30.wmf" class="img-fluid"></p>
+<ul>
+<li><p>No Difference!</p></li>
+<li><p>The problem is that we ignored the effect of treatment factor B when we did the analysis</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><img src="notes/qmd-conversion/media/media/image31.wmf" class="img-fluid"></p>
+</blockquote>
+</section>
+<section id="section-6" class="level1">
+<h1></h1>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

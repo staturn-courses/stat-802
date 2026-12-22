@@ -1,0 +1,423 @@
+---
+format: 
+  html:
+    page-layout: full
+    toc: false
+---
+
+::: {.card .mb-3}
+::: {.card-body}
+
+## Course Information
+
+::: {.grid}
+
+::: {.g-col-12}
+### Syllabus
+- [Stat 802 Syllabus](stat802-syllabus-sp27.qmd)
+
+### Recommended Texts
+- Littell, R. C., Milliken, G. A., Stroup, W. W., Wolfinger, R. D., & Schabenberger, O. (2006). SAS for mixed models (2nd ed.). SAS Institute.
+:::
+
+
+:::
+:::
+:::
+
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 01**
+
+## Review + Treatment Effects
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 1a](notes/lectures/1a.doc)
+- [Lecture 1b](notes/lectures/1b.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Rabbit SAS code](notes/lectures/lecture_notes_1a/Lecture%201a%20Rabbit.sas)
+- [Rabbit R code](notes/lectures/lecture_notes_1a/rabbit_Rcode.txt)
+- [Rabbit SAS document](notes/lectures/lecture_notes_1a/Rabbit_SAScode.docx)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- [Rabbit data](notes/lectures/lecture_notes_1a/rabbit_data.csv)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 1
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 02**
+
+## Completely Randomized Designs (CRD)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 2](notes/lectures/2.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [SAS code](notes/lectures/lecture_notes_2/code.sas)
+- [Doughnut model adequacy](notes/lectures/lecture_notes_2/Lecture%202%20doughnut%20model%20adequacy.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- [Doughnut data](notes/lectures/lecture_notes_2/doughnut_data.csv)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 2
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 03**
+
+## Power + Response Curves
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 3](notes/lectures/3.doc)
+- [Lecture 3b](notes/lectures/3b.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Power and sample size](notes/lectures/lecture_notes_3/lecture%202%20power%20and%20sample%20size%20-%20s2017.sas)
+- [Cotton polynomial SAS code](notes/lectures/lecture_notes_3/Lecture%203b%20cotton%20orthogonal%20polynomial%20and%20direct%20regression%20s2017.sas)
+- [Cotton R code](notes/lectures/lecture_notes_3/R_code_cotton.txt)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Cotton data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 3
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 04**
+
+## Factorial Experiments
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 4a](notes/lectures/4a.doc)
+- [Lecture 4b](notes/lectures/4b.doc)
+- [Lecture 4c](notes/lectures/4c.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Factorial R code](notes/lectures/lecture_notes_4/factorial_R_code.txt)
+- [Lecture 4a SAS](notes/lectures/lecture_notes_4/Lecture%204a%20%20factorial%20rat%20weight%20-%20s2017.sas)
+- [Lecture 4b SAS](notes/lectures/lecture_notes_4/Lecture%204b%20%20factorial%20grasses%20-%20s2017.sas)
+- [Lecture 4b battery SAS](notes/lectures/lecture_notes_4/Lecture%204b%20-%20factorial%20response%20curve%20battery%20s2017.sas)
+- [Lecture 4c SAS](notes/lectures/lecture_notes_4/Lecture%204c%20-%20quantitative%20by%20quantitative%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- [Beef and cereal data](notes/lectures/lecture_notes_4/beef_cereal_data.csv)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 4
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 05**
+
+## Multifactorial Experiments
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 5](notes/lectures/5.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Brownies multifactorial SAS code](notes/lectures/lecture_notes_5/Lecture%205%20multifactorials%20brownies%20-s2016.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Brownies data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 5
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 06**
+
+## Randomized Complete Block Designs (RCBD)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 6a](notes/lectures/6a.doc)
+- [Lecture 6b](notes/lectures/6b.doc)
+- [Lecture 6c](notes/lectures/6c.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [CO2 SAS code](notes/lectures/lecture_notes_6/Lecture%206%20-%20co2%20s2017.sas)
+- [Soil phosphorus SAS code](notes/lectures/lecture_notes_6/Lecture%206%20-%20rcbd%20soil%20phos%20quant%20s2017.sas)
+- [Wheat missing data SAS code](notes/lectures/lecture_notes_6/Lecture%206%20-%20rcbd%20wheat%20missing%20s2017.sas)
+- [Seeds RCBD SAS code](notes/lectures/lecture_notes_6/Lecture%206%20-%20seeds_rcbd%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Seed and RCBD data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 6
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 07**
+
+## Split-Plot Designs
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 7a](notes/lectures/7a.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Split-plots SAS code](notes/lectures/lecture_notes_7/Lecture%207%20-%20split%20plots%20crd%20and%20rcbd%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 7
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 08**
+
+## Row-Column Designs / Latin Square
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 8](notes/lectures/8.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Proc Plan Latin Square](notes/lectures/lecture_notes_8/Lecture%208%20-%20proc%20plan%20Latin%20Square%20s2017.sas)
+- [Replicated Latin Square](notes/lectures/lecture_notes_8/Lecture%208%20-%20replicated%20latin%20square%20mpg%20s2017.sas)
+- [Wheat Latin Square](notes/lectures/lecture_notes_8/Lecture%208%20-Latin%20Square%20Wheat%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Wheat data: included with code examples
+- MPG data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 8
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 09**
+
+## Repeated Measures
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 9](notes/lectures/9.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [Calf repeated measures](notes/lectures/lecture_notes_9/Lecture%209%20-%20repeated%20measures%20calf%20s2017.sas)
+- [Glucose repeated measures](notes/lectures/lecture_notes_9/lecture%209%20-%20repeated%20measures%20glucose%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Calf data: included with code examples
+- Glucose data: included with code examples
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 9
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 10**
+
+## Analysis of Covariance (ANCOVA)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 10](notes/lectures/10.doc)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+- [ANCOVA 1](notes/lectures/lecture_notes_10/Lecture%2010-%20ancova1%20s2017.sas)
+- [ANCOVA 2](notes/lectures/lecture_notes_10/Lecture%2010-%20ancova2%20shear%20strength%20s2017.sas)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+- Shear strength data: used in ANCOVA example
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+- Lab 10
+- Solutions
+:::
+
+:::
+:::
+:::
+
+::: {.card .mb-3}
+::: {.card-body}
+
+**LECTURE SET 11**
+
+## Crossover Experiments
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-3}
+### Notes
+- [Lecture 11](notes/lectures/11.docx)
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Code
+
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Data
+:::
+
+::: {.g-col-12 .g-col-md-3}
+### Lab
+
+:::
+
+:::
+:::
+:::

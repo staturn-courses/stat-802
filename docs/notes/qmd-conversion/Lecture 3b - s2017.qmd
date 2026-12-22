@@ -1,0 +1,385 @@
+**Response Curves or regression**
+
+The last of the four treatment structures that we still need to address
+is where we have a quantitative factor (regression or response curves).
+Up to this point, we have been working with "qualitative" factors. A
+qualitative factor is one where the levels cannot be arranged in an
+order of magnitude, such as the type of fat in the doughnut example.
+There are factors that can be arranged on a numerical scale and these
+are quantitative factors. When we look at the initial design and
+analysis of a study, whether a factor is quantitative or qualitative
+doesn't make a difference in how the factor is treated. We're still
+interested in determining the differences between the levels of a
+factor. Many studies that have a quantitative factor are conducted to
+see if there is a functional relationship between the quantitative
+factor and the observed response. The function can be either linear or
+non-linear. The polynomial model is often used to describe the
+functional relationship and is the simplest of the linear functions.
+
+The general form of a polynomial model of p degrees is
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+where *y* is the response and *x* is the quantitative factor.
+
+When fitting a polynomial model, we want to fit the model with the
+lowest order that adequately describes the relationship. The number of
+degrees that can be fit is the number of levels of x minus 1. For
+example, if there are 5 levels of x (t=5), then up to a 4^th^ degree
+polynomial could be fit, where each degree corresponds to one treatment
+degree of freedom. If we fit all t-1 terms, we get a complete partition
+of the treatment effect into its one degree of freedom components.
+
+We'll go back to the example that we used for the power analysis. The
+following single-factor experiment with 5 levels and 5 replicates will
+be used to illustrate fitting a polynomial model. A researcher is
+interested in studying the tensile strength of a new synthetic fiber to
+use in a cotton blend for shirts. The researcher knows that the strength
+of material is affected by the percent by weight of cotton used in the
+blend and that a range between 10 and 40% cotton by weight is necessary
+for the material to meet other characteristic criteria. The researcher
+decides to test a range of percentages of cotton by weight: 15, 20, 25,
+30 and 35% and decides to test five samples from each level. The data
+are presented in the following table.
+
++--------------+:-------------:+:-------------:+:-------------:+:-------------:+:-------------:+
+| **Cotton     | **Observations**                                                              |
+| Weight %**   |                                                                               |
+|              +---------------+---------------+---------------+---------------+---------------+
+|              | 1             | 2             | 3             | 4             | 5             |
++--------------+---------------+---------------+---------------+---------------+---------------+
+| 15           | 7             | 7             | 15            | 11            | 9             |
++--------------+---------------+---------------+---------------+---------------+---------------+
+| 20           | 12            | 17            | 12            | 18            | 18            |
++--------------+---------------+---------------+---------------+---------------+---------------+
+| 25           | 15            | 19            | 19            | 21            | 19            |
++--------------+---------------+---------------+---------------+---------------+---------------+
+| 30           | 19            | 25            | 22            | 19            | 23            |
++--------------+---------------+---------------+---------------+---------------+---------------+
+| 35           | 7             | 10            | 11            | 15            | 11            |
++--------------+---------------+---------------+---------------+---------------+---------------+
+
+First we will look at a plot of the treatment means by treatment level
+using the following SAS program. Note that we are treating percent as a
+class variable. We are doing this in order to get the LSMEANS and plot
+them. We are not interested in the analysis results. We are interested
+only in the plot produced.
+
+**data** cotton;
+
+input percent strength @@;
+
+datalines;
+
+15 7 15 7 15 15 15 11 15 9
+
+20 12 20 17 20 12 20 18 20 18
+
+25 15 25 19 25 19 25 21 25 19
+
+30 19 30 25 30 22 30 19 30 23
+
+35 7 35 10 35 11 35 15 35 11
+
+;
+
+**run**;
+
+\*run the glimmix program treating the factor as fixed in order to;
+
+\*get the meanplot to determine possible order of the polynomial;
+
+**proc** **glimmix** data=cotton;
+
+class percent;
+
+model strength=percent;
+
+lsmeans percent/plot=meanplot(join);
+
+**run**;
+
+Which produces the following plot
+
+![](notes/qmd-conversion/media/media/image2.png){width="5.106944444444444in"
+height="3.829861111111111in"}
+
+From the plot, it appears that there is not a linear relationship
+between tensile strength and percent cotton. The first model that we
+will try fitting is a quartic model
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+are unknown parameters that need to be estimated and *e* is a random
+error term. There are two different methods for fitting the polynomial
+model.
+
+- direct regression
+
+- orthogonal polynomials
+
+**Direct regression**
+
+The direct regression method treats the treatment or explanatory
+variable as a regression, not an analysis of variance variable. Because
+we are treating our explanatory variable as a regression, it MUST NOT
+appear in the CLASS statement. The following SAS code fits a quartic
+model to the data using the regression method. Note that we ask for Type
+I as well as Type III tests. Type III tests are nonsensical in a
+regression setting, which we'll see as we look at the output.
+
+\*run the direct regression model with up to a quartic term;
+
+\*note percent percent\*percent percent\*percent\*percent
+percent\*percent\*percent\*percent;
+
+\*and percent\|percent\|percent\|percent are equivalent;
+
+**proc** **glimmix** data=cotton;
+
+model strength=percent percent\*percent percent\*percent\*percent
+percent\*percent\*percent\*percent/htype=**1**,**3**;
+
+**run**;
+
+Which produces the following output
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+percent 1 20 4.12 0.0559
+
+percent\*percent 1 20 47.66 \<.0001
+
+percen\*percen\*percen 1 20 7.96 0.0105
+
+perc\*perc\*perc\*perce 1 20 2.19 0.1549
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+percent 1 20 1.57 0.2242
+
+percent\*percent 1 20 1.67 0.2115
+
+percen\*percen\*percen 1 20 1.88 0.1857
+
+perc\*perc\*perc\*perce 1 20 2.19 0.1549
+
+The Type I Tests give the results from sequentially fitting the effects.
+It first fits the linear effect. So the F-value for the linear percent
+is the contribution of the
+![](notes/qmd-conversion/media/media/image4.wmf) after accounting for
+the intercept ![](notes/qmd-conversion/media/media/image5.wmf). After
+fitting the linear, it fits the quadratic effect. So here the F-value
+for the quadratic percent is the contribution of
+![](notes/qmd-conversion/media/media/image6.wmf) over and beyond
+![](notes/qmd-conversion/media/media/image7.wmf). Then the cubic effect
+is fit and finally the quartic. Looking at our results, we see that the
+quadratic and cubic effects contributions are substantial, while the
+linear contribution is somewhat important. Even if the linear
+contribution had not been significant, because we are fitting the
+effects sequentially, we still keep that term in the model. Note that
+this reflects what we saw in our MEANPLOT.
+
+The Type III Tests give the results that are called partial or adjusted.
+Here, the contribution of each effect is tested after the contribution
+of all of the other effects in the model have been accounted for. For
+example, The linear test tests the contribution of
+![](notes/qmd-conversion/media/media/image4.wmf)over and
+beyond![](notes/qmd-conversion/media/media/image8.wmf). This is
+nonsensical.
+
+Now we can go ahead and rerun the analyses, keeping the terms up to the
+highest order that has a significant contribution. In our example, this
+would be the cubic effect. Note that I've added the solution option.
+This tells SAS that I want it to print out the parameter estimates for
+the effects.
+
+\*rerun the analyses dropping out the nonsignificant quartic term;
+
+**proc** **glimmix**;
+
+model strength=percent\|percent\|percent/solution htype=**1**;
+
+**run**;
+
+Which produces the following output
+
+Parameter Estimates
+
+Standard
+
+Effect Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 59.5257 38.2927 21 1.55 0.1350
+
+percent -8.7257 5.0052 21 -1.74 0.0959
+
+percent\*percent 0.4757 0.2081 21 2.29 0.0327
+
+percen\*percen\*percen -0.00760 0.002768 21 -2.75 0.0121
+
+Scale 8.6205 2.6604 . .
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+percent 1 21 3.90 0.0616
+
+percent\*percent 1 21 45.12 \<.0001
+
+percen\*percen\*percen 1 21 7.54 0.0121
+
+These estimates are then used to construct the fitted model:
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+The following SAS code plots the values predicted from our equation.
+
+**data** ploty;
+
+do percent=**15** to **35** by **5**;
+
+y=**59.5257**-**8.7257**\*percent+**0.4757**\*percent\*percent-**0.00760**\*percent\*percent\*percent;
+
+output;
+
+end;
+
+symbol i=join; \*tells sas that I want it to join the points with a
+line;
+
+**proc** **gplot** data=ploty;
+
+plot y\*percent;
+
+**run**;
+
+Producing the following plot:
+
+![](notes/qmd-conversion/media/media/image10.png){width="5.961111111111111in"
+height="3.0555555555555554in"}
+
+This plot is very similar to the LSMEANS plot that we produced earlier.
+Indicating that this model fits are data fairly well. Note that the
+range of percent that I am using is within the range that the experiment
+was completed. We cannot look at the predicted values outside of the
+range of the data that the data were study. For example, we can look at
+the prediction of strength using the above equation for predictions
+between 0 and 50 using the following SAS code:
+
+**data** plotyw;
+
+do percent=**0** to **50** by **5**;
+
+y=**59.5257**-**8.7257**\*percent+**0.4757**\*percent\*percent-**0.00760**\*percent\*percent\*percent;
+
+output;
+
+end;
+
+**proc** **gplot** data=plotyw;
+
+plot y\*percent;
+
+Which produces the following plot
+
+![](notes/qmd-conversion/media/media/image11.png){width="6.051388888888889in"
+height="3.1020833333333333in"}
+
+At the percents outside the "inference" space, we get nonsense strength
+values, such as -140. Only those values between 15 and 35 percent are
+within the "inference" space.
+
+**Orthogonal Polynomials**
+
+Orthogonal polynomials assume that the ***factor levels are equally
+spaced*** and involves testing orthogonal contrasts among the treatment
+factor levels. These contrasts measure
+
+- linear
+
+- quadratic
+
+- cubic
+
+- quartic
+
+polynomial effects. We start with the highest level contrast. If it is
+significant, we leave it in the model, as well as all of the other
+polynomial terms. If it is not significant, we drop it from the model
+and test the next highest order term. We do this until a term is found
+that is significant. We'll look at how the orthogonal polynomials would
+be set up for our cotton example. There are a number of textbooks that
+have the coefficients that are needed for differing orders. We have 5
+levels of treatment and they are evenly spaced. This means that we can
+look up to a quartic term. The following coefficients are the ones to
+use for t=5.
+
+  -------------- -------------- -------------- -------------- --------------
+      **X**          **P1**         **P2**         **P3**         **P4**
+
+        1              -2             2              -1             1
+
+        2              -1             -1             2              -4
+
+        3              0              -2             0              6
+
+        4              1              -1             -2             -4
+
+        5              2              2              1              1
+  -------------- -------------- -------------- -------------- --------------
+
+We use these coefficients in contrast statements, as in the following
+program for analyzing the cotton data:
+
+**proc** **glimmix**;
+
+class percent;
+
+model strength=percent;
+
+contrast \'linear\' percent -**2** -**1** **0** **1** **2**;
+
+contrast \'quadratic\' percent **2** -**1** -**2** -**1** **2**;
+
+contrast \'cubic\' percent -**1** **2** **0** -**2** **1**;
+
+contrast \'quartic\' percent **1** -**4** **6** -**4** **1**; **run**;
+
+Which produces the following results:
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+percent 4 20 15.48 \<.0001
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+linear 1 20 4.12 0.0559
+
+quadratic 1 20 47.66 \<.0001
+
+cubic 1 20 7.96 0.0105
+
+quartic 1 20 2.19 0.1549
+
+Note that these results are the same as we got with the direct
+regression method.

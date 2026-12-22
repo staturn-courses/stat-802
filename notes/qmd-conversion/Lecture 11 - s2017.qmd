@@ -1,0 +1,700 @@
+# Crossover Designs
+
+We\'ll first consider an example of a replicated Latin squares study.
+The study is a uniformity trial of dairy cows. A \"uniformity trial\" is
+done to study patterns of variation in a population and there are not
+any actual treatments imposed. For this example, however, we\'ll suppose
+that there are three treatments, A, B, and C and the response that
+we\'re measuring is milk yield adjusted for fat content. So, the
+treatment design is unstructured, while the experimental design will be
+a replicated Latin squares with four squares. It\'s not clear from the
+discussion in the report whether the rows are nested within squares
+(replicated Latin squares) or go across squares (which we\'ll cover
+later). For now, we\'ll consider the rows to be within squares.
+
+- Columns - individual dairy cows
+
+- Rows - time periods
+
+The SAS program to read in the data and perform the analyses is as
+follows:
+
+**data** dairy;
+
+input sq row col trt \$ yield @@;
+
+DATALINES;
+
+1 1 1 C 35.3 1 1 2 A 46.1 1 1 3 B 42.7
+
+1 2 1 A 53.5 1 2 2 B 28.6 1 2 3 C 33.9
+
+1 3 1 B 24.9 1 3 2 C 38.5 1 3 3 A 35.6
+
+2 1 1 A 64.2 2 1 2 C 29.8 2 1 3 B 29.8
+
+2 2 1 B 27.9 2 2 2 A 26.7 2 2 3 C 30.8
+
+2 3 1 C 38.0 2 3 2 B 37.7 2 3 3 A 36.4
+
+3 1 1 A 26.8 3 1 2 C 37.2 3 1 3 B 29.8
+
+3 2 1 C 24.1 3 2 2 B 36.4 3 2 3 A 26.4
+
+3 3 1 B 50.5 3 3 2 A 23.4 3 3 3 C 24.5
+
+4 1 1 C 61.5 4 1 2 A 26.7 4 1 3 B 38.6
+
+4 2 1 B 46.4 4 2 2 C 25.0 4 2 3 A 29.6
+
+4 3 1 A 24.9 4 3 2 B 20.6 4 3 3 C 29.2
+
+;
+
+**proc** **mixed**;
+
+class sq row col trt;
+
+model yield=sq row(sq) col(sq) trt trt\*sq; **run**;
+
+Which produces the following results:
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+Residual 112.25
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+sq 3 8 0.65 0.6022
+
+row(sq) 8 8 0.94 0.5349
+
+col(sq) 8 8 1.07 0.4627
+
+trt 2 8 0.03 0.9715
+
+sq\*trt 6 8 1.44 0.3080
+
+If we anticipate that there won\'t be a square by treatment interaction
+effect, then we can pool this effect with the error term in order to
+give us greater precision in estimating our error. All we need to do is
+drop the interaction term from the model, as demonstrated with the
+following code:
+
+**proc** **mixed**;
+
+class sq row col trt;
+
+model yield=sq row(sq) col(sq) trt;
+
+**run**;
+
+Which produces the following output:
+
+Covariance Parameter
+
+Estimates
+
+Cov Parm Estimate
+
+Residual 133.49
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+sq 3 14 0.55 0.6560
+
+row(sq) 8 14 0.79 0.6208
+
+col(sq) 8 14 0.90 0.5419
+
+trt 2 14 0.02 0.9759
+
+Note that the degrees of freedom (and sum of squares) that were
+originally used in the square by treatment interaction term, have now
+been pooled with the error term. Even with the pooling, there is still
+no treatment effect. This is not unexpected, because we really didn\'t
+impose any treatments.
+
+In our dairy example, we had the cows in four 3 x 3 squares. We'll now
+consider what happens when we combine the squares across rows, so that
+we have the same period(row) across every square, so that R(S)=R. Every
+column is still a different cow for every square, so that C(S) still
+remains in the model. The design would now look like
+
++--------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| Period | Square 1              | Square 2              | Square 3              | Square 4              |
+|        +-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+|        | 1     | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     | 10    | 11    | 12    |
++--------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 1      | C     | A     | B     | A     | C     | B     | A     | C     | B     | C     | A     | B     |
++--------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 2      | A     | B     | C     | B     | A     | C     | C     | B     | A     | B     | C     | A     |
++--------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+| 3      | B     | C     | A     | C     | B     | A     | B     | A     | C     | A     | B     | C     |
++--------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+
+The statistical model would now look like
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+where we are pooling the row x square and treatment x square interaction
+terms with error . The corresponding ANOVA sketch is
+
+  ---------------------------------------------------------
+  Source            Df
+  ----------------- ---------------------------------------
+  Square            s-1=3
+
+  Row               t-1=2
+
+  column(square)    s(t-1)=8
+
+  treatment         t-1=2
+
+  Error             s(t-1)(t-2)+(s-1)(t-1)+(s-1)(t-1)=20
+
+  Total             s\*t\*t-1=35
+  ---------------------------------------------------------
+
+This design is called a crossover or changeover design. Each
+experimental unit in the study is administered all of the treatments in
+the sequence specified by the randomization. Usually, the rows represent
+the time periods, while the columns represent the subject or animal.
+Crossover designs are useful when the subjects are in the same stage of
+development throughout the entire study and when treatment effects are
+temporary. They are less useful for trials in growing animals or when
+treatment effects are longer lasting or permanent. In both of these
+cases, the effect from one period or treatment can carryover into the
+next period. In other words, the effect of the previous treatment
+affects the observation on the subject during the next experimental
+period. A washout period can be added between periods in order to
+"washout" the effect of the previous treatment before starting the next
+treatment, so that the subjects are back to their original state.
+Crossover designs are constructed specifically to measure carryover
+effects.
+
+There are two basic types of crossover designs that allow the estimation
+of carryover effects
+
+1.  Carryover balanced Latin squares where the last period is repeated
+
+2.  Specialized designs, such as switchback designs (A B, B A, A B)
+
+Carryover Balanced Latin Squares
+
+- Every treatment followed by every other treatment the same number of
+  times
+
+Square 1
+
+  -----------------------------------------------------
+               Period 1    Period 2      Period 3
+  ------------ ----------- ------------- --------------
+  Animal 1     A           B             C
+
+  Animal 2     B           C             A
+
+  Animal 3     C           A             B
+  -----------------------------------------------------
+
+Square 2
+
+  -----------------------------------------------------
+               Period 1    Period 2      Period 3
+  ------------ ----------- ------------- --------------
+  Animal 1     A           C             B
+
+  Animal 2     B           A             C
+
+  Animal 3     C           B             A
+  -----------------------------------------------------
+
+# 
+
+We count the number of times each treatment follows every other
+treatment.
+
+  ----------------------------------------------------
+  B follow A       2 (rows 1 and 3, S1)
+  ---------------- -----------------------------------
+  B follow C       2 (rows 1 and 3, S2)
+
+  A follow B       2 (rows 2 and 3, S2)
+
+  A follow C       2 (rows 2 and 3, S1)
+
+  C follow A       2 (rows 1 and 2, S2)
+
+  C follow B       2 (rows 1 and 2, S1)
+  ----------------------------------------------------
+
+Notice, that we would not be able to obtain a carryover balanced Latin
+square design if we only used one Latin square. The general rule is that
+if there is an even number of treatments, then it is possible to obtain
+a carryover balanced design with only one square. If there is an odd
+number of treatments, then two squares are needed to obtain balance.
+
+Linear model for carryover balanced Latin squares
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+![](notes/qmd-conversion/media/media/image4.wmf)
+
+Note that for the treatment direct effect, the subscript t(ij) indicates
+that treatment t is a function of the sequence i and period j and for
+the carryover effect, the subscript r(ij) indicates that carryover r is
+a function of the sequence and the period. The indicator variable allows
+us to distinguish between the first period, where there is no carryover
+effect and the subsequent periods. First-order "carryover" means that we
+are only looking at the carryover effect from the immediately previous
+treatment. Second- and third-order carryover effects can also be
+evaluated. Second-order carryover is when the effect of a treatment
+carries over two periods, while third-order carryover is when the
+treatment effect carries over three periods. The occurrence of second-
+and third-order carryover is very rare in reality, so almost all designs
+and analyses concentrate only on first-order carryover.
+
+## We make the following assumption concerning the carryover effect
+
+- the ith treatment has the same carry over effect on all treatments and
+  all periods
+
+The following study used a carryover balanced Latin squares design. This
+design is designated PL2 in the \"Cross-Over Experiment\" textbook.
+Cochran and Cox originally presented this design in 1957.
+
++----------------------+--------------------------------+--------------------------------+
+| **Square**           | **1**                          | **2**                          |
++:==========:+:=======:+:========:+:========:+:========:+:========:+:========:+:========:+
+| **Patient**          | **A**    | **B**    | **C**    | **D**    | **E**    | **F**    |
++------------+---------+----------+----------+----------+----------+----------+----------+
+| **Period** | **1**   | Standard | Placebo  | Test     | Standard | Placebo  | Test     |
+|            +---------+----------+----------+----------+----------+----------+----------+
+|            | **2**   | Placebo  | Test     | Standard | Test     | Standard | Placebo  |
+|            +---------+----------+----------+----------+----------+----------+----------+
+|            | **3**   | Test     | Standard | Placebo  | Placebo  | Test     | Standard |
++------------+---------+----------+----------+----------+----------+----------+----------+
+
+This study was designed to compare the effects on heart rate of three
+treatments (placebo, standard, and test). Each sequence was randomly
+assigned to four patients each. Heart rate was measured one hour after
+each treatment. The model for this study is presented above substituting
+patient for subject. We\'ll first look at how we deal with the carryover
+effect. There are a couple of different ways that the carryover effect
+can be coded in a dataset. The first way is having only one carryover
+class variable. For example, for the first two patients in this study,
+the data with the carryover coded this way would look like with the
+first period carry coded to N. In addition, there is the delta indicator
+variable, coded as described above. Note that the period variable is
+coded 2, 3, 4, rather than 1, 2, 3. This is because the period refers to
+the original visit schedule and the first visit was a pre-treatment,
+baseline visit.
+
+Obs patient sequence period basehr hr drug CARRY delta
+
+1 1 B 2 86 86 P N 0
+
+2 1 B 3 86 106 T P 1
+
+3 1 B 4 62 79 S T 1
+
+4 2 F 2 48 66 T N 0
+
+5 2 F 3 58 56 P T 1
+
+6 2 F 4 74 79 S P 1
+
+You can also explicitly create covariates for the carryover effects of
+specific treatments. Because we have three treatments, we can set up
+covariates for two of them: CARRYT for the carryover effect of the test
+treatment and CARRYS for the carryover effect of the standard treatment.
+The linear model for this would be
+
+![](notes/qmd-conversion/media/media/image5.wmf)
+
+which is the same model we had before, except that now, we are
+separating out the coefficients for the two covariates: λ~s(ij)~ is for
+the carryover effect for the standard treatment, while λ~e(ij)~ is for
+the carryover effect for the test treatment. The values that carryt and
+carrys take are either 0, 1, or -1, depending on the previous periods
+treatment. The three carryover effects have a sum to zero constraint.
+
+![](notes/qmd-conversion/media/media/image6.wmf)
+
+If we move the placebo carryover effect to the other side of the
+equation and multiply both sides by -1, we get the following:
+
+![](notes/qmd-conversion/media/media/image7.wmf)
+
+Therefore, the placebo carryover effect can be represented by -1 in the
+CARRYT and CARRYS values. The first patient received the placebo
+treatment the first period. For the first period, because there is no
+carryover, both covariates are set to 0. The second period, the patient
+receives the test treatment. Because placebo was given the first period,
+the CARRYS and CARRYT values will both be -1. For the third period, the
+CARRYT value is 1, because the test treatment was given the previous
+period. The second patient received the test treatment the first period,
+placebo the second period and the standard treatment the third period.
+For period 2, the CARRYT value is 1, while the CARRYS value is 0.
+Because placebo was given the second period, both the CARRYS and CARRYT
+values are -1 for the third period. Following is a printout of the first
+two patients.
+
+Obs patient sequence period basehr hr drug carryt carrys
+
+1 1 B 2 86 86 P 0 0
+
+2 1 B 3 86 106 T -1 -1
+
+3 1 B 4 62 79 S 1 0
+
+4 2 F 2 48 66 T 0 0
+
+5 2 F 3 58 56 P 1 0
+
+6 2 F 4 74 79 S -1 -1
+
+First the two datasets are read into SAS:
+
+filename cc \' C:\\Users\\Kathy\\Statistics Department\\Statistics 802 -
+S2015\\SAS programs for lecture\\cochran-cox-crossover.dat\';
+
+filename cc2 \' C:\\Users\\Kathy\\Statistics Department\\Statistics
+802 - S2015\\SAS programs for lecture\\cochran-cox-CARRY.dat\';
+
+**data** hrtrate;
+
+infile cc;
+
+input patient sequence \$ period basehr hr drug \$ carryt carrys;
+
+**run**;
+
+**data** hrtrate2;
+
+infile cc2;
+
+input patient sequence \$ period basehr hr drug \$ CARRY \$;
+
+delta=(carry\^=\'N\');
+
+if carry=\'N\' then carryc=\'P\';
+
+else carryc=carry;
+
+Data **hrtrate** is the dataset we will use for the two covariate
+analysis and **hrtrate2** is the dataset we will use for the carryover
+as a classification effect analysis. Note that for the **hrtrate2**
+dataset, we are creating the indicator variable delta, which is 0 when
+it is the first period (carry='N') and 1 otherwise. Note that we are
+creating a new variable carryc which is arbitrarily set to 'P' if
+carry='N' and set to the carry value otherwise. Otherwise, because 'N'
+appears only in Period 2, we would run into problems of
+non-estimability. We could have recoded 'N' to any of the other
+treatment codes and ended up with the same results.
+
+We\'ll run the analysis with the carryover effect treated as a
+classification (first dataset) and with the carryover effects as the two
+covariates (second dataset). Following is the SAS code. Note that just
+as the linear model specifies, there is a carryc\*delta term. Because
+the delta term is not a class variable, we have to use estimate
+statements in order to look at the differences in the carryover effects
+among the treatments.
+
+\*analysis using delta indicator variable for the carry effect;
+
+**proc** **glimmix** data=hrtrate2;
+
+class patient sequence period carryc drug;
+
+model hr = sequence period drug carryc\*delta/solution;
+
+random patient(sequence);
+
+estimate \'carry P-S\' carryc\*delta **1** -**1** **0**;
+
+estimate \'carry P-T\' carryc\*delta **1** **0** -**1**;
+
+estimate \'carry S-T\' carryc\*delta **0** **1** -**1**;
+
+lsmeans drug/pdiff;
+
+**run**;
+
+Following are the solutions for the fixed effects and the ANOVA.
+
+Solutions for Fixed Effects
+
+Effect sequence carryc drug period Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 81.0625 5.4737 18 14.81 \<.0001
+
+sequence A 1.7083 6.6802 18 0.26 0.8011
+
+sequence B 1.5000 6.5915 18 0.23 0.8225
+
+sequence C 3.0208 6.6802 18 0.45 0.6565
+
+sequence D 8.8542 6.6802 18 1.33 0.2016
+
+sequence E 7.5417 6.6802 18 1.13 0.2737
+
+sequence F 0 . . . .
+
+period 2 -2.8125 2.8702 42 -0.98 0.3328
+
+period 3 0.7500 2.1697 42 0.35 0.7313
+
+period 4 0 . . . .
+
+drug P -5.9375 2.4258 42 -2.45 0.0186
+
+drug S -3.6250 2.4258 42 -1.49 0.1426
+
+drug T 0 . . . .
+
+delta\*carryc P 3.9375 3.2545 42 1.21 0.2331
+
+delta\*carryc S -4.6250 3.2545 42 -1.42 0.1627
+
+delta\*carryc T 0 . . . .
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+sequence 5 18 0.58 0.7165
+
+period 1 42 0.12 0.7313
+
+drug 2 42 3.04 0.0583
+
+delta\*carryc 2 42 3.47 0.0404
+
+Note that there is a significant carryover effect and that the drug
+effect is approaching significance.
+
+Estimates
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\|
+
+carry P-S 8.5625 3.2545 42 2.63 0.0119
+
+carry P-T 3.9375 3.2545 42 1.21 0.2331
+
+carry S-T -4.6250 3.2545 42 -1.42 0.1627
+
+drug Least Squares Means
+
+Standard
+
+drug Estimate Error DF t Value Pr \> \|t\|
+
+P 78.0556 2.3626 42 33.04 \<.0001
+
+S 80.3681 2.3626 42 34.02 \<.0001
+
+T 83.9931 2.3626 42 35.55 \<.0001
+
+Differences of drug Least Squares Means
+
+Standard
+
+drug \_drug Estimate Error DF t Value Pr \> \|t\|
+
+P S -2.3125 2.4258 42 -0.95 0.3459
+
+P T -5.9375 2.4258 42 -2.45 0.0186
+
+S T -3.6250 2.4258 42 -1.49 0.1426
+
+The carryover effect of the standard treatment is significantly
+different from the carryover effect from the placebo treatment, where
+the heart rate in a period following a period with placebo treatment is
+significantly faster than the heart rate in a period following a period
+with the standard treatment. We will now rerun the analysis using the
+two covariate model using the following SAS code
+
+**proc** **glimmix** data=hrtrate;
+
+class patient sequence period drug;
+
+model hr = sequence period drug carrys carryt/solution;
+
+random patient(sequence);
+
+lsmeans drug/pdiff; **run**;
+
+Following are the ANOVA and least squares means and solutions.
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+sequence 5 18 0.58 0.7165
+
+period 2 42 1.30 0.2835
+
+drug 2 42 3.04 0.0583
+
+carrys 1 42 5.47 0.0241
+
+carryt 1 42 0.01 0.9035
+
+drug Least Squares Means
+
+Standard
+
+drug Estimate Error DF t Value Pr \> \|t\|
+
+P 78.0556 2.3626 42 33.04 \<.0001
+
+S 80.3681 2.3626 42 34.02 \<.0001
+
+T 83.9931 2.3626 42 35.55 \<.0001
+
+Differences of drug Least Squares Means
+
+Standard
+
+drug \_drug Estimate Error DF t Value Pr \> \|t\|
+
+P S -2.3125 2.4258 42 -0.95 0.3459
+
+P T -5.9375 2.4258 42 -2.45 0.0186
+
+S T -3.6250 2.4258 42 -1.49 0.1426
+
+Solutions for Fixed Effects
+
+Standard
+
+Effect sequence drug period Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 80.8333 5.0254 18 16.09 \<.0001
+
+sequence A 1.7083 6.6802 18 0.26 0.8011
+
+sequence B 1.5000 6.5915 18 0.23 0.8225
+
+sequence C 3.0208 6.6802 18 0.45 0.6565
+
+sequence D 8.8542 6.6802 18 1.33 0.2016
+
+sequence E 7.5417 6.6802 18 1.13 0.2737
+
+sequence F 0 . . . .
+
+period 2 -2.5833 2.1697 42 -1.19 0.2405
+
+period 3 0.7500 2.1697 42 0.35 0.7313
+
+period 4 0 . . . .
+
+drug P -5.9375 2.4258 42 -2.45 0.0186
+
+drug S -3.6250 2.4258 42 -1.49 0.1426
+
+drug T 0 . . . .
+
+carrys -4.3958 1.8790 42 -2.34 0.0241
+
+carryt 0.2292 1.8790 42 0.12 0.9035
+
+Note that these results are the same as the results from the previous
+analysis, except for the intercept and the carrys and carryt. Because of
+the sum to zero constraint, the intercept for this model is shifted by
+the estimate of the carryt effect. We can verify this by adding the
+intercept and carryt estimates
+
+80.8333+.2292=81.0625
+
+which is the estimate of the intercept for the first analysis.
+
+We can calculate the differences in carryover effects using the sum to
+zero constraint for determining the carryp effect and then taking the
+differences:
+
+carryp= -carrys-carryt=4.3958-.2292=4.1666
+
+carry P-S = 4.1666-(-4.3958)=8.5624
+
+carry P-T = 4.1666-.2292=3.9374
+
+carry S-T = -4.3958-.2292=-4.625
+
+These agree with the results from the previous analysis
+
+Standard
+
+Label Estimate Error DF t Value Pr \> \|t\|
+
+carry P-S 8.5625 3.2545 42 2.63 0.0119
+
+carry P-T 3.9375 3.2545 42 1.21 0.2331
+
+carry S-T -4.6250 3.2545 42 -1.42 0.1627
+
+Least Squares Means
+
+Standard
+
+Effect drug Estimate Error DF t Value Pr \> \|t\|
+
+drug P 78.0556 2.3626 42 33.04 \<.0001
+
+drug S 80.3681 2.3626 42 34.02 \<.0001
+
+drug T 83.9931 2.3626 42 35.55 \<.0001
+
+Differences of Least Squares Means
+
+Standard
+
+Effect drug \_drug Estimate Error DF t Value Pr \> \|t\|
+
+drug P S -2.3125 2.4258 42 -0.95 0.3459
+
+drug P T -5.9375 2.4258 42 -2.45 0.0186
+
+drug S T -3.6250 2.4258 42 -1.49 0.1426
+
+Type 3 Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+sequence 5 18 0.58 0.7165
+
+period 2 42 1.30 0.2835
+
+drug 2 42 3.04 0.0583
+
+carrys 1 42 5.47 0.0241
+
+carryt 1 42 0.01 0.9035
+
+The least square means for the treatment effects and the tests of the
+fixed effects of sequence, period and drug are also the same as the
+previous analysis.

@@ -1,0 +1,816 @@
+# Multifactor Experiments
+
+Up to now, we have seen factorial experiments with two factors, A and B.
+We refer to this as an A x B factorial. If we have more than two factors
+with the same number of levels, we can refer to this as an A x B x C ..
+x N factorial or as an *a^n^* where we have *N* factors with *a* levels.
+For example, if we have *a* levels of A, *b* levels of B, and *c* levels
+of C, we would have an A x B x C factorial with *a*x*b*x*c* total number
+of treatments. We'll now look at an example of an experiment actually
+carried out in an experimental design class at Arizona State University.
+The purpose of the experiment was to determine how the material of the
+baking pan, the type of brownie mix, and the method of stirring affect
+the "scrumptiousness" of brownies. The factor levels were:
+
+  --------- ----------------- -----------------------
+  Factor    Description       Levels
+
+  P         pan material      Glass, Aluminum
+
+  S         stirring method   Spoon, Mixer
+
+  M         brand of mix      Expensive, Cheap
+  --------- ----------------- -----------------------
+
+There are two levels of each factor, so this is a 2 x 2 x 2 = 2^3^
+experiment with eight treatment combinations:
+
+  ----------------- ----------------- ----------------- -----------------
+  Treatment         Pan               Stirring          Mix
+
+  1                 Glass             Spoon             Expensive
+
+  2                 Aluminum          Spoon             Expensive
+
+  3                 Glass             Mixer             Expensive
+
+  4                 Aluminum          Mixer             Expensive
+
+  5                 Glass             Spoon             Cheap
+
+  6                 Aluminum          Spoon             Cheap
+
+  7                 Glass             Mixer             Cheap
+
+  8                 Aluminum          Mixer             Cheap
+  ----------------- ----------------- ----------------- -----------------
+
+The response variable was "scrumptiousness", which was a subjective
+measure derived from a questionnaire given to subjects who sampled each
+batch of brownies. There were eight replications of each treatment
+combination, for a total of 8 x 8 = 64 experimental units. The results
+are presented in the following table:
+
++---------+----------+----------+-----------+:-------:+:-------:+:-------:+:-------:+:-------:+:-------:+:-------:+:-------:+
+| Brownie | Pan      | Stirring | Mix       | Test Panel Results                                                            |
+|         |          |          |           |                                                                               |
+| Batch   |          |          |           |                                                                               |
+|         |          |          |           +---------+---------+---------+---------+---------+---------+---------+---------+
+|         |          |          |           | 1       | 2       | 3       | 4       | 5       | 6       | 7       | 8       |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 1       | Glass    | Spoon    | Expensive | 11      | 9       | 10      | 10      | 11      | 10      | 8       | 9       |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 2       | Aluminum | Spoon    | Expensive | 15      | 10      | 16      | 14      | 12      | 9       | 6       | 15      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 3       | Glass    | Mixer    | Expensive | 9       | 12      | 11      | 11      | 11      | 11      | 11      | 12      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 4       | Aluminum | Mixer    | Expensive | 16      | 17      | 15      | 12      | 13      | 13      | 11      | 11      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 5       | Glass    | Spoon    | Cheap     | 10      | 11      | 15      | 8       | 6       | 8       | 9       | 14      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 6       | Aluminum | Spoon    | Cheap     | 12      | 13      | 14      | 13      | 9       | 13      | 14      | 9       |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 7       | Glass    | Mixer    | Cheap     | 10      | 12      | 13      | 10      | 7       | 7       | 17      | 13      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+| 8       | Aluminum | Mixer    | Cheap     | 15      | 12      | 15      | 13      | 12      | 12      | 9       | 14      |
++---------+----------+----------+-----------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+##  
+
+## **Statistical Model**
+
+### The linear model for our experiment follows
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+![](notes/qmd-conversion/media/media/image2.wmf) is the
+"scrumptiousness" measure for a brownie
+
+![](notes/qmd-conversion/media/media/image3.wmf) is the overall mean
+"scrumptiousness"
+
+![](notes/qmd-conversion/media/media/image4.wmf) is the additional
+"scrumptiousness" when pan *i* is used
+
+![](notes/qmd-conversion/media/media/image5.wmf) is the additional
+"scrumptiousness" when stirring method *j* is used
+
+![](notes/qmd-conversion/media/media/image6.wmf) is the additional
+"scrumptiousness" when mix *k* is used
+
+![](notes/qmd-conversion/media/media/image7.wmf) is the additional
+"scrumptiousness" when using pan *i* with stirring method *j* together.
+
+![](notes/qmd-conversion/media/media/image8.wmf) is the additional
+"scrumptiousness" when using pan *i* with mix *k* together.
+
+![](notes/qmd-conversion/media/media/image9.wmf) is the additional
+"scrumptiousness" when using stirring method *j* with mix *k* together.
+
+![](notes/qmd-conversion/media/media/image10.wmf)is the additional
+"scrumptiousness" when using pan *i* with stirring method *j* and mix
+*k* together.
+
+Just as with the two factor model, if the three-way interaction is not
+significant, we conclude that there is no three-way interaction and can
+drop the term from the model.
+
+Assumptions:
+
+![](notes/qmd-conversion/media/media/image11.wmf)
+
+The sketch of the ANOVA table would be:
+
+  ----------------- -------------------
+     **Source**           **Df**
+
+    Pan material           2-1=1
+
+   Stirring method         2-1=1
+
+      Mix type             2-1=1
+
+   Pan x stirring      (2-1)(2-1)=1
+
+      Pan x mix        (2-1)(2-1)=1
+
+   Stirring x mix      (2-1)(2-1)=1
+
+  Pan x Stirring x   (2-1)(2-1)(2-1)=1
+         mix        
+
+        Error         2\*2\*2(8-1)=56
+
+        Total         2\*2\*2\*8-1=63
+  ----------------- -------------------
+
+The following table presents the estimates of the marginal means,
+denoted as ![](notes/qmd-conversion/media/media/image12.wmf), the
+treatment combination marginal means, denoted as
+![](notes/qmd-conversion/media/media/image13.wmf)
+
++---------------------------------------------------+:----------------------------:+:----------------------------:+:-------------------------------------------------:+:-------------------------------------------------:+:----------------------------:+:----------------------------:+:-------------------------------------------------:+:-------------------------------------------------:+:-------------------------------------------------:+
+|                                                   | Stirring Method                                                                                                                                                                                                                                                                                                                           |                                                   |
+|                                                   +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+                                                   |
+|                                                   | Spoon                                                                                                                                                               | Mixer                                                                                                                                                               |                                                   |
+|                                                   +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+                                                   |
+|                                                   | Pan Material                                                                                                                                                        | Pan Material                                                                                                                                                        |                                                   |
++---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+---------------------------------------------------+
+| Mix Brand                                         | Glass                        | Alumin-um                    | ![](notes/qmd-conversion/media/media/image14.wmf) | ![](notes/qmd-conversion/media/media/image15.wmf) | Glass                        | Alumin-um                    | ![](notes/qmd-conversion/media/media/image16.wmf) | ![](notes/qmd-conversion/media/media/image17.wmf) | ![](notes/qmd-conversion/media/media/image18.wmf) |
++---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+---------------------------------------------------+
+| Expensive                                         | 9.75                         | 12.125                       | 10.9375                                           | 10.375                                            | 11.00                        | 13.5                         | 12.25                                             | 12.8125                                           | 11.59375                                          |
++---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+---------------------------------------------------+
+| Cheap                                             | 10.125                       | 12.125                       | 11.125                                            | 10.625                                            | 11.125                       | 12.75                        | 11.9375                                           | 12.4375                                           | 11.53125                                          |
++---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+---------------------------------------------------+
+| ![](notes/qmd-conversion/media/media/image19.wmf) | 9.9375                       | 12.125                       |                                                   |                                                   | 11.0625                      | 13.125                       |                                                   |                                                   |                                                   |
++---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+------------------------------+------------------------------+---------------------------------------------------+---------------------------------------------------+---------------------------------------------------+
+|                                                   | ![](notes/qmd-conversion/media/media/image20.wmf)11.0313    | ![](notes/qmd-conversion/media/media/image21.wmf)10.50                                                | ![](notes/qmd-conversion/media/media/image22.wmf)12.0938    | ![](notes/qmd-conversion/media/media/image23.wmf)12.525                                               |                                                   |
++---------------------------------------------------+-------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+-------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+---------------------------------------------------+
+
+Just as with the two-factor design, we can again look at simple effects,
+except now, instead of describing the effect of one factor with one
+other held constant, we now describe the effect of one factor with two
+other factors held constant. For example, the simple effect of pan
+material, given spoon stirring and expensive brand is
+
+![](notes/qmd-conversion/media/media/image24.wmf)
+
+We can interpret this as given the brownies are stirred with a spoon and
+made with the expensive brand, the brownies made in the aluminum pan are
+more "scrumptious" than those made in the glass pan.
+
+We can use simple effects to determine if there is conditional
+interaction. Conditional interaction is that given a level of the third
+variable, there is an interaction of the other two factors.
+
+This is denoted as A x B \| C. To determine if A x B \| C is nonzero
+
+![](notes/qmd-conversion/media/media/image25.wmf)
+
+We'll now explore the analysis of a three-way factorial design by
+looking at first, the analyses of the brownie data and then a set of two
+example data sets from 2x2x2 designs, that have increasingly complex
+interactions among the three factors. The basic plan for analyzing a
+three-factor design is:
+
+1.  Include all main effects, two way, and three-way interaction terms
+    and test the three-way interaction
+
+2.  If the three-way interaction term is not significant, test the
+    two-way interactions at each level of the third factor
+
+3.  Depending on the results of (1) and (2)
+
+    a.  test main effects (only for those that are not involved in any
+        interaction)
+
+    b.  test simple effects of one factor conditional on the second but
+        free of the third (when two-way interaction is significant, but
+        three-way is not)
+
+    c.  test simple effects of one factor conditional on combinations of
+        the other two (when three-way interaction is significant).
+
+The above can be completed using a two-stage approach in SAS.
+
+**Step 1:** run the analysis including all main, two-way, and three-way
+effects to see what is significant. The basic SAS program would be
+
+**proc** **glimmix**;
+
+class a b c;
+
+model y=a\|b\|c; \*or model y=a b c a\*b a\*c b\*c a\*b\*c; **run**;
+
+**Step 2:** Add necessary two-way interaction and/or main effect
+contrasts, lsmean and slice statements in order to test various
+hypotheses and estimate various differences.
+
+The first data set we'll analyze is the brownie data set using the basic
+SAS Program:
+
+**proc** **glimmix** data=brownies;
+
+class pan stir mix;
+
+model scrump=pan\|stir\|mix; run;
+
+The selected results from running the above program are
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+pan 1 56 11.95 0.0010
+
+stir 1 56 2.99 0.0894
+
+pan\*stir 1 56 0.01 0.9194
+
+mix 1 56 0.01 0.9194
+
+pan\*mix 1 56 0.26 0.6132
+
+stir\*mix 1 56 0.17 0.6858
+
+pan\*stir\*mix 1 56 0.04 0.8396
+
+First we look at the three-way interaction and see that it is not
+significant. We can then look at the two-way interactions and see that
+none of these are significant. Finally, we can look at the main effects,
+because none of the interactions are significant. We see that there is a
+significant effect of pan on the \"scrumptiousness\" of the brownies and
+that the stirring method is approaching significance. We then go to Step
+2 and add the following lsmeans statement to get the estimates of the
+main effects.
+
+lsmeans pan stir mix/diff;
+
+which produce the following output
+
+pan Least Squares Means
+
+Standard
+
+pan Estimate Error DF t Value Pr \> \|t\|
+
+a 12.6250 0.4217 60 29.94 \<.0001
+
+g 10.5000 0.4217 60 24.90 \<.0001
+
+Differences of pan Least Squares Means
+
+Standard
+
+pan \_pan Estimate Error DF t Value Pr \> \|t\|
+
+a g 2.1250 0.5963 60 3.56 0.0007
+
+stir Least Squares Means
+
+Standard
+
+stir Estimate Error DF t Value Pr \> \|t\|
+
+m 12.0938 0.4217 60 28.68 \<.0001
+
+s 11.0313 0.4217 60 26.16 \<.0001
+
+Differences of stir Least Squares Means
+
+Standard
+
+stir \_stir Estimate Error DF t Value Pr \> \|t\|
+
+m s 1.0625 0.5963 60 1.78 0.0798
+
+mix Least Squares Means
+
+Standard
+
+mix Estimate Error DF t Value Pr \> \|t\|
+
+c 11.5313 0.4217 60 27.35 \<.0001
+
+e 11.5938 0.4217 60 27.50 \<.0001
+
+Differences of mix Least Squares Means
+
+Standard
+
+mix \_mix Estimate Error DF t Value Pr \> \|t\|
+
+c e -0.06250 0.5963 60 -0.10 0.9169
+
+From the least square means we can see that brownies baked in aluminum
+pans are rated significantly higher in \"scrumptiousness\" than brownies
+baked in glass pans (p=0.0007). There is a suggestive trend in the
+difference between mixer and spoon stirring (p=0.0798) with the brownies
+stirred with the mixer rated higher in \"scrumptiousness\" than the
+brownies mixed with a spoon. There is not a significant difference in
+the rating for \"scrumptiousness\" between the cheap and expensive
+brands of brownie mix. Based on these results, I would recommend, based
+on cost, mixing the cheap brownie mix with a mixer and baking in an
+aluminum pan in order to get the most \"scrumptious\" brownies.
+
+Data Set 2:
+
+Obs a b c y
+
+1 1 1 1 228.2
+
+2 1 1 1 216.9
+
+3 1 1 1 220.4
+
+4 1 1 2 249.7
+
+5 1 1 2 232.1
+
+6 1 1 2 248.7
+
+7 1 2 1 239.5
+
+8 1 2 1 243.9
+
+9 1 2 1 235.9
+
+10 1 2 2 252.0
+
+11 1 2 2 241.3
+
+12 1 2 2 249.9
+
+13 2 1 1 264.5
+
+14 2 1 1 253.7
+
+15 2 1 1 246.4
+
+16 2 1 2 283.4
+
+17 2 1 2 263.3
+
+18 2 1 2 264.5
+
+19 2 2 1 227.1
+
+20 2 2 1 225.6
+
+21 2 2 1 243.5
+
+22 2 2 2 245.6
+
+23 2 2 2 236.6
+
+24 2 2 2 254.8
+
+**proc** **glimmix** data=two;
+
+class a b c;
+
+model y=a\|b\|c; \*or model y=a b c a\*b a\*c b\*c a\*b\*c;
+
+**run**;
+
+### Results using the initial analysis are
+
+The GLIMMIX Procedure
+
+Fit Statistics
+
+CAIC (smaller is better) 156.43
+
+HQIC (smaller is better) 140.83
+
+Pearson Chi-Square 1141.66
+
+Pearson Chi-Square / DF 71.35
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+a 1 16 13.23 0.0022
+
+b 1 16 3.38 0.0846
+
+a\*b 1 16 25.53 0.0001
+
+c 1 16 18.15 0.0006
+
+a\*c 1 16 0.00 0.9715
+
+b\*c 1 16 1.28 0.2738
+
+a\*b\*c 1 16 0.73 0.4062
+
+First looking at the three-way interaction, we see that it is not
+significant. However, we now have a significant A x B interaction. We
+now can proceed to look at the simple effects of A\|B~j~ and the main
+effect of C, which was not involved in any significant interaction.
+
+**proc** **glimmix** data=two;
+
+class a b c;
+
+model y=a\|b c;
+
+lsmeans c/diff;
+
+lsmeans a\*b/diff slicediff=a slicediff=b;
+
+ods output lsmeans=lsmn;
+
+**run**;
+
+This produces the following output:
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+a 1 19 13.95 0.0014
+
+b 1 19 3.57 0.0743
+
+a\*b 1 19 26.93 \<.0001
+
+c 1 19 19.14 0.0003
+
+c Least Squares Means
+
+Standard
+
+c Estimate Error DF t Value Pr \> \|t\|
+
+1 237.13 2.3743 19 99.87 \<.0001
+
+2 251.83 2.3743 19 106.06 \<.0001
+
+Differences of c Least Squares Means
+
+Standard
+
+c \_c Estimate Error DF t Value Pr \> \|t\|
+
+1 2 -14.6917 3.3578 19 -4.38 0.0003
+
+a\*b Least Squares Means
+
+Standard
+
+a b Estimate Error DF t Value Pr \> \|t\|
+
+1 1 232.67 3.3578 19 69.29 \<.0001
+
+1 2 243.75 3.3578 19 72.59 \<.0001
+
+2 1 262.63 3.3578 19 78.22 \<.0001
+
+2 2 238.87 3.3578 19 71.14 \<.0001
+
+Differences of a\*b Least Squares Means
+
+Standard
+
+a b \_a \_b Estimate Error DF t Value Pr \> \|t\|
+
+1 1 1 2 -11.0833 4.7486 19 -2.33 0.0307
+
+1 1 2 1 -29.9667 4.7486 19 -6.31 \<.0001
+
+1 1 2 2 -6.2000 4.7486 19 -1.31 0.2073
+
+1 2 2 1 -18.8833 4.7486 19 -3.98 0.0008
+
+1 2 2 2 4.8833 4.7486 19 1.03 0.3167
+
+2 1 2 2 23.7667 4.7486 19 5.00 \<.0001
+
+Simple Effect Comparisons of a\*b Least Squares Means By a
+
+Simple
+
+Effect Standard
+
+Level b \_b Estimate Error DF t Value Pr \> \|t\|
+
+a 1 1 2 -11.0833 4.7486 19 -2.33 0.0307
+
+a 2 1 2 23.7667 4.7486 19 5.00 \<.0001
+
+Simple Effect Comparisons of a\*b Least Squares Means By b
+
+Simple
+
+Effect Standard
+
+Level a \_a Estimate Error DF t Value Pr \> \|t\|
+
+b 1 1 2 -29.9667 4.7486 19 -6.31 \<.0001
+
+b 2 1 2 4.8833 4.7486 19 1.03 0.3167
+
+From the above, we can use the estimate for the C main effect, as well
+as the simple effects of A and B, conditional on the other. We can use
+the cell means to construct interaction plots in order to visualize what
+is going on. The following SAS program pulls out the a\*b cell means and
+creates a plot for A x B.
+
+**data** ploti;
+
+set lsmn;
+
+if effect=\'a\*b\';
+
+symbol i=j;
+
+**proc** **gplot** data=ploti;
+
+plot estimate\*a=b;
+
+**run**;
+
+![](notes/qmd-conversion/media/media/image26.png){width="4.190277777777778in"
+height="2.7958333333333334in"}
+
+The final data set is:
+
+Obs a b c y
+
+1 1 1 1 234.7
+
+2 1 1 1 221.3
+
+3 1 1 1 213.4
+
+4 1 1 2 238.5
+
+5 1 1 2 241.8
+
+6 1 1 2 223.3
+
+7 1 2 1 259.2
+
+8 1 2 1 227.9
+
+9 1 2 1 256.2
+
+10 1 2 2 257.0
+
+11 1 2 2 266.0
+
+12 1 2 2 255.7
+
+13 2 1 1 235.2
+
+14 2 1 1 247.6
+
+15 2 1 1 254.2
+
+16 2 1 2 268.0
+
+17 2 1 2 281.1
+
+18 2 1 2 276.8
+
+19 2 2 1 251.3
+
+20 2 2 1 277.9
+
+21 2 2 1 266.8
+
+22 2 2 2 244.1
+
+23 2 2 2 259.2
+
+24 2 2 2 246.4
+
+Running these data with our model we get the following results:
+
+**proc** glim**mix** data=three;
+
+class a b c;
+
+model y=a\|b\|c; \*or model y=a b c a\*b a\*c b\*c a\*b\*c;
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+a 1 16 16.43 0.0009
+
+b 1 16 6.26 0.0236
+
+a\*b 1 16 9.95 0.0061
+
+c 1 16 4.53 0.0491
+
+a\*c 1 16 0.26 0.6153
+
+b\*c 1 16 6.47 0.0217
+
+a\*b\*c 1 16 6.70 0.0198
+
+We look at the three-way interaction first and see that it is
+significant. We can first look at the three-way interaction plot to see
+what is going on or also examine the simple effects of one factor
+conditional on combinations of the other two. Note that there are many
+different ways that we can look at this. We can look at the a\*b
+interaction at the different levels of c, the b\*c interaction at the
+different levels of a, the a\*c interaction at the different levels of
+a. We just need to look at one of these to explain the three-way
+interaction. I am going to arbitrarily pick the a\*b at the different
+levels of c to investigate further.
+
+ods graphics on;
+
+**proc** **glimmix** data=three;
+
+class a b c;
+
+model y=a\|b\|c;
+
+lsmeans a\*b\*c/plot=meanplot (sliceby=b plotby=c join)
+
+ods graphics off;
+
+Which produces the following two figures:
+
+![](notes/qmd-conversion/media/media/image27.png){width="4.440277777777778in"
+height="3.329861111111111in"}
+
+![](notes/qmd-conversion/media/media/image28.png){width="4.373611111111111in"
+height="3.279861111111111in"}
+
+It doesn't look like there is any interaction between A and B at C=1.
+This can be test formally using a contrast. If we were to write out the
+equation using the effects we would have the following:
+
+![](notes/qmd-conversion/media/media/image29.wmf)![](notes/qmd-conversion/media/media/image30.wmf)
+
+From this we can see that the contrast involves the A x B interaction
+and the A x B x C interaction. We use the signs in front of the
+interaction terms to build the contrast in SAS with the following
+statement
+
+contrast \'a\*b at c=1\' a\*b **1** -**1** -**1** **1** a\*b\*c **1**
+**0** -**1** **0** -**1** **0** **1** **0**;
+
+Which produces the following results
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+a\*b at c=1 1 16 0.16 0.6945
+
+These results support the graph that there is no A x B interaction for
+C=1. Therefore, we can then examine the A and B main effects for C=1,
+using the slice statement.
+
+lsmeans a\*c/slicediff=c;
+
+lsmeans b\*c/slicediff=c;
+
+Producing the following results:
+
+Simple Effect Comparisons of a\*c Least Squares Means By c
+
+Simple
+
+Effect Standard
+
+Level a \_a Estimate Error DF t Value Pr \> \|t\|
+
+c 1 1 2 -20.0500 6.2094 16 -3.23 0.0052
+
+c 2 1 2 -15.5500 6.2094 16 -2.50 0.0235
+
+Simple Effect Comparisons of b\*c Least Squares Means By c
+
+Simple
+
+Effect Standard
+
+Level b \_b Estimate Error DF t Value Pr \> \|t\|
+
+c 1 1 2 -22.1500 6.2094 16 -3.57 0.0026
+
+c 2 1 2 0.1833 6.2094 16 0.03 0.9768
+
+From the above, we see that there is an A main effect and a B main
+effect at C=1. We cannot look at the effects at C=2, because only A
+shows a main effect, while B does not. We need to first examine the A x
+B interaction at C=2. First go back and look at the second figure
+produced by the earlier SAS statements.
+
+This figure shows that there is an A x B interaction at C=2, We\'ll test
+this statistically by deriving the appropriate contrast as above
+
+![](notes/qmd-conversion/media/media/image31.wmf)
+
+The following SAS statement constructs the contrast
+
+contrast \'a\*b at c=2\' a\*b **1** -**1** -**1** **1**
+
+a\*b\*c **0** **1**
+
+**0** -**1**
+
+**0** -**1**
+
+**0** **1**;
+
+Producing the following
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+a\*b at c=2 1 16 16.49 0.0009
+
+Here the A x B interaction is significant. Therefore, we cannot look at
+the main effects of A and B when C=2, only the simple effects. These are
+produced with the following statement
+
+lsmeans a\*b\*c/slicediff=b\*c slicediff=a\*c;
+
+We can then look at the simple effect of A given B=1,C=2 and the simple
+effect of A given B=2, C=2.
+
+Simple Effect Comparisons of a\*b\*c Least Squares Means By b\*c
+
+Simple
+
+Effect Standard
+
+Level a \_a Estimate Error DF t Value Pr \> \|t\|
+
+b\*c 1 1 1 2 -22.5333 8.7815 16 -2.57 0.0207
+
+**b\*c 1 2 1 2 -40.7667 8.7815 16 -4.64 0.0003**
+
+b\*c 2 1 1 2 -17.5667 8.7815 16 -2.00 0.0627
+
+**b\*c 2 2 1 2 9.6667 8.7815 16 1.10 0.2873**
+
+Simple Effect Comparisons of a\*b\*c Least Squares Means By a\*c
+
+Simple
+
+Effect Standard
+
+Level b \_b Estimate Error DF t Value Pr \> \|t\|
+
+a\*c 1 1 1 2 -24.6333 8.7815 16 -2.81 0.0127
+
+**a\*c 1 2 1 2 -25.0333 8.7815 16 -2.85 0.0116**
+
+a\*c 2 1 1 2 -19.6667 8.7815 16 -2.24 0.0397
+
+**a\*c 2 2 1 2 25.4000 8.7815 16 2.89 0.0106**
+
+So when B=1 and C=2, the second level of A has a significantly greater
+effect on the response than the first level of A (-40.7667). However
+when B=2 and C=2, there is not a significant difference in the response
+between the two levels of A (9.667). When we look at the comparison of
+the simple effect of B, we see that when A=1 and C=2, the second level
+of B has a significantly greater effect on the response than the first
+level of B (-25.0333). However, when A=2 and C=2, the first level of B
+has a significantly greater effect on the response than the second level
+of B. So both of these again show us where our three-way interactions
+are occurring.

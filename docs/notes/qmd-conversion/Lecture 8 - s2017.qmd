@@ -1,0 +1,701 @@
+# Row-Column Designs
+
+With the RCBD, we saw we could block for one factor to reduce extraneous
+variability. We can expand this by including two blocking factors rather
+than one in order to possibly be able to increase precision while still
+using the same number of experimental units as we did in a RCBD. These
+designs where we include two blocking factors are called row-column
+designs. There are a number of different row-column designs. The ones
+that we'll be covering in detail are called complete row-column designs.
+
+- Latin squares
+
+- Latin rectangles
+
+A complete row-column design that we will not be covering in detail is
+the cross-over design.
+
+There are also incomplete row-column designs, which we won't be covering
+in detail.
+
+- Youden squares (where one row or column is removed from a Latin
+  Square)
+
+- generalized row-column designs
+
+When are row column designs appropriate?
+
+- field experiments with two gradients
+
+- greenhouses with both light and temperature gradients
+
+- experiments where subjects are observed on more than one occasion
+
+Following is the generic model for a row-column design:
+
+observation= row + column + treatment + error
+
+Just as there were with the RCBD, there are assumptions that must be
+made:
+
+- no row x column interaction
+
+- no row x treatment interaction
+
+- no column x treatment interaction
+
+**Latin Squares**
+
+The first row-column design that we'll look at is the Latin Square. In a
+Latin Square:
+
+- the number of rows and number of columns are the same
+
+- the number of levels of treatments are the same as the number of rows
+
+We'll look at an example. We're interested in comparing five kinds of
+adhesive, which are affected by both temperature and humidity. We know
+that both temperature and humidity vary across days and over time
+throughout the day. Therefore, day and hour of the day could be
+considered two possible blocking factors to try and reduce extraneous
+variability. Following is a Latin square for the five treatments blocked
+on day and time of day:
+
+  ----------- ----------- ----------- ----------- ----------- -----------
+              Day 1       Day 2       Day 3       Day 4       Day 5
+
+  9:00        T1          T2          T4          T3          T5
+
+  11:00       T3          T1          T5          T2          T4
+
+  1:00        T4          T3          T2          T5          T1
+
+  3:00        T2          T5          T1          T4          T3
+
+  5:00        T5          T4          T3          T1          T2
+  ----------- ----------- ----------- ----------- ----------- -----------
+
+The number of rows=number of columns=number of treatments=5.
+
+This is called a 5 x 5 Latin square, where each treatment is replicated
+5 times. With a Latin square design, we are able to control for 5 rows x
+5 columns x 5 treatments using only 5 x 5 = 25 experimental units. If we
+were to do this in a full 5 treatment x 5 rows x 5 column factorial, we
+would have required 5 x 5 x 5 = 125 experimental units. This is one of
+the advantages of the Latin square design. We have potential for a great
+gain in efficiency.
+
+**Model for Latin Square**
+
+The model for a Latin square is
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+Just as with the RCBD, the rows and columns can be considered either
+random or fixed.
+
+**ANOVA**
+
+The sketch of the analysis of variance for a Latin square is
+
+  ----------------------- ----------------
+  Source                  D.F.
+
+  Rows                    t-1
+
+  Columns                 t-1
+
+  Treatment               t-1
+
+  Error                   (t-1)(t-2)
+
+  Total                   t\*t-1
+  ----------------------- ----------------
+
+For example, we consider an experiment to study four varieties of wheat.
+
+Treatment design
+
+- four varieties of wheat
+
+  - A=Baladi 16
+
+  - B=Mokhtar
+
+  - C=Giza 139
+
+  - D=Thatcher
+
+Dependent variable
+
+- plot yield in kg
+
+Experimental design
+
+- gradients running parallel to both sides of the field
+
+- field can be divided into 4 rows and 4 columns, resulting in plot
+  sizes of 42 m^2^
+
+- Latin square
+
+Formula
+
+![](notes/qmd-conversion/media/media/image2.wmf)
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+ANOVA
+
+  ------------ -------------- --------------------------------------------------
+  Source       Df             EMS
+
+  Row          t-1=3          ![](notes/qmd-conversion/media/media/image4.wmf)
+
+  Column       t-1=3          ![](notes/qmd-conversion/media/media/image5.wmf)
+
+  Variety      t-1=3          ![](notes/qmd-conversion/media/media/image6.wmf)
+
+  Error        (t-1)(t-2)=6   ![](notes/qmd-conversion/media/media/image7.wmf)
+  ------------ -------------- --------------------------------------------------
+
+The following is the actual field layout and yields measured:
+
++:--------------:+:--------------:+:--------------:+:--------------:+:--------------:+
+| Column                                                                             |
++----------------+----------------+----------------+----------------+----------------+
+| Row            | 1              | 2              | 3              | 4              |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 10.5(C)        | 7.7(D)         | 12.0(B)        | 13.2(A)        |
++----------------+----------------+----------------+----------------+----------------+
+| 2              | 11.1(B)        | 12.0(A)        | 10.3(C)        | 7.5(D)         |
++----------------+----------------+----------------+----------------+----------------+
+| 3              | 5.8(D)         | 12.2(C)        | 11.2(A)        | 13.7(B)        |
++----------------+----------------+----------------+----------------+----------------+
+| 4              | 11.6(A)        | 12.3(B)        | 5.9(D)         | 10.2(C)        |
++----------------+----------------+----------------+----------------+----------------+
+
+We'll now analyze the data in SAS similar to the analysis of the RCBD.
+The following program reads in the data and performs the basic analysis.
+
+**data** wheat;
+
+input row @@;
+
+do col=**1** to **4**;
+
+input variety \$ yield @@;
+
+OUTPUT;
+
+end;
+
+datalines;
+
+1 C 10.5 D 7.7 B 12.0 A 13.2
+
+2 B 11.1 A 12.0 C 10.3 D 7.5
+
+3 D 5.8 C 12.2 A 11.2 B 13.7
+
+4 A 11.6 B 12.3 D 5.9 C 10.2
+
+;
+
+**RUN**;
+
+**proc** glim**mix**;
+
+class row col variety;
+
+model yield= variety;
+
+random row col;
+
+**RUN**;
+
+Which produces the following results:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+row 0.04958 0.1482
+
+col 0.4533 0.4673
+
+Residual 0.4533 0.2617
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+variety 3 6 58.03 \<.0001
+
+From the above, we see that there is a difference among the four
+varieties of wheat in yield. We could investigate these differences
+using the differences in the means (LSD, other multiple comparison
+procedures) as before. Just like the CRD and RCBD, the Latin square is
+an experimental design, and just like the CRD and RCBD, it can be used
+with any treatment design.
+
+Summary of Latin square design
+
+- provides better control of the experimental material by allowing
+  control of two sources of variation
+
+- number treatments=number rows=number columns
+
+  - may be restrictive
+
+    - If large number of treatments, may not be possible or desirable to
+      use as much replication as required
+
+    - If small number of treatments(t=3, in particular), error degrees
+      of freedom very small
+
+- tradeoff between the reduction in random noise and the decrease in
+  degrees of freedom due to adding the second blocking factor
+
+  **Latin Rectangles and Replicated Latin Squares**
+
+If the number of treatments is small, then it is often a good idea to
+use multiple Latin squares. This provides the replication that a single
+Latin square does not provide. Squares can be combined in many different
+ways.
+
+**Latin Rectangles**
+
+If we consider an experiment with three treatments and we have blocking
+factors of growth chamber and occasion. From sample size calculations
+based on previous experiments and literature review, we have determined
+that three replications per treatment (which is what we would have with
+a Latin square) would not be adequate, so we decide to use six occasions
+rather than three. The experiment plan is presented in the following
+table.
+
++---------+:-------------:+:-------------:+:-------------:+:-------------:+:-------------:+:-------------:+
+| Chamber | Occasion                                                                                      |
+|         +---------------+---------------+---------------+---------------+---------------+---------------+
+|         | 1             | 2             | 3             | 4             | 5             | 6             |
++---------+---------------+---------------+---------------+---------------+---------------+---------------+
+| 1       | A             | C             | C             | A             | B             | B             |
++---------+---------------+---------------+---------------+---------------+---------------+---------------+
+| 2       | B             | B             | A             | C             | C             | A             |
++---------+---------------+---------------+---------------+---------------+---------------+---------------+
+| 3       | C             | A             | B             | B             | A             | C             |
++---------+---------------+---------------+---------------+---------------+---------------+---------------+
+
+There are two squares with rows common across squares. Each square would
+have a separate randomization. In general, we could have *s* squares
+with rows common across squares.
+
+If we had carried the experiment out as a 3 x 3 Latin square, we would
+have the following ANOVA table:
+
+  ----------------------- ----------------
+  Source                  D.F.
+
+  Chambers (Rows)         t-1=2
+
+  Occasion (Columns)      t-1=2
+
+  Treatment               t-1=2
+
+  Error                   (t-1)(t-2)=2
+
+  Total                   t\*t-1=8
+  ----------------------- ----------------
+
+If we carried out the experiment as described with the 6 occasions, the
+number of rows equals the number of treatments and the number of columns
+equals some constant *s* times the number of treatments. Therefore, each
+treatment appears an equal number of times in each row and column and
+the number of replications equals the number of columns. This is called
+a Latin rectangle. The ANOVA table for this would be:
+
+  ----------------------- -----------------
+  Source                  D.F.
+
+  Chambers (Rows)         t-1=2
+
+  Occasion (Columns)      *s*t-1=5
+
+  Treatment               t-1=2
+
+  Error                   (t-1)(*s*t-2)=8
+
+  Total                   *s\**t\*t-1=17
+  ----------------------- -----------------
+
+**Replicated Latin square design**
+
+We can also incorporate more replication by using *s* separate squares.
+This is called a replicated Latin squares design, where each square
+requires a separate randomization. We\'ll now consider an example of a
+design where we have only two treatments and there are two blocking
+criteria that may affect the response:
+
+- time period
+
+- subject
+
+We\'ll first look at this as a single Latin square. With two treatments,
+we have two columns (subjects) and two rows (time period). The two
+subjects are given both treatments, one in each of the two periods. The
+initial square and ANOVA table look like:
+
+  ------------ ----------- -----------
+  **Period**   **Subject   **Subject
+               1**         2**
+
+  **1**        **A**       **B**
+
+  **2**        **B**       **A**
+  ------------ ----------- -----------
+
+**In Class Exercise: Fill out the ANOVA for the Latin Square above:**
+
+  -------------- --------------
+  **Source**         **df**
+
+  **Subject**    
+
+  **Period**     
+
+  **Trt**        
+
+  **error**      
+
+  **total**      
+  -------------- --------------
+
+Do you see a problem with the table? What should the researcher do?
+
+Following is the same experiment, but with 8 subjects rather than 2,
+which means we can have four squares.
+
+Square 1: Square 2:
+
+  ------------ ----------- -----------
+  **Period**   **Subject   **Subject
+               1**         2**
+
+  **1**        **B**       **A**
+
+  **2**        **A**       **B**
+  ------------ ----------- -----------
+
+  ------------ ----------- -----------
+  **Period**   **Subject   **Subject
+               1**         2**
+
+  **1**        **A**       **B**
+
+  **2**        **B**       **A**
+  ------------ ----------- -----------
+
+Square 3: Square 4:
+
+  ------------ ----------- -----------
+  **Period**   **Subject   **Subject
+               1**         2**
+
+  **1**        **B**       **A**
+
+  **2**        **A**       **B**
+  ------------ ----------- -----------
+
+  ------------ ----------- -----------
+  **Period**   **Subject   **Subject
+               1**         2**
+
+  **1**        **A**       **B**
+
+  **2**        **B**       **A**
+  ------------ ----------- -----------
+
+Following is the statistical model that corresponds to a replicated
+Latin square, where there are *s* separate squares in which rows and
+columns of one square do not have any relationship to rows and columns
+of the other squares:
+
+![](notes/qmd-conversion/media/media/image8.wmf)
+
+where:
+
+- *i=1,\...,s* squares
+
+<!-- -->
+
+- *j=1,\...,t* rows within each square
+
+<!-- -->
+
+- *k=1,\...,t* columns within each square
+
+<!-- -->
+
+- *l=1,\...,t* treatments.
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+There are a total of *s\*t\*t* observations.
+
+**In Class Exercise: Fill out the DF for the above replicated Latin
+Square**
+
+  ------------------- ------------------
+  Source              Df
+
+  square              
+
+  row(square)         
+
+  column(square)      
+
+  treatment           
+
+  treatment\*square   
+
+  error               
+
+  total               
+  ------------------- ------------------
+
+What additional model assumption do we need to make in the above ANOVA,
+when t=2?
+
+If t ≥ 3, then we would have degrees of freedom for estimating the
+error, although the treatment\*square interaction is still often pooled
+with the error. This is a reasonable thing to do if the treatment
+effects are expected to be similar across squares.
+
+We\'ll now consider an example of a replicated Latin squares study. An
+oil company tested four different blends of gasoline for fuel
+efficiency. They had four models of cars and eight drivers. So, the
+treatment design is unstructured, while the experimental design will be
+a replicated Latin squares with two squares. Although the rows really go
+across squares (models are rows) we are going to nest the rows within
+squares (replicated Latin squares) for the sake of this example.
+
++:-----:+:------------:+:------------:+:------------:+:------------:+:------------:+:------------:+:------------:+:------------:+
+| Model | **Driver**                                                                                                            |
+|       +-----------------------------------------------------------+-----------------------------------------------------------+
+|       | Square 1                                                  | Square 2                                                  |
+|       +--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+|       | 1            | 2            | 3            | 4            | 5            | 6            | 7            | 8            |
++-------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+| I     | 15.5(D)      | 16.3(B)      | 10.8(C)      | 14.7(A)      | 16.6(B)      | 15.1(A)      | 15.4(D)      | 10.0(C)      |
++-------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+| II    | 33.9(B)      | 26.6(C)      | 31.1(A)      | 34.0(D)      | 27.0(C)      | 34.6(D)      | 33.8(B)      | 30.5(A)      |
++-------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+| III   | 13.2(C)      | 19.4(A)      | 17.1(D)      | 19.7(B)      | 19.8(A)      | 21.0(B)      | 13.0(C)      | 16.4(D)      |
++-------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+| IV    | 29.1(A)      | 22.8(D)      | 30.3(B)      | 21.6(C)      | 23.1(D)      | 22.4(C)      | 28.9(A)      | 29.8(B)      |
++-------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
+
+- Columns -- driver
+
+- Rows -- models of car
+
+The SAS program to read in the data and perform the analyses is as
+follows, treating both driver and model as random:
+
+**data** mpga;
+
+LENGTH MODEL \$3.;
+
+input square driver model \$ blend \$ mpg @@;
+
+datalines;
+
+**1 1 I D 15.5 1 2 I B 16.3 1 3 I C 10.8 1 4 I A 14.7**
+
+**2 5 I B 16.6 2 6 I A 15.1 2 7 I D 15.4 2 8 I C 10.0**
+
+**1 1 II B 33.9 1 2 II C 26.6 1 3 II A 31.1 1 4 II D 34.0**
+
+**2 5 II C 27.0 2 6 II D 34.6 2 7 II B 33.8 2 8 II A 30.5**
+
+**1 1 III C 13.2 1 2 III A 19.4 1 3 III D 17.1 1 4 III B 19.7**
+
+**2 5 III A 19.8 2 6 III B 21.0 2 7 III C 13.0 2 8 III D 16.4**
+
+**1 1 IV A 29.1 1 2 IV D 22.8 1 3 IV B 30.3 1 4 IV C 21.6**
+
+**2 5 IV D 23.1 2 6 IV C 22.4 2 7 IV A 28.9 2 8 IV B 29.8**
+
+;
+
+**proc** **glimmix**;
+
+class square driver model blend;
+
+model mpg= square blend square\*blend;
+
+random driver(square) model(square);
+
+**run**;
+
+Which produces the following results:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+driver(square) 0 .
+
+MODEL(square) 60.7155 35.5493
+
+Residual 3.4232 1.1411
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+square 1 6 0.00 0.9888
+
+blend 3 12 21.61 \<.0001
+
+square\*blend 3 12 0.01 0.9990
+
+Note that the estimated variance for the driver(square) was negative, so
+SAS set it to 0. If we anticipate that there won\'t be a square by
+treatment interaction effect, then we can pool this effect with the
+error term in order to give us greater precision in estimating our
+error. All we need to do is drop the interaction term from the model, as
+demonstrated with the following code:
+
+**proc** **glimmix**;
+
+class square driver model blend;
+
+model mpg= square blend;
+
+random driver(square) model(square);
+
+**run**;
+
+Which produces the following output:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+driver(square) 0 .
+
+MODEL(square) 60.8369 35.5489
+
+Residual 2.9379 0.9067
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+square 1 6 0.00 0.9888
+
+blend 3 15 25.18 \<.0001
+
+Note that the degrees of freedom (and sum of squares) that were
+originally used in the square by treatment interaction term, have now
+been pooled with the error term. Note that there are significant
+differences in the blends on their effect on mpg, which can be looked at
+further with an lsmeans statement.
+
+# 
+
+# Randomization of Latin Square Using SAS
+
+SAS has a procedure, PROC PLAN which allows you to generate a Latin
+Square randomization. The following code produces the randomization for
+a 4 x 4 Latin square. Note that the seed number should be changed in
+order to get a new randomization. If you don't need to be able to
+reproduce the exact same randomization, you can use 0 for the seed and
+SAS will use the system clock as a seed.
+
+title \'Randomization of a Latin Square Design\';
+
+**proc** **plan** seed=**37430**;
+
+factors rows=**4** ordered cols=**4** ordered / noprint;
+
+treatments tmts=**4** cyclic;
+
+output out=g
+
+rows cvals=(\'Row 1\' \'Row 2\' \'Row 3\' \'Row 4\') random
+
+cols cvals=(\'Col 1\' \'Col 2\' \'Col 3\' \'Col 4\') random
+
+tmts cvals=(\'Type 1\' \'Type 2\' \'Type 3\' \'Type 4\') random;
+
+**quit**;
+
+**proc** **sort** data=g;
+
+by rows cols;
+
+**proc** **print** data=g;
+
+run;
+
+Obs rows cols tmts
+
+1 Row 1 Col 1 Type 1
+
+2 Row 1 Col 2 Type 3
+
+3 Row 1 Col 3 Type 2
+
+4 Row 1 Col 4 Type 4
+
+5 Row 2 Col 1 Type 3
+
+6 Row 2 Col 2 Type 4
+
+7 Row 2 Col 3 Type 1
+
+8 Row 2 Col 4 Type 2
+
+9 Row 3 Col 1 Type 2
+
+10 Row 3 Col 2 Type 1
+
+11 Row 3 Col 3 Type 4
+
+12 Row 3 Col 4 Type 3
+
+13 Row 4 Col 1 Type 4
+
+14 Row 4 Col 2 Type 2
+
+15 Row 4 Col 3 Type 3
+
+16 Row 4 Col 4 Type 1
+
++:--------------:+:--------------:+:--------------:+:--------------:+:--------------:+
+| Column                                                                             |
++----------------+----------------+----------------+----------------+----------------+
+| Row            | 1              | 2              | 3              | 4              |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | Type 1         | Type 3         | Type 2         | Type 4         |
++----------------+----------------+----------------+----------------+----------------+
+| 2              | Type 3         | Type 4         | Type 1         | Type 2         |
++----------------+----------------+----------------+----------------+----------------+
+| 3              | Type 2         | Type 1         | Type 4         | Type 3         |
++----------------+----------------+----------------+----------------+----------------+
+| 4              | Type 4         | Type 2         | Type 3         | Type 1         |
++----------------+----------------+----------------+----------------+----------------+

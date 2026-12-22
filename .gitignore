@@ -1,0 +1,9 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+old/
+/.quarto/
+**/*.quarto_ipynb
+*.DS_Store
+*.sh

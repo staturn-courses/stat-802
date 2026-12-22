@@ -1,0 +1,37 @@
+setwd("C:\\Users\\Reka\\Documents\\Stat802\\Rekas_files\\lecture_notes_4")
+data<-read.csv("beef_cereal_data.csv")
+library(phia)
+
+model<- lm(Weight ~ Source*Amount, data=data)
+par(mfcol=c(1,2))
+plot(model, 1:2) # Plot diagnostics for the model
+anova(model)
+model.means <- interactionMeans(model)
+
+interactionMeans(model, factors="Source")
+plot(model.means)
+#plot(model.means, multiple=FALSE)
+
+testInteractions(model, pairwise="Source", across="Amount")
+
+
+
+#################################################
+boxplot(Weight~Source*Amount, data=data, ylab="Weight",main="Boxplots of Weight Data")
+with(data,interaction.plot(x.factor=Source,trace.factor=Amount,response=Weight,fun=mean,type="b",legend=T,ylab="Weight",main="Interaction Plot",pch=c(1,19)))
+
+with(data, tapply(Weight, list(Source, Amount), mean))
+with(data, tapply(Weight, list(Source, Amount), var))
+#aov.out = aov(Weight ~ Source * Amount, data=data)
+model.tables(aov.out, type="means", se=T)
+
+options(show.signif.stars=F)
+summary(aov.out)
+
+TukeyHSD(aov.out)
+plot(TukeyHSD(aov.out))
+options("contrasts")
+mm = lm(Weight ~ Source * Amount, data=data)
+summary(mm)
+
+

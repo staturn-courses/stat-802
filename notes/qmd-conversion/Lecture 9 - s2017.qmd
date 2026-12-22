@@ -1,0 +1,1203 @@
+# Repeated Measures Data
+
+Data where subjects are measured repeatedly over time
+
+- predetermined intervals (weekly)
+
+- uncontrolled -- variable intervals between measurements
+
+**Reasons for repeated measures**
+
+- ensure treatment is effective over a specified period
+
+- monitor safety aspects of the treatment over a specified period
+
+- measure length of time for treatment to become effective
+
+**Objectives of repeated measures analysis**
+
+- measure average treatment effect over time
+
+- assess possible time\*treatment interactions
+
+- assess treatment response profile (e.g. Area Under Curve (AUC), tmax,
+  cmax)
+
+- identify possible covariance patterns in the repeated measurements
+
+- determine an appropriate model to describe the time and measurement
+  relationship.
+
+Repeated measures data analyses are distinct from analyses we\'ve
+covered previously because of the covariance structure on the observed
+data. An example of a repeated measures study follows.
+
+A pharmaceutical company wants to examine the effects of three drugs on
+respiratory ability of asthma patients.
+
+- Drugs randomly assigned 24 patients
+
+- FEV1 (standard measure of respiratory ability) measured
+
+  - baseline, 1, 2, 3, 4, 5, 6, 7, 8 hours after drug administration
+
+The statistical model for this study would be:
+
+![](notes/qmd-conversion/media/media/image1.wmf)
+
+Note that this is the same model for a standard factorial. What makes
+this a repeated measures model is in the variance and covariance
+structure of the errors,
+![](notes/qmd-conversion/media/media/image2.wmf). Note that the drugs
+were randomly assigned to patients. However, the hours are not randomly
+assigned. They can only occur in a specific order. Therefore, it is not
+reasonable to assume that the errors are independent. There are two
+considerations of the covariance structure of the errors:
+
+- two measures on the same subject will usually be positively correlated
+
+- two measures close in time on the same subject are likely to be more
+  highly correlated than two measures made further apart.
+
+A **covariance pattern model** can be used to model this.
+
+The basic structure of the covariance pattern model is
+
+![](notes/qmd-conversion/media/media/image3.wmf)
+
+Where the submatrix R~i~ covariance block correspond to the ith subject
+where the dimension of the submatrix correspond to the number of
+repeated measurements for subject i. The 0's are also block matrices
+that correspond between observations of different subjects and assumes
+that the correlation between observations among subjects are zero.
+
+**Covariance patterns**
+
+There are a large number of possible covariance patterns for each of the
+submatrices R~i~ available. We will present several of the more commonly
+used patterns which are available in SAS.
+
+**Simple covariance patterns**
+
+For our example, we will include 2 subjects, where Subject 1 had 3
+visits and Subject 2 had 4 visits, where the visits are at fixed times.
+
+**Independent covariance pattern**
+
+If the within-subjects correlation is zero, the covariance model is
+called independent and is the simplest model. The number of parameters
+that need to be estimated is equal to the number of visits and assumes
+that the visits are independent. This covariance structure is also
+referred to as "heterogeneous uncorrelated" because it allows for
+differing variances at each visit. For our example, the independent
+covariance pattern would be
+
+![](notes/qmd-conversion/media/media/image4.wmf)
+
+**General or unstructured covariance pattern**
+
+However, in most experiments there is more than likely some correlation
+present.
+
+If the correlation between each pair of visits (θ~ij~) (within-subjects
+correlation) is allowed to differ and the variance for each time point
+(σ\\s\\up 6(2 )) is allowed to differ, then the covariance pattern is
+called general or unstructured. This is the most complex of the "simple
+correlation patterns". The number of parameters that need to be
+estimated is (N\*(N+1))/2. For example, if there are 4 visits (N=4),
+then the number of parameters would be (4\*5)/2=10. The general
+covariance pattern for our example follows:
+
+![](notes/qmd-conversion/media/media/image5.wmf)
+
+**First-order autoregressive covariance pattern**
+
+When time periods are evenly spaced, the first-order autoregressive
+model is sometimes appropriate. This model is also referred to as AR(1).
+In this model, the variances are the same for all of the visits and the
+covariances decrease exponentially depending on their distance (θ~ij~ =
+ρ^\|i-j\|^σ^2^). Note that the covariance is a function of the variance
+so the scalar variance can be pulled out of the matrix and that there
+are only two parameters that need to be estimated. For our example, the
+first-order autoregressive would be:
+
+![](notes/qmd-conversion/media/media/image6.wmf)
+
+**Compound symmetry covariance pattern**
+
+If all of the covariances among the visits are thought to be the same,
+then the compound symmetry covariance pattern is used. This pattern does
+not make any assumption about the relationship between the variance and
+covariance and only has two parameters that need to be estimated. Using
+a compound symmetry covariance pattern is equivalent to analyzing a
+repeated measures experiment as a split plot in time. For our example,
+this would be:
+
+![](notes/qmd-conversion/media/media/image7.wmf)
+
+**Toeplitz covariance pattern**
+
+The Toeplitz covariance is similar to the first-order autoregressive
+covariance pattern in the way that the pairs separated by the same
+distance share the same correlations. But with the Toeplitz covariance
+pattern there is no known function relating the ρ values to the
+distance. This covariance pattern makes sense when visits are equally
+spaced. The number of parameters that need to be estimated is equal to
+the maximum number of visits, which is greater than the two parameters
+needed for AR(1). For our example, the Toeplitz covariance pattern would
+be
+
+![](notes/qmd-conversion/media/media/image8.wmf)
+
+**First-order ante dependence covariance pattern**
+
+If visits are not equally spaced and the correlation structure changes
+over time, the AR(1) and Toeplitz covariance patterns no longer make the
+most sense. The first-order ante dependence covariance pattern ANTE(1)
+is a more general model that keeps the main features of the AR(1) and
+Toeplitz, but allows for unequal visit spacing and changes in the
+correlation structure over time.
+
+![](notes/qmd-conversion/media/media/image9.wmf)
+
+Note that the ANTE(1) covariance pattern
+
+- permits the variance among observations to change over time
+
+- permits the correlations to change over time (correlations between
+  pairs of observations is the product of the correlations between
+  adjacent times between observations)
+
+- 2N-1 parameters estimated. For our example 2\*4-1=7.
+
+**Selecting an appropriate covariance pattern**
+
+There are many choices of covariance patterns for modeling repeated
+measures data. Choosing the most appropriate pattern is important in
+order to draw accurate conclusions. If the covariance pattern chosen is
+too simple, then you risk increasing Type I error rate and
+underestimating standard errors. If the covariance pattern chosen is too
+complex, you sacrifice power and efficiency. As more covariance
+parameters are included, the chances of over fitting increase. There are
+tools available to help select a covariance pattern. First, there are
+graphical tools to help you visualize patterns of correlation between
+observations at different times. Secondly, there are measures of model
+fit, including **information criteria** and statistical comparison
+between models.
+
+**Information criteria**
+
+Information criteria measure the relative fit of competing covariance
+patterns. As more parameters are included in the model, the likelihood
+statistic is expected to become larger. There are three statistics based
+on the likelihood that make allowance for the number of covariance
+parameters fitted and can be used to compare two models which fit *the
+same fixed effects*. **Akaike's information criterion (AIC)**
+
+-2(log(L))+2q
+
+Where q is the number of covariance parameters and log(L) is the log of
+the likelihood for the model.
+
+The second statistic is a modification of the AIC and is called the
+**AICC**
+
+![](notes/qmd-conversion/media/media/image10.wmf)
+
+The third statistic is **Bayesian information criterion (BIC)**
+
+-2(log(L))+(q\*log(N-p))
+
+Where p is the number of fixed effects, N is the number of subjects and
+q is the number of covariance parameters. With SAS PROC GLIMMIX, models
+with smaller values of AIC, AICC and BIC mean better fit. It has been
+suggested that the AICC is the most reliable of the three.
+
+We\'ll now consider an example experiment with two different treatments
+for controlling intestinal parasites in calves. There are 20 calves, 10
+in each treatment group that are weighed 5 times (week 2, 4, 6, 8, 10).
+The data are in the following multivariate format:
+
+**data** calf;
+
+input calf trt t2 t4 t6 t8 t10;
+
+datalines;
+
+1 1 245 271 287 287 293
+
+2 1 260 290 300 313 321
+
+3 1 245 285 298 319 334
+
+4 1 268 308 309 324 336
+
+5 1 239 282 299 321 332
+
+6 1 242 263 277 299 308
+
+7 1 246 279 292 299 300
+
+8 1 270 302 321 334 337
+
+9 1 243 272 276 289 300
+
+10 1 247 275 286 302 319
+
+1 2 230 259 266 292 290
+
+2 2 258 277 293 323 340
+
+3 2 248 297 313 340 365
+
+4 2 253 292 310 333 353
+
+5 2 262 300 314 331 348
+
+6 2 237 271 288 316 333
+
+7 2 239 268 290 313 318
+
+8 2 255 293 307 336 344
+
+9 2 234 256 266 300 293
+
+10 2 259 294 313 247 362
+
+;
+
+The first thing we need to do is change it from the multivariate format
+to a univariate format.
+
+**data** calf2;
+
+set calf;
+
+time=**1**; weight=t2; output;
+
+time=**2**; weight=t4; output;
+
+time=**3**; weight=t6; output;
+
+time=**4**; weight=t8; output;
+
+time=**5**; weight=t10; output;
+
+keep calf trt time weight;
+
+run;
+
+Now we\'ll analyze the data with several different covariance models
+that were presented earlier.
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=satterth;
+
+random calf(trt);
+
+title \'Split Plot in Time\';
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=kr ;
+
+random \_residual\_/type=cs subject=calf(trt);
+
+title \'Compound Symmetry\';
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=kr;
+
+random \_residual\_/type=un subject=calf(trt);
+
+title \'Unstructured\';
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=kr;
+
+random \_residual\_/type=ar(**1**) subject=calf(trt);
+
+title \'AR(1)\';
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=kr;
+
+random \_residual\_/type=toep subject=calf(trt);
+
+title \'Toeplitz\';
+
+**proc** **glimmix** data=calf2;
+
+class calf trt time;
+
+model weight=trt time trt\*time/ddfm=kr;
+
+random \_residual\_/type=ante(**1**) subject=calf(trt);
+
+title \'Ante(1)\';
+
+Split Plot in Time
+
+Fit Statistics
+
+AIC (smaller is better) 761.53
+
+AICC (smaller is better) 761.66
+
+BIC (smaller is better) 763.52
+
+Gener. Chi-Square / DF 134.57
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+calf(trt) 194.13 73.8174
+
+Residual 134.57 22.4288
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 18 0.28 0.6050
+
+time 4 72 129.94 \<.0001
+
+trt\*time 4 72 2.31 0.0658
+
+Compound Symmetry
+
+Fit Statistics
+
+AIC (smaller is better) 761.53
+
+AICC (smaller is better) 761.66
+
+BIC (smaller is better) 763.52
+
+Gener. Chi-Square / DF 134.57
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Estimate Error
+
+calf(trt) 194.13 73.8174
+
+Residual 134.57 22.4288
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 18 0.28 0.6050
+
+time 4 72 129.94 \<.0001
+
+trt\*time 4 72 2.31 0.0658
+
+Unstructured
+
+Fit Statistics
+
+AIC (smaller is better) 716.56
+
+AICC (smaller is better) 723.05
+
+BIC (smaller is better) 731.50
+
+Gener. Chi-Square / DF 1.00
+
+Covariance Parameter Estimates
+
+Cov Standard
+
+Parm Subject Estimate Error
+
+UN(1,1) calf(trt) 130.06 43.3519
+
+UN(2,1) calf(trt) 151.06 54.4507
+
+UN(2,2) calf(trt) 234.90 78.3000
+
+UN(3,1) calf(trt) 154.42 57.3251
+
+UN(3,2) calf(trt) 240.53 82.1998
+
+UN(3,3) calf(trt) 271.47 90.4907
+
+UN(4,1) calf(trt) 79.7222 63.9200
+
+UN(4,2) calf(trt) 155.24 89.8928
+
+UN(4,3) calf(trt) 163.64 96.3279
+
+UN(4,4) calf(trt) 516.61 172.20
+
+UN(5,1) calf(trt) 175.17 72.4459
+
+UN(5,2) calf(trt) 291.99 105.53
+
+UN(5,3) calf(trt) 327.72 115.60
+
+UN(5,4) calf(trt) 201.80 127.82
+
+UN(5,5) calf(trt) 490.47 163.49
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 18 0.28 0.6050
+
+time 4 15 114.85 \<.0001
+
+trt\*time 4 15 2.93 0.0566
+
+AR(1)
+
+AIC (smaller is better) 775.97
+
+AICC (smaller is better) 776.11
+
+BIC (smaller is better) 777.96
+
+Gener. Chi-Square / DF 325.84
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Subject Estimate Error
+
+AR(1) calf(trt) 0.5612 0.08835
+
+Residual 325.84 61.5106
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 22.38 0.39 0.5370
+
+time 4 70.49 52.11 \<.0001
+
+trt\*time 4 70.49 1.06 0.3831
+
+Toeplitz
+
+Fit Statistics
+
+AIC (smaller is better) 764.65
+
+AICC (smaller is better) 765.36
+
+BIC (smaller is better) 769.63
+
+Gener. Chi-Square / DF 342.38
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Subject Estimate Error
+
+TOEP(2) calf(trt) 188.41 76.3874
+
+TOEP(3) calf(trt) 236.82 79.5366
+
+TOEP(4) calf(trt) 183.34 75.4045
+
+TOEP(5) calf(trt) 123.64 83.3977
+
+Residual 342.38 80.3044
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 18.52 0.27 0.6079
+
+time 4 24.59 83.18 \<.0001
+
+trt\*time 4 24.59 1.74 0.1724
+
+Ante(1)
+
+Fit Statistics
+
+AIC (smaller is better) 732.66
+
+AICC (smaller is better) 734.91
+
+BIC (smaller is better) 741.62
+
+Gener. Chi-Square / DF 1.00
+
+Covariance Parameter Estimates
+
+Cov Standard
+
+Parm Subject Estimate Error
+
+Var(1) calf(trt) 130.06 43.3519
+
+Var(2) calf(trt) 234.90 78.3000
+
+Var(3) calf(trt) 271.47 90.4907
+
+Var(4) calf(trt) 516.61 172.20
+
+Var(5) calf(trt) 490.47 163.49
+
+Rho(1) calf(trt) 0.8642 0.05966
+
+Rho(2) calf(trt) 0.9525 0.02186
+
+Rho(3) calf(trt) 0.4370 0.1907
+
+Rho(4) calf(trt) 0.4009 0.1978
+
+Type III Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+trt 1 19.42 0.36 0.5531
+
+time 4 25.52 151.66 \<.0001
+
+trt\*time 4 25.52 1.30 0.2953
+
+We can now compare the different candidate covariance pattern models
+using the information criteria:
+
+  --------------- --------------- --------------- ---------------
+  **Candidate         **AIC**        **AICC**         **BIC**
+  Model**                                         
+
+  **Split Plot**      761.53          761.66          763.52
+
+  **CS**              761.53          761.66          763.52
+
+  **UN**              716.56          723.05          731.50
+
+  **AR(1)**           775.97          776.11          777.96
+
+  **TOEP**            764.65          765.36          769.63
+
+  **ANTE(1)**         732.66          734.91          741.62
+  --------------- --------------- --------------- ---------------
+
+From the above, all three criteria select the most complex Unstructured
+model. When we look at the output for this model, we see that there is
+an approaching significant treatment by time interaction, so we would
+need to look further at the simple effects. Notice how the choice of the
+covariance pattern has an impact on whether or not we found the
+interaction significant. The AR(1) and Toeplitz, which were the two
+covariance patterns that fit the worst both had interactions that were
+not considered significant.
+
+# 
+
+**Treating time as continuous -- We will not be going over these notes
+in class -- They are for your information**
+
+In our last example with the 10 repeated measures over time, we treated
+time as a qualitative, rather than quantitative variable. What if we
+were interested in determining the relationship between time and the
+response and seeing if these differ over treatments. Rather than using
+our last example, where we had so many different times, we'll look at a
+simpler example.
+
+The study was conducted on human subjects to measure the effects of
+three foods on serum glucose levels. Each of the three foods was
+randomly assigned to four subjects. Serum glucose was measured for each
+of the subjects at 15, 30, and 45 minutes after the food was ingested.
+The following SAS program reads in the data. Note that I am scaling the
+minutes to hours, so that when I square the time, it is not too big.
+Sometimes, especially when you start looking at the higher order terms,
+you need to do this, in order to not run into numerical problems.
+
+**data** glucose;
+
+do diet= **1** to **3**;
+
+do rep=**1** to **4**;
+
+input subject @@;
+
+do time=**15**,**30**,**45**;
+
+input glucose @@;
+
+thr=time/**60**;
+
+th2=thr\*thr;
+
+output;
+
+end;end;end;
+
+datalines;
+
+1 28 34 32
+
+2 15 29 27
+
+3 12 33 28
+
+4 21 44 39
+
+5 22 18 12
+
+6 23 22 10
+
+7 18 16 9
+
+8 25 24 15
+
+9 31 30 39
+
+10 28 27 36
+
+11 24 26 36
+
+12 21 26 32
+
+;
+
+So this time, rather than treating time as a class variable, we want to
+treat it as a continuous variable. We have three times, so we can test
+linear and quadratic time effects as well as the treatment\*linear time
+and treatment\*quadratic time effects. We will run the full model with
+our different covariance structures and see which one appears to fit the
+best based on the AICC (note that this is a better criteria than just
+the AIC) and the BIC. The following code is for the compound symmetry
+covariance structure.
+
+**proc** **glimmix** data=glucose;
+
+class diet subject;
+
+model glucose=diet thr diet\*thr th2 diet\*th2/htype=**1** ddfm=kr;
+
+random \_residual\_/subject=subject type=cs;
+
+producing the following fit statistics:
+
+Fit Statistics
+
+AIC (smaller is better) 142.08
+
+AICC (smaller is better) 142.58
+
+BIC (smaller is better) 143.05
+
+Gener. Chi-Square / DF 7.12
+
+The following table summarizes the AICC and BIC for the various
+covariance structures:
+
+  --------------- --------------- ---------------
+  **Candidate        **AICC**         **BIC**
+  Model**                         
+
+  **CS**              142.58          143.05
+
+  **UN**              145.89          144.60
+
+  **AR(1)**           143.75          144.22
+
+  **TOEP**            145.10          145.51
+
+  **ANTE(1)**         145.54          145.11
+  --------------- --------------- ---------------
+
+Again, we want to go with the model that has the smallest value for both
+the AICC and BIC and if not different, the one with the fewest number of
+parameters. It appears that the compound symmetry is both the simplest
+and the best fit. Following is the rest of the output from the analysis
+using the compound symmetry covariance structure:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Subject Estimate Error
+
+CS subject 12.9352 7.2598
+
+Residual 7.1204 2.3735
+
+Solutions for Fixed Effects
+
+Standard
+
+Effect diet Estimate Error DF t Value Pr \> \|t\|
+
+Intercept 32.0000 6.0873 21.81 5.26 \<.0001
+
+diet 1 -48.5000 8.6088 21.81 -5.63 \<.0001
+
+diet 2 -14.5000 8.6088 21.81 -1.68 0.1064
+
+diet 3 0 . . . .
+
+thr -38.5000 26.4158 18 -1.46 0.1622
+
+thr\*diet 1 219.50 37.3576 18 5.88 \<.0001
+
+thr\*diet 2 69.5000 37.3576 18 1.86 0.0792
+
+thr\*diet 3 0 . . . .
+
+th2 58.0000 26.1449 18 2.22 0.0396
+
+th2\*diet 1 -214.00 36.9745 18 -5.79 \<.0001
+
+th2\*diet 2 -110.00 36.9745 18 -2.98 0.0081
+
+th2\*diet 3 0 . . . .
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+diet 2 9 11.11 0.0037
+
+thr 1 18 12.93 0.0021
+
+thr\*diet 2 18 44.32 \<.0001
+
+th2 1 18 10.97 0.0039
+
+th2\*diet 2 18 16.75 \<.0001
+
+So there are significant linear and quadratic time effects, as well as
+significant diet\*linear and diet\*quadratic effects. This means that
+the linear and quadratic effects are different among the diets. This
+means that we need to estimate the linear and quadratic effects within
+each diet separately. We can do this with the following code. Notice
+that I am using the noint option, which means I won't get an overall
+intercept, but by diet.
+
+**proc** **glimmix** data=glucose;
+
+class diet subject;
+
+model glucose=diet thr(diet) th2(diet)/htype=**1** ddfm=kr solution
+noint;
+
+random \_residual\_/subject=subject type=cs;
+
+ods output parameterestimates=solf;
+
+**run**;
+
+producing:
+
+Covariance Parameter Estimates
+
+Standard
+
+Cov Parm Subject Estimate Error
+
+CS subject 12.9352 7.2598
+
+Residual 7.1204 2.3735
+
+Solutions for Fixed Effects
+
+Standard
+
+Effect diet Estimate Error DF t Value Pr \> \|t\|
+
+diet 1 -16.5000 6.0873 21.81 -2.71 0.0128
+
+diet 2 17.5000 6.0873 21.81 2.87 0.0088
+
+diet 3 32.0000 6.0873 21.81 5.26 \<.0001
+
+thr(diet) 1 181.00 26.4158 18 6.85 \<.0001
+
+thr(diet) 2 31.0000 26.4158 18 1.17 0.2559
+
+thr(diet) 3 -38.5000 26.4158 18 -1.46 0.1622
+
+th2(diet) 1 -156.00 26.1449 18 -5.97 \<.0001
+
+th2(diet) 2 -52.0000 26.1449 18 -1.99 0.0621
+
+th2(diet) 3 58.0000 26.1449 18 2.22 0.0396
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+diet 3 9 175.10 \<.0001
+
+thr(diet) 3 18 33.85 \<.0001
+
+th2(diet) 3 18 14.83 \<.0001
+
+The diet effects are the intercept values for each of the diets. The thr
+is the linear effect for each diet and the th2 is the quadratic effect
+for each diet. We can use these solutions to plot the prediction
+equations for each of the diets, similar to what we did with the battery
+problem earlier this semester. The first thing we need to do before
+transposing is rename "diet" to "dieta", so that when we transpose the
+effects, we don't run into problems with two variables with the same
+name. SAS will give you an error message.
+
+**data** solf;
+
+drop diet;
+
+set solf;
+
+dieta=diet;
+
+**proc** **print** data=solf;
+
+Obs Effect Estimate StdErr DF tValue Probt dieta
+
+1 diet -16.5000 6.0873 21.81 -2.71 0.0128 1
+
+2 diet 17.5000 6.0873 21.81 2.87 0.0088 2
+
+3 diet 32.0000 6.0873 21.81 5.26 \<.0001 3
+
+4 thr(diet) 181.00 26.4158 18 6.85 \<.0001 1
+
+5 thr(diet) 31.0000 26.4158 18 1.17 0.2559 2
+
+6 thr(diet) -38.5000 26.4158 18 -1.46 0.1622 3
+
+7 th2(diet) -156.00 26.1449 18 -5.97 \<.0001 1
+
+8 th2(diet) -52.0000 26.1449 18 -1.99 0.0621 2
+
+9 th2(diet) 58.0000 26.1449 18 2.22 0.0396 3
+
+The following code transposes the data, so that it will be easier to
+plot the prediction equations. Before transposing, the data need to be
+sorted by the new "dieta" variable. When we create the transposed
+dataset, we don't want to keep any extra variables, so the keep= tells
+SAS which ones we want to keep.
+
+**proc** **sort** data=solf;
+
+by dieta;
+
+**run**;
+
+**proc** **transpose** data=solf (keep=dieta effect estimate) out=solpl;
+
+by dieta;
+
+id effect;
+
+var estimate;
+
+**proc** **print** data=solpl;
+
+**run**;
+
+thr\_ th2\_
+
+Obs dieta \_NAME\_ diet diet\_ diet\_
+
+1 1 Estimate -16.5000 181.00 -156.00
+
+2 2 Estimate 17.5000 31.0000 -52.0000
+
+3 3 Estimate 32.0000 -38.5000 58.0000
+
+So the diet variable is the intercept, the thr_diet\_ is the linear
+coefficient and the th2_diet\_ is the quadratic coefficient for each
+diet. The following code uses this dataset to create the data we want to
+use for the plots. Note that I have the x (which is the value for the
+time) within the values that were originally used for the experiment, so
+that I'm in the correct inference space.
+
+**data** ploteq;
+
+set solpl;
+
+by dieta;
+
+do x=**.25** to **.75** by **.25**;
+
+glucose=diet+thr_diet\_\*x+th2_diet\_\*x\*x;
+
+output;
+
+end;
+
+**proc** **print** data=ploteq;
+
+thr\_ th2\_
+
+Obs dieta \_NAME\_ diet diet\_ diet\_ x glucose
+
+1 1 Estimate -16.5000 181.00 -156.00 0.25 19.00
+
+2 1 Estimate -16.5000 181.00 -156.00 0.50 35.00
+
+3 1 Estimate -16.5000 181.00 -156.00 0.75 31.50
+
+4 2 Estimate 17.5000 31.0000 -52.0000 0.25 22.00
+
+5 2 Estimate 17.5000 31.0000 -52.0000 0.50 20.00
+
+6 2 Estimate 17.5000 31.0000 -52.0000 0.75 11.50
+
+7 3 Estimate 32.0000 -38.5000 58.0000 0.25 26.00
+
+8 3 Estimate 32.0000 -38.5000 58.0000 0.50 27.25
+
+9 3 Estimate 32.0000 -38.5000 58.0000 0.75 35.75
+
+And the following produces the prediction plots.
+
+goptions colors=(black) i=join;
+
+symbol1 v=star;
+
+symbol2 v=circle;
+
+symbol3 v=none;
+
+**proc** **gplot** data=ploteq;
+
+plot glucose\*x=dieta;
+
+**run**;
+
+![](notes/qmd-conversion/media/media/image11.png){width="6.788888888888889in"
+height="3.540277777777778in"}
+
+From this plot and the solutions that we used for construction the plot
+(below), we can see where the significant diet\*quadratic effect
+appears. Diet 3's quadratic effect is in the opposite direction of
+either Diets 1 or 2. The degree of the quadratic effect appears to be
+different between Diet's 1 and 2, but we don't know if they are
+statistically different. The significant linear by diet term is also
+apparent. Diet 1 has a positive linear relationship between time and
+glucose levels, while Diets 2 and 3 do not have significant linear
+relationship between time and glucose levels.
+
+Standard
+
+Effect diet Estimate Error DF t Value Pr \> \|t\|
+
+diet 1 -16.5000 6.0873 21.81 -2.71 0.0128
+
+diet 2 17.5000 6.0873 21.81 2.87 0.0088
+
+diet 3 32.0000 6.0873 21.81 5.26 \<.0001
+
+thr(diet) 1 181.00 26.4158 18 6.85 \<.0001
+
+thr(diet) 2 31.0000 26.4158 18 1.17 0.2559
+
+thr(diet) 3 -38.5000 26.4158 18 -1.46 0.1622
+
+th2(diet) 1 -156.00 26.1449 18 -5.97 \<.0001
+
+th2(diet) 2 -52.0000 26.1449 18 -1.99 0.0621
+
+th2(diet) 3 58.0000 26.1449 18 2.22 0.0396
+
+We can investigate the quadratic effect differences further using
+contrast statements. The first set of contrasts are testing if the
+linear effects are different, while the second set tests for the
+quadratic. Note that the linear effect tests need to include the
+quadratic, since we are doing type I tests. The e1 option in the model
+statement shows us how the tests are calculated under sequential sums of
+squares. Here are the coefficients that I used
+
+Type I Coefficients for thr(diet)
+
+Effect diet Row1 Row2 Row3
+
+diet 1
+
+diet 2
+
+diet 3
+
+thr(diet) 1 1
+
+thr(diet) 2 1
+
+thr(diet) 3 1
+
+th2(diet) 1 1
+
+th2(diet) 2 1
+
+th2(diet) 3 1
+
+Type I Coefficients for th2(diet)
+
+Effect diet Row1 Row2 Row3
+
+diet 1
+
+diet 2
+
+diet 3
+
+thr(diet) 1
+
+thr(diet) 2
+
+thr(diet) 3
+
+th2(diet) 1 1
+
+th2(diet) 2 1
+
+th2(diet) 3 1
+
+**proc** **glimmix** data=glucose;
+
+class diet subject;
+
+model glucose=diet thr(diet) th2(diet)/htype=**1** e1 noint solution;
+
+random \_residual\_/subject=subject type=cs;
+
+contrast \'diet 1 vs 2 linear\' thr(diet) **1** -**1** **0** th2(diet)
+**1** -**1** **0**;
+
+contrast \'diet 1 vs 3 linear\' thr(diet) **1** **0** -**1** th2(diet)
+**1** **0** -**1**;
+
+contrast \'diet 2 vs 3 linear\' thr(diet) **0** **1** -**1** th2(diet)
+**0** **1** -**1**;
+
+contrast \'diet 1 vs 2 quadratic\' th2(diet) **1** -**1** **0**;
+
+contrast \'diet 1 vs 3 quadratic\' th2(diet) **1** **0** -**1**;
+
+contrast \'diet 2 vs 3 quadratic\' th2(diet) **0** **1** -**1**;
+
+Solutions for Fixed Effects
+
+Standard
+
+Effect diet Estimate Error DF t Value Pr \> \|t\|
+
+diet 1 -16.5000 6.0873 9 -2.71 0.0240
+
+diet 2 17.5000 6.0873 9 2.87 0.0183
+
+diet 3 32.0000 6.0873 9 5.26 0.0005
+
+thr(diet) 1 181.00 26.4158 18 6.85 \<.0001
+
+thr(diet) 2 31.0000 26.4158 18 1.17 0.2559
+
+thr(diet) 3 -38.5000 26.4158 18 -1.46 0.1622
+
+th2(diet) 1 -156.00 26.1449 18 -5.97 \<.0001
+
+th2(diet) 2 -52.0000 26.1449 18 -1.99 0.0621
+
+th2(diet) 3 58.0000 26.1449 18 2.22 0.0396
+
+Type I Coefficients for diet
+
+Effect diet Row1 Row2 Row3
+
+diet 1 1
+
+diet 2 1
+
+diet 3 1
+
+thr(diet) 1 0.5
+
+thr(diet) 2 0.5
+
+thr(diet) 3 0.5
+
+th2(diet) 1 0.2917
+
+th2(diet) 2 0.2917
+
+th2(diet) 3 0.2917
+
+Type I Tests of Fixed Effects
+
+Num Den
+
+Effect DF DF F Value Pr \> F
+
+diet 3 9 175.10 \<.0001
+
+thr(diet) 3 18 33.85 \<.0001
+
+th2(diet) 3 18 14.83 \<.0001
+
+Contrasts
+
+Num Den
+
+Label DF DF F Value Pr \> F
+
+diet 1 vs 2 linear 1 18 74.29 \<.0001
+
+diet 1 vs 3 linear 1 18 1.06 0.3164
+
+diet 2 vs 3 linear 1 18 57.59 \<.0001
+
+diet 1 vs 2 quadratic 1 18 7.91 0.0115
+
+diet 1 vs 3 quadratic 1 18 33.50 \<.0001
+
+diet 2 vs 3 quadratic 1 18 8.85 0.0081
+
+So we can see that these agree with what we saw in our figure. There is
+not a difference between the linear effect of Diets 1 and 3. However
+there is between Diets 1 and 2 and 2 and 3. There are significant
+differences between all of the quadratic effects for diet. Diet 1and 2
+both had quadratic effects in the negative direction, with Diet 1 being
+significantly more negative, while Diet 3 had a quadratic effect in the
+positive direction.

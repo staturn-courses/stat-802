@@ -1,0 +1,17 @@
+setwd("C:\\Users\\howardr\\Documents\\Stat802\\Rekas_files\\lecture_notes_1a")
+data<-read.csv("rabbit_data.csv")
+attach(data)
+#install.packages("lme4")
+#library(lme4)
+#fit<-lmer(tempdiff~treatment)
+
+model<-glm(tempdiff~treatment)
+anova(model)
+summary(model)
+install.packages("multcomp")
+library(multcomp)
+
+contrasts<-glht(model,linfct=mcp(treatment="Tukey"))
+summary(contrasts)
+
+AIC(model)

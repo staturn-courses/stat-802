@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>lecture-3---s2017 – STAT 802</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 802</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../canvas.html"> 
+<span class="menu-text">Canvas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#at-the-beginning-of-the-semester-we-saw-that" id="toc-at-the-beginning-of-the-semester-we-saw-that" class="nav-link active" data-scroll-target="#at-the-beginning-of-the-semester-we-saw-that">At the beginning of the semester, we saw that</a>
+  <ul class="collapse">
+  <li><a href="#uses-of-power" id="toc-uses-of-power" class="nav-link" data-scroll-target="#uses-of-power">Uses of Power</a></li>
+  <li><a href="#calculating-power-or-power-analysis" id="toc-calculating-power-or-power-analysis" class="nav-link" data-scroll-target="#calculating-power-or-power-analysis">Calculating Power or Power Analysis</a>
+  <ul class="collapse">
+  <li><a href="#step-2-run-proc-glimmix-fixing-the-true-value-of-σ2-to-9." id="toc-step-2-run-proc-glimmix-fixing-the-true-value-of-σ2-to-9." class="nav-link" data-scroll-target="#step-2-run-proc-glimmix-fixing-the-true-value-of-σ2-to-9.">Step 2: run PROC GLIMMIX, fixing the “true” value of σ<sup>2</sup> to 9.</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<p><strong>Power</strong></p>
+<section id="at-the-beginning-of-the-semester-we-saw-that" class="level1">
+<h1>At the beginning of the semester, we saw that</h1>
+<p><img src="notes/qmd-conversion/media/media/image1.wmf" class="img-fluid"></p>
+<p>and that we estimated the F-value with the following</p>
+<p><img src="notes/qmd-conversion/media/media/image2.wmf" class="img-fluid"></p>
+<p>where</p>
+<p><img src="notes/qmd-conversion/media/media/image3.wmf" class="img-fluid"></p>
+<p>When the null hypothesis is true then</p>
+<p><img src="notes/qmd-conversion/media/media/image4.wmf" class="img-fluid"></p>
+<p>F follows a Central F distribution with numerator and denominator df of ν<sub>1</sub> and ν<sub>2</sub> , respectively.</p>
+<p>If the null hypothesis is not true then the F statistic follows a non-central <em>F</em> distribution, with the same degrees of freedom and a non-centrality parameter</p>
+<p><img src="notes/qmd-conversion/media/media/image5.wmf" class="img-fluid"></p>
+<p><img src="notes/qmd-conversion/media/media/image6.wmf" class="img-fluid"></p>
+<p>In other words, power is the probability of rejecting the null hypothesis when the null hypothesis is false.</p>
+<section id="uses-of-power" class="level2">
+<h2 class="anchored" data-anchor-id="uses-of-power">Uses of Power</h2>
+<ul>
+<li><p>Design</p>
+<ul>
+<li><p>Number of Reps – How many replications so that we have at least an 80% chance of detecting a difference</p></li>
+<li><p>Comparing alternative designs – Will using a different design increase our chance of detecting a difference</p></li>
+<li><p>Is there a reasonable chance of detecting a difference</p></li>
+</ul></li>
+<li><p>Testing for equivalence</p>
+<ul>
+<li>Are we confident that there are no differences of practical significance</li>
+</ul></li>
+</ul>
+</section>
+<section id="calculating-power-or-power-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="calculating-power-or-power-analysis">Calculating Power or Power Analysis</h2>
+<p>Again, if the null hypothesis is not true, the <em>F</em> follows a noncentral <em>F</em> with the same degrees of freedom as a central <em>F</em> but with the noncentrality parameter λ, where</p>
+<p><img src="notes/qmd-conversion/media/media/image7.wmf" class="img-fluid"> for the overall <em>F</em> test</p>
+<p>Or <img src="notes/qmd-conversion/media/media/image8.wmf" class="img-fluid"> for contrasts</p>
+<p>In general it is <img src="notes/qmd-conversion/media/media/image9.wmf" class="img-fluid"></p>
+<p>Note that the non-centrality parameter increases as either the sample size increases or the treatment effect increases or the variance of the treatment effect decreases. As the non-centrality parameter increases, the power of the test also increases.</p>
+<p>We can determine the power of an <em>F</em> test or contrast under a specified alternative by using PROC GLIMMIX to computing λ using the following three basic steps.</p>
+<ol type="1">
+<li><p>Generate or “simulate” a data set where all <em>y<sub>ij</sub></em> are set to the alternative value μ<sub>i</sub> (the “true” μ<sub>i</sub> MUST be specified by the experimenter). A “true” value of σ<sup>2</sup> must also be specified.</p></li>
+<li><p>Run PROC GLIMMIX on these data, but fix σ<sup>2</sup> at the value specified (don’t let GLIMMIX estimate σ<sup>2</sup>). Calculate the overall <em>F</em> and <em>F</em>-values for any contrasts of interest using PROC GLIMMIX. The product of the numerator df and the resulting ANOVA and contrast <em>F</em> values are the λs.</p></li>
+<li><p>Use the results of 2) in <em>F</em> probability functions to compute power.</p></li>
+</ol>
+<p>We’ll go back to our cotton weight percents example. Suppose the experimenter believes that the five “true” treatment means are</p>
+<p><img src="notes/qmd-conversion/media/media/image10.wmf" class="img-fluid"></p>
+<p>and that the error variance will be no larger than 9. In other words, he believes that the true difference in strength between 30 and 35% cotton is only 1.</p>
+<p>We are interested in finding the power of the overall <em>F</em> test for treatment differences as well as for the following two contrasts if we have only five experimental units per treatment:</p>
+<p><img src="notes/qmd-conversion/media/media/image11.wmf" class="img-fluid"></p>
+<p>at α=.05.</p>
+<p>Step 1: generate or simulate the data of “true” means.</p>
+<p><strong>data</strong> powerdat;</p>
+<p>input trt mu;</p>
+<p>do eu=<strong>1</strong> to <strong>5</strong>;</p>
+<p>output;</p>
+<p>end;</p>
+<p>datalines;</p>
+<p>15 11</p>
+<p>20 12</p>
+<p>25 15</p>
+<p>30 18</p>
+<p>35 19</p>
+<p>;</p>
+<section id="step-2-run-proc-glimmix-fixing-the-true-value-of-σ2-to-9." class="level3">
+<h3 class="anchored" data-anchor-id="step-2-run-proc-glimmix-fixing-the-true-value-of-σ2-to-9.">Step 2: run PROC GLIMMIX, fixing the “true” value of σ<sup>2</sup> to 9.</h3>
+<p><strong>proc</strong> <strong>glimmix</strong> data=powerdat;</p>
+<p>class trt;</p>
+<p>model mu=trt;</p>
+<p>parms (<strong>9</strong>)/hold=<strong>1</strong>;</p>
+<p>contrast '20-25 vs 30-35' trt <strong>0</strong> <strong>1</strong> <strong>1</strong> -<strong>1</strong> -<strong>1</strong>;</p>
+<p>contrast '30 vs 35' trt <strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong>;</p>
+<p>ods output tests3=b;</p>
+<p>ods output contrasts=c;</p>
+<p><strong>run</strong>;</p>
+<p><strong>proc</strong> <strong>print</strong> data=b;</p>
+<p><strong>proc</strong> <strong>print</strong> data=c;</p>
+<p>Which produces the following:</p>
+<p>Num Den</p>
+<p>Obs Effect DF DF FValue ProbF</p>
+<p>1 trt 4 20 6.94 0.0011</p>
+<p>and</p>
+<p>Num Den</p>
+<p>Obs Label DF DF FValue ProbF</p>
+<p>1 20-25 vs 30-35 1 20 13.89 0.0013</p>
+<p>2 30 vs 35 1 20 0.28 0.6040</p>
+<p>Step 3: Use the results from above in the <em>F</em> probability function. We'll look at the power when we set the alpha=0.1,0.05 and 0.01.</p>
+<p><strong>data</strong> power;</p>
+<p>set b c;</p>
+<p>do alpha=<strong>0.10</strong>,<strong>0.05</strong>,<strong>0.01</strong>;</p>
+<p>phi=numdf*fvalue;</p>
+<p>fcrit=finv(<strong>1</strong>-alpha,numdf,dendf,<strong>0</strong>); *find the critical value of f;</p>
+<p>power=<strong>1</strong>-probf(fcrit,numdf, dendf,phi);</p>
+<p>output;</p>
+<p>end;</p>
+<p><strong>proc</strong> <strong>print</strong>;</p>
+<p><strong>run</strong>;</p>
+<p>Which produces the following:</p>
+<p>E F</p>
+<p>f N D V P L a f p</p>
+<p>f u e a r a l c o</p>
+<p>O e m n l o b p p r w</p>
+<p>b c D D u b e h h i e</p>
+<p>s t F F e F l a i t r</p>
+<p>1 trt 4 20 6.94 0.0011 0.10 27.7778 2.24893 0.99175</p>
+<p>2 trt 4 20 6.94 0.0011 0.05 27.7778 2.86608 0.97664</p>
+<p>3 trt 4 20 6.94 0.0011 0.01 27.7778 4.43069 0.88168</p>
+<p>4 1 20 13.89 0.0013 20-25 vs 30-35 0.10 13.8889 2.97465 0.97451</p>
+<p>5 1 20 13.89 0.0013 20-25 vs 30-35 0.05 13.8889 4.35124 0.94324</p>
+<p>6 1 20 13.89 0.0013 20-25 vs 30-35 0.01 13.8889 8.09596 0.79885</p>
+<p>7 1 20 0.28 0.6040 30 vs 35 0.10 0.2778 2.97465 0.14369</p>
+<p>8 1 20 0.28 0.6040 30 vs 35 0.05 0.2778 4.35124 0.07936</p>
+<p>9 1 20 0.28 0.6040 30 vs 35 0.01 0.2778 8.09596 0.01939</p>
+<p>Notice that as our alpha level decreases, our power to detect a difference also decreases.</p>
+<p>We see that the power for the overall treatment <em>F</em> test if these are the true μ<sub>i</sub> values is very good (0.99, .98, and .88 for .1,.05, and .01 alpha). The power of the first contrast is also very good. However, the power for the second contrast is very small, which means we have little chance of detecting the true difference between the 30 % and 35 % cotton weight if the true difference is strength is 1.</p>
+<p>We can also increase our power by increasing our sample size.</p>
+<p><strong>Determining sample size</strong></p>
+<p>We can use the above programs to determine the sample size we need by trying different sample sizes in our data step. For example, if we want to have 80% power to detect the difference of 1 between the 30% and 35% cotton weight, we would need a sample size of 211 per treatment group. Running the above program with n=211 we get the following output:</p>
+<p>E F</p>
+<p>f N D V P L a f p</p>
+<p>f u e a r a l c o</p>
+<p>O e m n l o b p p r w</p>
+<p>b c D D u b e h h i e</p>
+<p>s t F F e F l a i t r</p>
+<p>7 1 1050 11.72 0.0006 30 vs 35 0.10 11.72 2.71032 0.96219</p>
+<p>8 1 1050 11.72 0.0006 30 vs 35 0.05 11.72 3.85033 0.92795</p>
+<p>9 1 1050 11.72 0.0006 30 vs 35 0.01 11.72 6.65908 0.80026</p>
+<p>SAS does have a procedure available for calculating sample size for simple designs called PROC POWER. Note that this procedure is not very flexible and can be used for only simple designs. The steps we went through above can be used for a wider variety of designs and is much more flexible. You’ll see this when you start working on your project.</p>
+<p>We'll look at the SAS program using our same information from above:</p>
+<p><strong>proc</strong> <strong>power</strong>;</p>
+<p>onewayanova</p>
+<p>groupmeans = <strong>11</strong> | <strong>12</strong> | <strong>15</strong> | <strong>18</strong> | <strong>19</strong></p>
+<p>stddev = <strong>3</strong></p>
+<p>alpha = <strong>0.05</strong> <strong>0.01</strong></p>
+<p>ntotal = <strong>.</strong></p>
+<p>power = <strong>0.8</strong></p>
+<p>contrast = (<strong>0</strong> <strong>1</strong> <strong>1</strong> -<strong>1</strong> -<strong>1</strong>) (<strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong> <strong>0</strong>)(<strong>0</strong> <strong>0</strong> <strong>0</strong> <strong>1</strong> -<strong>1</strong>);</p>
+<p>plot x=power min=<strong>.70</strong> max=<strong>.95</strong>;</p>
+<p>The groupmeans are the same as the means we used when we created dataset earlier. Groupweights lets you specify each group sample size proportion. If ntotal is '.', then the procedure determines the total sample size based on the power designated. If power is '.', then you can determine the power based on the number you put into ntotal. The plot statement tells SAS to create a power plot where the minimum power is 0.70 and the maximum power to plot is 0.95. The plot will include lines for all three contrasts at both the 0.05 and 0.01 alpha levels. The following results are produced:</p>
+<p>The POWER Procedure</p>
+<p>Single DF Contrast in One-Way ANOVA</p>
+<p>Fixed Scenario Elements</p>
+<p>Method Exact</p>
+<p>Group Means 11 12 15 18 19</p>
+<p>Standard Deviation 3</p>
+<p>Nominal Power 0.8</p>
+<p>Number of Sides 2</p>
+<p>Null Contrast Value 0</p>
+<p>Group Weights 1 1 1 1 1</p>
+<p>Computed N Total</p>
+<p>Actual N</p>
+<p>Index ---------Contrast--------- Alpha Power Total</p>
+<p>1 0 1 1 -1 -1 0.05 0.876 20</p>
+<p>2 0 1 1 -1 -1 0.01 0.891 30</p>
+<p>3 0 0 1 -1 0 0.05 0.821 85</p>
+<p>4 0 0 1 -1 0 0.01 0.819 125</p>
+<p>5 0 0 0 1 -1 0.05 0.801 710</p>
+<p>6 0 0 0 1 -1 0.01 0.800 1055</p>
+<p>Note that the Ntotal is the total number of experimental units that you will need. So from the first part of the output, we find that in order to reach a power of at least 0.80 to detect a difference between 30 and 35 at alpha=.01, we need 1055 or 211 experiment units per treatment, which agrees with the 211 that we used in the power program.</p>
+<p>Following is the figure produced by the plot option.</p>
+<p><img src="notes/qmd-conversion/media/media/image12.png" style="width:4.46667in;height:3.35in"></p>
+<p>Note that there are six lines on the figure. The bottom two lines are for the contrast where the difference is 5. Because we put the range between 0.70 and 0.95, only sample sizes where the power is greater than 0.7 and the closest to 0.95 where the Ntotal is divisible by the number of treatments are plotted. For example, for the contrast where the difference is 5, at the .05 alpha level, Ntotal of 15 gives a power of .74, so it is the first circle. Ntotal of 30 is the first power greater than .95 (0.975), so it is the last circle.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
