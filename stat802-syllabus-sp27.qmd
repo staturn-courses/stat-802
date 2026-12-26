@@ -93,7 +93,7 @@ In the event that the university is closed during our regular class hours, pleas
 
 The recent popularity of large language models and other artificial intelligence tools introduces a unique challenge in the academic community. As an instructor, my goal is to promote critical thinking for the topics taught in this course. Unless otherwise stated, **the use of AI tools is not permitted**. If you are suspected of using AI, I reserve the right to give a zero grade.
 
-In practice, LLMs have a tendency to struggle with statistics. 
+In practice, LLMs have a tendency to struggle with statistics. While you may end up using generative AI in your careers, it is important to be able to understand the output and verify that the information is correct. 
 
 \newpage
 
