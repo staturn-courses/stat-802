@@ -6,6 +6,11 @@ format:
   pdf: default
 ---
 
+::: {.callout-note}
+## IMPORTANT
+This is a draft version of the syllabus. The final version will be presented on the first day of class.
+:::
+
 # Instructor
 
 Name: Tyler Wiederich, Ph.D.\

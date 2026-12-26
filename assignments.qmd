@@ -2,6 +2,7 @@
 format: 
   html:
     toc: false
+
 ---
 
 Unless otherwise stated, all assignments are due by 5 p.m. on Canvas. 
